@@ -19,21 +19,69 @@ export type CategorySlug = string;
 /** Lowercase letters, digits and single dashes. */
 export const CATEGORY_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+/**
+ * What a product is; its name on the website (Catalog.types, all five languages). The client's
+ * product list, 2026-12-01.
+ */
 export const PRODUCT_TYPES = [
+  // BJJ / judo uniforms
   'bjjGi',
   'judoUniform',
+  // nogi products
   'rashGuard',
-  'bjjBelt',
-  'giFabricBelt',
-  'casualBelt',
-  'judoBelt',
   'mmaShorts',
+  'spats',
+  'compressionShorts',
+  'muayThaiShorts',
+  'hoodie',
+  'zipperJacket',
+  'warmPant',
   'giBag',
-  // named after its category ("Gloves", "Gloves Pro …"); for categories added in the admin
+  'duffelBag',
+  'shoulderBag',
+  'wrestlingSinglet',
+  'headBandana',
+  'towel',
+  // belts
+  'bjjBelt',
+  'karateBelt',
+  'metalLoopBelt',
+  'masterBelt',
+  'rowBelt13',
+  // key chains
+  'keyChain',
+  // named after its category ("Gloves", "Gloves Pro …"); when no type fits, e.g. for categories added in the admin
   'general',
 ] as const;
 
 export type ProductType = (typeof PRODUCT_TYPES)[number];
+
+/**
+ * Types offered in the admin product form for each built-in category ("general" is always offered).
+ * A category added in the admin offers every type.
+ */
+export const TYPES_BY_CATEGORY: Record<string, readonly ProductType[]> = {
+  'bjj-gis': ['bjjGi'],
+  'judo-uniforms': ['judoUniform'],
+  'nogi-products': [
+    'rashGuard',
+    'mmaShorts',
+    'spats',
+    'compressionShorts',
+    'muayThaiShorts',
+    'hoodie',
+    'zipperJacket',
+    'warmPant',
+    'giBag',
+    'duffelBag',
+    'shoulderBag',
+    'wrestlingSinglet',
+    'headBandana',
+    'towel',
+  ],
+  belts: ['bjjBelt', 'karateBelt', 'metalLoopBelt', 'masterBelt', 'rowBelt13'],
+  'key-chains': ['keyChain'],
+};
 
 /** Spec rows shown on the product page. Text values are keys in "Catalog.values". */
 export const SPEC_LABELS = ['weave', 'jacket', 'weight', 'pants', 'colours', 'waist', 'width', 'sizes', 'print', 'use'] as const;
@@ -84,4 +132,27 @@ export interface Product {
   featured?: boolean;
   /** False hides the product from the website (still listed in the admin). Default true. */
   visible?: boolean;
+  /** Ready-made sentences picked in the admin, shown under the auto description (Catalog.highlights). */
+  highlights?: Highlight[];
 }
+
+/**
+ * Sentences the admin can tick for a product's description. Translated in every language
+ * (messages → Catalog.highlights), so no translation service is needed.
+ */
+export const HIGHLIGHTS = [
+  'ibjjf',
+  'preShrunk',
+  'reinforced',
+  'lightweight',
+  'durable',
+  'sublimated',
+  'quickDry',
+  'customLogo',
+  'customColours',
+  'rankBars',
+  'kidsSizes',
+  'privateLabel',
+] as const;
+
+export type Highlight = (typeof HIGHLIGHTS)[number];

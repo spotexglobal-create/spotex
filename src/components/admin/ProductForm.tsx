@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { type FormEvent, useActionState, useState, useTransition } from 'react';
 import { deleteProduct, saveProduct, type ProductFormState } from '@/app/admin/products-actions';
-import type { Product, Spec } from '@/lib/catalog/types';
+import { TYPES_BY_CATEGORY, type Product, type Spec } from '@/lib/catalog/types';
 import { ImageUpload } from './ImageUpload';
 import { Card, CardTitle, Icon, btnDark, btnLight, field, fieldLabel } from './ui';
 
@@ -19,6 +19,8 @@ export interface ProductFormOptions {
   labels: Option[];
   /** Translatable spec values (message keys in "Catalog.values"). */
   values: Option[];
+  /** Ready-made description sentences (message keys in "Catalog.highlights"). */
+  highlights: Option[];
 }
 
 /** One editable spec row: either a fixed text value or a number with a unit. */
@@ -53,7 +55,7 @@ export function ProductForm({
   options: ProductFormOptions;
   dbReady: boolean;
   saved?: boolean;
-  preview?: { name: string; summary: string };
+  preview?: { name: string; summary: string; description: string };
 }) {
   const [state, action, saving] = useActionState(saveProduct, {});
   const [specs, setSpecs] = useState<SpecRow[]>(product?.specs.map(toRow) ?? [{ label: 'weight', value: '', amount: '', unit: 'gsm' }]);
@@ -61,6 +63,16 @@ export function ProductForm({
   const [newImage, setNewImage] = useState('');
   const [deleting, startDelete] = useTransition();
   const disabled = !dbReady || saving;
+  // the type list follows the category: its own types first, "Other" last; categories added in the
+  // admin offer every type. A product's current type always stays in the list.
+  const [category, setCategory] = useState(product?.category ?? options.categories[0]?.value ?? '');
+  const typesFor = (slug: string) => {
+    const own = TYPES_BY_CATEGORY[slug];
+    return options.types.filter(
+      (o) => o.value === 'general' || o.value === product?.type || !own || (own as readonly string[]).includes(o.value),
+    );
+  };
+  const [type, setType] = useState(product?.type ?? typesFor(category)[0]?.value ?? 'general');
 
   const setSpec = (i: number, patch: Partial<SpecRow>) => setSpecs((rows) => rows.map((r, j) => (j === i ? { ...r, ...patch } : r)));
   const moveImage = (i: number, to: number) =>
@@ -135,7 +147,19 @@ export function ProductForm({
               </label>
               <label>
                 <span className={fieldLabel}>Category</span>
-                <select name="category" className={fieldCls(state, 'category')} defaultValue={product?.category} disabled={disabled}>
+                <select
+                  name="category"
+                  className={fieldCls(state, 'category')}
+                  value={category}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setCategory(next);
+                    // keep the type when it fits the new category, else take the first one that does
+                    const fits = typesFor(next);
+                    if (!fits.some((o) => o.value === type)) setType(fits[0]?.value ?? 'general');
+                  }}
+                  disabled={disabled}
+                >
                   {options.categories.map((c) => (
                     <option key={c.value} value={c.value}>
                       {c.label}
@@ -145,13 +169,14 @@ export function ProductForm({
               </label>
               <label>
                 <span className={fieldLabel}>Product type</span>
-                <select name="type" className={fieldCls(state, 'type')} defaultValue={product?.type} disabled={disabled}>
-                  {options.types.map((t) => (
+                <select name="type" className={fieldCls(state, 'type')} value={type} onChange={(e) => setType(e.target.value)} disabled={disabled}>
+                  {typesFor(category).map((t) => (
                     <option key={t.value} value={t.value}>
                       {t.label}
                     </option>
                   ))}
                 </select>
+                <span className="mt-1.5 block text-xs text-ink/60">The product name on the website, in every language.</span>
               </label>
               <label className="sm:col-span-2">
                 <span className={fieldLabel}>Line name (optional)</span>
@@ -232,6 +257,37 @@ export function ProductForm({
               })}
             </div>
             <p className="border-t border-ink/[0.07] px-5 py-3 text-xs text-ink/65">Values are translated into every language automatically.</p>
+          </Card>
+
+          <Card>
+            <CardTitle title="Description" />
+            <div className="p-5">
+              <p className="text-sm text-ink/75">
+                The first sentence is written automatically from the product type and specifications, in every language. Tick the
+                points that are true for this product; they are shown under it, translated as well.
+              </p>
+              {preview && (
+                <p className="mt-3 rounded-xl bg-[#fafafa] px-4 py-3 text-sm text-ink">
+                  <span className="mb-1 block text-[10px] font-bold tracking-[0.14em] text-ink/55 uppercase">Now on the website (English)</span>
+                  {preview.description}
+                </p>
+              )}
+              <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                {options.highlights.map((h) => (
+                  <label key={h.value} className="flex items-start gap-2.5 text-sm">
+                    <input
+                      type="checkbox"
+                      name="highlights"
+                      value={h.value}
+                      defaultChecked={product?.highlights?.includes(h.value as never)}
+                      className="mt-0.5 h-4 w-4 flex-none accent-[var(--color-brand)]"
+                      disabled={disabled}
+                    />
+                    {h.label}
+                  </label>
+                ))}
+              </div>
+            </div>
           </Card>
 
           <Card>

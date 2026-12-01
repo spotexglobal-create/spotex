@@ -32,7 +32,11 @@ export async function generateMetadata({ params }: Props) {
   const name = text.productName(product);
   return {
     title: `${name} ${product.code}`,
-    description: t('metaDescription', { name, code: product.code, specs: text.summary(product) }),
+    // search engines get the same text as the page; trimmed to the usual ~160 characters
+    description: (() => {
+      const d = [text.description(product), ...text.highlights(product)].join(' ');
+      return d.length > 160 ? `${d.slice(0, 157).replace(/\s+\S*$/, '')}…` : d || t('metaDescription', { name, code: product.code, specs: text.summary(product) });
+    })(),
     alternates: localeAlternates(locale, {
       pathname: '/products/[category]/[product]',
       params: { category: product.category, product: product.slug },
@@ -124,7 +128,19 @@ export default async function ProductPage({ params }: Props) {
                 {t('sampleAvailable')}
               </span>
             </div>
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed">{text.categoryIntro(product.category)}</p>
+            <p className="mt-5 max-w-xl text-[15px] leading-relaxed">{text.description(product)}</p>
+            {product.highlights?.length ? (
+              <ul className="mt-3 max-w-xl space-y-1.5 text-[14px] leading-snug">
+                {text.highlights(product).map((h) => (
+                  <li key={h} className="flex gap-2">
+                    <span aria-hidden className="font-bold text-brand">
+                      ✓
+                    </span>
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
 
             {/* actions: quote first, sample second, WhatsApp as a round icon button */}
             <div className="mt-7 flex flex-wrap items-center gap-3">

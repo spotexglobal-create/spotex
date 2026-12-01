@@ -444,13 +444,26 @@
     "types": {
       "bjjGi": "Kimono de jiu-jitsu",
       "judoUniform": "Judogi",
-      "bjjBelt": "Ceinture de JJB",
-      "giFabricBelt": "Ceinture en tissu de kimono 350 g/m²",
-      "casualBelt": "Ceinture casual",
-      "judoBelt": "Ceinture de judo",
-      "mmaShorts": "Short de MMA",
-      "giBag": "Sac à dos pour kimono",
       "rashGuard": "Rashguard",
+      "mmaShorts": "Short de MMA",
+      "spats": "Spats",
+      "compressionShorts": "Short de compression",
+      "muayThaiShorts": "Short de Muay Thai",
+      "hoodie": "Sweat à capuche",
+      "zipperJacket": "Veste zippée",
+      "warmPant": "Pantalon d'échauffement",
+      "giBag": "Sac à dos pour kimono",
+      "duffelBag": "Sac de sport",
+      "shoulderBag": "Sac à bandoulière",
+      "wrestlingSinglet": "Maillot de lutte",
+      "headBandana": "Bandana",
+      "towel": "Serviette sublimée",
+      "bjjBelt": "Ceinture de JJB",
+      "karateBelt": "Ceinture de karaté",
+      "metalLoopBelt": "Ceinture à boucle métallique",
+      "masterBelt": "Ceinture de maître",
+      "rowBelt13": "Ceinture à 13 rangs",
+      "keyChain": "Porte-clés",
       "general": "Général"
     },
     "labels": {
@@ -494,6 +507,24 @@
       "gsm": "{n} g/m²",
       "oz": "{n} oz",
       "cm": "{n} cm"
+    },
+    "auto": {
+      "withSpecs": "{name} : {specs}. Fabriqué sur commande dans notre propre usine, avec votre logo et vos couleurs sur demande.",
+      "noSpecs": "{name}, fabriqué sur commande dans notre propre usine, avec votre logo et vos couleurs sur demande."
+    },
+    "highlights": {
+      "ibjjf": "Conforme aux règles de compétition IBJJF.",
+      "preShrunk": "Tissu prérétréci qui garde sa taille au lavage.",
+      "reinforced": "Coutures renforcées à chaque point de tension.",
+      "lightweight": "Léger et respirant pour les longues séances d'entraînement.",
+      "durable": "Conçu pour l'entraînement quotidien et intensif.",
+      "sublimated": "Sublimation intégrale : des couleurs qui ne passent pas, ne craquent pas et ne s'écaillent pas.",
+      "quickDry": "Tissu stretch à séchage rapide.",
+      "customLogo": "Votre logo brodé, imprimé ou en écusson tissé.",
+      "customColours": "Fabriqué dans vos propres couleurs.",
+      "rankBars": "Barrettes de grade et broderie sur demande.",
+      "kidsSizes": "Existe aussi en tailles enfant.",
+      "privateLabel": "Peut être fabriqué sous votre propre marque."
     }
   },
   "ProductsPage": {

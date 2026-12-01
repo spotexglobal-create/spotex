@@ -42,6 +42,18 @@ export async function getCatalogText() {
     specValue,
     /** Short one-line summary, e.g. "Pearl weave · 280 GSM · Ripstop". */
     summary: (p: Product) => p.specs.slice(0, 3).map(specValue).join(" · "),
+    /**
+     * Product description, built from its name and specs in the current language (no translation
+     * service needed), e.g. "Jiu-Jitsu Gi: Pearl weave · Poly-cotton · 280 GSM. Made to order …".
+     */
+    description: (p: Product) => {
+      const base = p.type === "general" ? categoryName(p.category) : t(`types.${p.type}`);
+      const name = p.line ? `${base} ${p.line}` : base;
+      const specs = p.specs.slice(0, 3).map(specValue).join(" · ");
+      return specs ? t("auto.withSpecs", { name, specs }) : t("auto.noSpecs", { name });
+    },
+    /** Sentences ticked in the admin (Catalog.highlights), in the current language. */
+    highlights: (p: Product) => (p.highlights ?? []).map((h) => t(`highlights.${h}`)),
   };
 }
 

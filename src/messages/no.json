@@ -444,13 +444,26 @@
     "types": {
       "bjjGi": "Jiu-jitsu-gi",
       "judoUniform": "Judodrakt",
-      "bjjBelt": "BJJ-belte",
-      "giFabricBelt": "Belte i 350 GSM gi-stoff",
-      "casualBelt": "Fritidsbelte",
-      "judoBelt": "Judobelte",
-      "mmaShorts": "MMA-shorts",
-      "giBag": "Gi-ryggsekk",
       "rashGuard": "Rashguard",
+      "mmaShorts": "MMA-shorts",
+      "spats": "Spats",
+      "compressionShorts": "Kompresjonsshorts",
+      "muayThaiShorts": "Muay Thai-shorts",
+      "hoodie": "Hettegenser",
+      "zipperJacket": "Glidelåsjakke",
+      "warmPant": "Treningsbukse",
+      "giBag": "Gi-ryggsekk",
+      "duffelBag": "Duffelbag",
+      "shoulderBag": "Skulderbag",
+      "wrestlingSinglet": "Brytedrakt",
+      "headBandana": "Hodebandana",
+      "towel": "Sublimert håndkle",
+      "bjjBelt": "BJJ-belte",
+      "karateBelt": "Karatebelte",
+      "metalLoopBelt": "Belte med metallløkke",
+      "masterBelt": "Masterbelte",
+      "rowBelt13": "Belte med 13 rader",
+      "keyChain": "Nøkkelring",
       "general": "Generell"
     },
     "labels": {
@@ -494,6 +507,24 @@
       "gsm": "{n} GSM",
       "oz": "{n} oz",
       "cm": "{n} cm"
+    },
+    "auto": {
+      "withSpecs": "{name}: {specs}. Lages på bestilling i vår egen fabrikk, med din logo og dine farger på forespørsel.",
+      "noSpecs": "{name}, laget på bestilling i vår egen fabrikk, med din logo og dine farger på forespørsel."
+    },
+    "highlights": {
+      "ibjjf": "Følger IBJJFs konkurranseregler.",
+      "preShrunk": "Forkrympet stoff som holder størrelsen etter vask.",
+      "reinforced": "Forsterkede sømmer på alle belastningspunkter.",
+      "lightweight": "Lett og pustende for lange treningsøkter.",
+      "durable": "Laget for daglig og hard trening.",
+      "sublimated": "Helsublimert: farger som ikke falmer, sprekker eller flasser.",
+      "quickDry": "Elastisk, hurtigtørkende stoff.",
+      "customLogo": "Din logo som brodering, trykk eller vevd merke.",
+      "customColours": "Lages i dine egne farger.",
+      "rankBars": "Gradsstriper og brodering på forespørsel.",
+      "kidsSizes": "Finnes også i barnestørrelser.",
+      "privateLabel": "Kan lages under ditt eget merkenavn."
     }
   },
   "ProductsPage": {

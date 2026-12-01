@@ -444,13 +444,26 @@
     "types": {
       "bjjGi": "Jiu-Jitsu Gi",
       "judoUniform": "Judo Uniform",
-      "bjjBelt": "BJJ Belt",
-      "giFabricBelt": "350 GSM Gi-Fabric Belt",
-      "casualBelt": "Casual Belt",
-      "judoBelt": "Judo Belt",
-      "mmaShorts": "MMA Shorts",
-      "giBag": "Gi Bag Pack",
       "rashGuard": "Rash Guard",
+      "mmaShorts": "MMA Shorts",
+      "spats": "Spats",
+      "compressionShorts": "Compression Shorts",
+      "muayThaiShorts": "Muay Thai Shorts",
+      "hoodie": "Hoodie",
+      "zipperJacket": "Zipper Jacket",
+      "warmPant": "Warm-up Pants",
+      "giBag": "Gi Bag Pack",
+      "duffelBag": "Duffel Bag",
+      "shoulderBag": "Shoulder Strap Bag",
+      "wrestlingSinglet": "Wrestling Singlet",
+      "headBandana": "Head Bandana",
+      "towel": "Sublimated Towel",
+      "bjjBelt": "BJJ Belt",
+      "karateBelt": "Karate Belt",
+      "metalLoopBelt": "Metal Loop Belt",
+      "masterBelt": "Master Belt",
+      "rowBelt13": "13-Row Belt",
+      "keyChain": "Key Chain",
       "general": "General (named after its category)"
     },
     "labels": {
@@ -494,6 +507,24 @@
       "gsm": "{n} GSM",
       "oz": "{n} oz",
       "cm": "{n} cm"
+    },
+    "auto": {
+      "withSpecs": "{name}: {specs}. Made to order in our own factory, with your logo and colours on request.",
+      "noSpecs": "{name}, made to order in our own factory, with your logo and colours on request."
+    },
+    "highlights": {
+      "ibjjf": "Meets IBJJF competition rules.",
+      "preShrunk": "Pre-shrunk fabric that keeps its size after washing.",
+      "reinforced": "Reinforced stitching at every stress point.",
+      "lightweight": "Light and breathable for long training sessions.",
+      "durable": "Built for daily training and hard use.",
+      "sublimated": "Full sublimation: colours that do not fade, crack or peel.",
+      "quickDry": "Stretch, quick-drying fabric.",
+      "customLogo": "Your logo by embroidery, print or woven patch.",
+      "customColours": "Made in your own colours.",
+      "rankBars": "Rank bars and embroidery on request.",
+      "kidsSizes": "Also available in kids' sizes.",
+      "privateLabel": "Can be made under your own brand name."
     }
   },
   "ProductsPage": {

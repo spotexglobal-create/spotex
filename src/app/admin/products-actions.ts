@@ -4,7 +4,7 @@ import { revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { requireAdmin } from '@/lib/admin/auth';
 import { CATALOG_TAG, getCategoryRecords } from '@/lib/catalog';
-import { PRODUCT_TYPES, SPEC_LABELS, type Spec } from '@/lib/catalog/types';
+import { HIGHLIGHTS, PRODUCT_TYPES, SPEC_LABELS, type Spec } from '@/lib/catalog/types';
 import { connectDb, dbConfigured } from '@/lib/db/connect';
 import { ProductModel } from '@/lib/db/models';
 import en from '@/messages/en.json';
@@ -77,6 +77,9 @@ export async function saveProduct(_: ProductFormState, form: FormData): Promise<
   const line = str(form, 'line', 60);
   const specs = parseSpecs(String(form.get('specs') ?? '[]'));
   const images = parseImages(String(form.get('images') ?? '[]'));
+  // ticked description sentences; unknown keys are dropped, order follows HIGHLIGHTS
+  const ticked = new Set(form.getAll('highlights').map(String));
+  const highlights = HIGHLIGHTS.filter((h) => ticked.has(h));
 
   const fields: string[] = [];
   if (!code) fields.push('code');
@@ -102,6 +105,7 @@ export async function saveProduct(_: ProductFormState, form: FormData): Promise<
     category,
     type,
     ...(line ? { line } : {}),
+    ...(highlights.length ? { highlights } : {}),
     specs: specs!,
     images: images!,
     featured: form.get('featured') === 'on',
@@ -109,7 +113,9 @@ export async function saveProduct(_: ProductFormState, form: FormData): Promise<
   };
 
   if (originalSlug) {
-    const res = await ProductModel.updateOne({ slug: originalSlug }, { $set: data, ...(line ? {} : { $unset: { line: 1 } }) });
+    // fields left empty in the form are removed from the record
+    const unset = { ...(line ? {} : { line: 1 }), ...(highlights.length ? {} : { highlights: 1 }) };
+    const res = await ProductModel.updateOne({ slug: originalSlug }, { $set: data, ...(Object.keys(unset).length ? { $unset: unset } : {}) });
     if (!res.matchedCount) return { error: 'This product no longer exists. It may have been deleted.' };
   } else {
     const last = await ProductModel.findOne().sort({ order: -1 }).select('order').lean();

@@ -99,6 +99,10 @@
 - [x] Key Chains product SI-KC-1001 (photo Cloudinary pe, database + seed) (2026-12-01)
 - [ ] Photos chahiye: Nogi ke baaki items (Rash Guard, Spats, Hoodie…), Karate/Metal loop/Master/13-row belts. Admin se product add karne hain
 - [x] Homepage "Every essential": admin ki on categories (max 5, nayi foran), short 1-line notes 5 languages, product delete hone pe crash nahi (2026-12-01)
+- [x] Product types client list ke mutabiq (16 naye: Spats, Hoodie, Karate/Metal loop/Master/13-row belt, Key Chain…; Gi-Fabric/Casual/Judo belt hataye), 5 languages. Admin form mein category chunne pe sirf usi ki types + "Other (named after the category)" (2026-12-01)
+- [ ] Browser mein check: admin → New product → category badlo, type list badle
+- [x] Product description muft tareeqe se (2026-12-01): auto jumla type + specs se (5 languages, `text.description`), admin mein 12 tayyar points (checkbox, `Catalog.highlights`) product page pe ✓ list; Google description bhi yahi. Category description product page se hata di
+- [ ] Browser mein check: admin mein kisi product ke points tick kar ke save, product page pe ✓ list
 - [ ] Browser mein check: category edit + save, cover upload, switch off karne pe website se category ghayab
 - [ ] Vercel pe bhi `CLOUDINARY_CLOUD_NAME/API_KEY/API_SECRET` daalne hain
 - Note: `public/products/` mein ab sirf 9 photos + `details/` hain (About, departments, home film ki design photos). Baaki 87 Cloudinary pe hain, local se hata di (2026-11-25)

@@ -444,13 +444,26 @@
     "types": {
       "bjjGi": "Jiu-Jitsu-Gi",
       "judoUniform": "Judoanzug",
-      "bjjBelt": "BJJ-Gürtel",
-      "giFabricBelt": "Gürtel aus 350-g/m²-Gi-Stoff",
-      "casualBelt": "Freizeitgürtel",
-      "judoBelt": "Judogürtel",
-      "mmaShorts": "MMA-Shorts",
-      "giBag": "Gi-Rucksack",
       "rashGuard": "Rashguard",
+      "mmaShorts": "MMA-Shorts",
+      "spats": "Spats",
+      "compressionShorts": "Kompressionsshorts",
+      "muayThaiShorts": "Muay-Thai-Shorts",
+      "hoodie": "Hoodie",
+      "zipperJacket": "Jacke mit Reißverschluss",
+      "warmPant": "Trainingshose",
+      "giBag": "Gi-Rucksack",
+      "duffelBag": "Duffel Bag",
+      "shoulderBag": "Umhängetasche",
+      "wrestlingSinglet": "Ringertrikot",
+      "headBandana": "Kopftuch",
+      "towel": "Sublimiertes Handtuch",
+      "bjjBelt": "BJJ-Gürtel",
+      "karateBelt": "Karategürtel",
+      "metalLoopBelt": "Gürtel mit Metallschlaufe",
+      "masterBelt": "Meistergürtel",
+      "rowBelt13": "Gürtel mit 13 Steppreihen",
+      "keyChain": "Schlüsselanhänger",
       "general": "Allgemein"
     },
     "labels": {
@@ -494,6 +507,24 @@
       "gsm": "{n} g/m²",
       "oz": "{n} oz",
       "cm": "{n} cm"
+    },
+    "auto": {
+      "withSpecs": "{name}: {specs}. Auf Bestellung in unserer eigenen Fabrik gefertigt, auf Wunsch mit Ihrem Logo und Ihren Farben.",
+      "noSpecs": "{name}, auf Bestellung in unserer eigenen Fabrik gefertigt, auf Wunsch mit Ihrem Logo und Ihren Farben."
+    },
+    "highlights": {
+      "ibjjf": "Entspricht den IBJJF-Wettkampfregeln.",
+      "preShrunk": "Vorgeschrumpfter Stoff, der nach dem Waschen seine Größe behält.",
+      "reinforced": "Verstärkte Nähte an allen Belastungspunkten.",
+      "lightweight": "Leicht und atmungsaktiv für lange Trainingseinheiten.",
+      "durable": "Gemacht für tägliches, hartes Training.",
+      "sublimated": "Vollsublimation: Farben, die nicht verblassen, reißen oder abblättern.",
+      "quickDry": "Elastischer, schnell trocknender Stoff.",
+      "customLogo": "Ihr Logo als Stickerei, Druck oder gewebter Aufnäher.",
+      "customColours": "In Ihren eigenen Farben gefertigt.",
+      "rankBars": "Graduierungsstreifen und Stickerei auf Wunsch.",
+      "kidsSizes": "Auch in Kindergrößen erhältlich.",
+      "privateLabel": "Auch unter Ihrem eigenen Markennamen erhältlich."
     }
   },
   "ProductsPage": {

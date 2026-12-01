@@ -1,5 +1,5 @@
 import mongoose, { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
-import { CATEGORY_SLUG_RE, PRODUCT_TYPES, SPEC_LABELS } from '../catalog/types';
+import { CATEGORY_SLUG_RE, HIGHLIGHTS, PRODUCT_TYPES, SPEC_LABELS } from '../catalog/types';
 
 /**
  * Registers a model once per server. In development the file reloads on every edit while mongoose
@@ -46,6 +46,8 @@ const ProductSchema = new Schema(
     line: { type: String, trim: true },
     specs: { type: [SpecSchema], default: [] },
     images: { type: [String], default: [] },
+    /** Ready-made description sentences (Catalog.highlights). */
+    highlights: { type: [{ type: String, enum: HIGHLIGHTS }], default: undefined },
     featured: { type: Boolean, default: false },
     visible: { type: Boolean, default: true },
     /** Position in lists; lower comes first. */

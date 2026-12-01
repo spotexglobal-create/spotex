@@ -444,13 +444,26 @@
     "types": {
       "bjjGi": "Kimono da jiu-jitsu",
       "judoUniform": "Judogi",
-      "bjjBelt": "Cintura BJJ",
-      "giFabricBelt": "Cintura in tessuto gi da 350 g/m²",
-      "casualBelt": "Cintura casual",
-      "judoBelt": "Cintura da judo",
-      "mmaShorts": "Pantaloncini MMA",
-      "giBag": "Zaino per kimono",
       "rashGuard": "Rash guard",
+      "mmaShorts": "Pantaloncini MMA",
+      "spats": "Spats",
+      "compressionShorts": "Pantaloncini a compressione",
+      "muayThaiShorts": "Pantaloncini Muay Thai",
+      "hoodie": "Felpa con cappuccio",
+      "zipperJacket": "Giacca con zip",
+      "warmPant": "Pantaloni da riscaldamento",
+      "giBag": "Zaino per kimono",
+      "duffelBag": "Borsone",
+      "shoulderBag": "Borsa a tracolla",
+      "wrestlingSinglet": "Body da lotta",
+      "headBandana": "Bandana",
+      "towel": "Asciugamano sublimato",
+      "bjjBelt": "Cintura BJJ",
+      "karateBelt": "Cintura da karate",
+      "metalLoopBelt": "Cintura con passante in metallo",
+      "masterBelt": "Cintura master",
+      "rowBelt13": "Cintura a 13 cuciture",
+      "keyChain": "Portachiavi",
       "general": "Generico"
     },
     "labels": {
@@ -494,6 +507,24 @@
       "gsm": "{n} g/m²",
       "oz": "{n} oz",
       "cm": "{n} cm"
+    },
+    "auto": {
+      "withSpecs": "{name}: {specs}. Prodotto su ordinazione nella nostra fabbrica, con il tuo logo e i tuoi colori su richiesta.",
+      "noSpecs": "{name}, prodotto su ordinazione nella nostra fabbrica, con il tuo logo e i tuoi colori su richiesta."
+    },
+    "highlights": {
+      "ibjjf": "Conforme alle regole di gara IBJJF.",
+      "preShrunk": "Tessuto pre-ristretto che mantiene la taglia dopo il lavaggio.",
+      "reinforced": "Cuciture rinforzate in tutti i punti di tensione.",
+      "lightweight": "Leggero e traspirante per lunghi allenamenti.",
+      "durable": "Pensato per l'allenamento quotidiano e intenso.",
+      "sublimated": "Sublimazione totale: colori che non sbiadiscono, non si crepano e non si staccano.",
+      "quickDry": "Tessuto elasticizzato ad asciugatura rapida.",
+      "customLogo": "Il tuo logo ricamato, stampato o su patch tessuta.",
+      "customColours": "Realizzato nei tuoi colori.",
+      "rankBars": "Barre di grado e ricami su richiesta.",
+      "kidsSizes": "Disponibile anche nelle taglie per bambini.",
+      "privateLabel": "Può essere prodotto con il tuo marchio."
     }
   },
   "ProductsPage": {

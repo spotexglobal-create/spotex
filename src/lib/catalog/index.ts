@@ -40,6 +40,7 @@ export function toProduct(doc: Record<string, unknown>): Product {
     images: [...(d.images ?? [])],
     featured: Boolean(d.featured),
     visible: d.visible !== false,
+    ...(d.highlights?.length ? { highlights: [...d.highlights] } : {}),
   };
 }
 

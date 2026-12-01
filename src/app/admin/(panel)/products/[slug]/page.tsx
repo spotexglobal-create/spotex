@@ -4,7 +4,7 @@ import { ProductForm, type ProductFormOptions } from '@/components/admin/Product
 import { PageHeader } from '@/components/admin/ui';
 import { getAllProducts, getCategoryRecords } from '@/lib/catalog';
 import { getCatalogText } from '@/lib/catalog/text';
-import { PRODUCT_TYPES, SPEC_LABELS, type Product } from '@/lib/catalog/types';
+import { HIGHLIGHTS, PRODUCT_TYPES, SPEC_LABELS, type Product } from '@/lib/catalog/types';
 import { dbConfigured } from '@/lib/db/connect';
 import en from '@/messages/en.json';
 
@@ -24,9 +24,14 @@ export default async function AdminProductPage({ params, searchParams }: Props) 
   // every choice is a translation key, so the form offers exactly what the website can show in all languages
   const options: ProductFormOptions = {
     categories: categories.map(({ slug: value }) => ({ value, label: text.categoryName(value) })),
-    types: PRODUCT_TYPES.map((value) => ({ value, label: text.productName({ type: value } as Product) })),
+    // "general" has no name of its own (the product is named after its category), so it gets a label here
+    types: PRODUCT_TYPES.map((value) => ({
+      value,
+      label: value === 'general' ? 'Other (named after the category)' : text.productName({ type: value } as Product),
+    })),
     labels: SPEC_LABELS.map((value) => ({ value, label: text.specLabel({ label: value }) })),
     values: Object.entries(en.Catalog.values).map(([value, label]) => ({ value, label })),
+    highlights: HIGHLIGHTS.map((value) => ({ value, label: en.Catalog.highlights[value] })),
   };
 
   return (
@@ -43,7 +48,7 @@ export default async function AdminProductPage({ params, searchParams }: Props) 
         options={options}
         dbReady={dbConfigured()}
         saved={saved === '1'}
-        preview={product && { name: text.productName(product), summary: text.summary(product) }}
+        preview={product && { name: text.productName(product), summary: text.summary(product), description: text.description(product) }}
       />
     </>
   );
