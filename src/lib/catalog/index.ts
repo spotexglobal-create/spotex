@@ -31,6 +31,7 @@ export function toProduct(doc: Record<string, unknown>): Product {
     category: d.category,
     type: d.type,
     ...(d.line ? { line: d.line } : {}),
+    ...(d.name ? { name: d.name } : {}),
     specs: (d.specs ?? []).map((s: Spec) => ({
       label: s.label,
       ...(s.value ? { value: s.value } : {}),

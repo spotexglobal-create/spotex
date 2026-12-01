@@ -34,8 +34,8 @@ export async function getCatalogText() {
     categoryName,
     categoryIntro: (slug: CategorySlug) => categoryText(slug, "intro"),
     productName: (p: Product) => {
-      // "general" products are named after their category
-      const base = p.type === "general" ? categoryName(p.category) : t(`types.${p.type}`);
+      // a typed name as written; else the translated type; "general" products are named after their category
+      const base = p.name || (p.type === "general" ? categoryName(p.category) : t(`types.${p.type}`));
       return p.line ? `${base} ${p.line}` : base;
     },
     specLabel: (spec: Spec) => t(`labels.${spec.label}`),
@@ -47,7 +47,7 @@ export async function getCatalogText() {
      * service needed), e.g. "Jiu-Jitsu Gi: Pearl weave · Poly-cotton · 280 GSM. Made to order …".
      */
     description: (p: Product) => {
-      const base = p.type === "general" ? categoryName(p.category) : t(`types.${p.type}`);
+      const base = p.name || (p.type === "general" ? categoryName(p.category) : t(`types.${p.type}`));
       const name = p.line ? `${base} ${p.line}` : base;
       const specs = p.specs.slice(0, 3).map(specValue).join(" · ");
       return specs ? t("auto.withSpecs", { name, specs }) : t("auto.noSpecs", { name });

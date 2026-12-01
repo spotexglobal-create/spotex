@@ -103,6 +103,8 @@
 - [ ] Browser mein check: admin → New product → category badlo, type list badle
 - [x] Product description muft tareeqe se (2026-12-01): auto jumla type + specs se (5 languages, `text.description`), admin mein 12 tayyar points (checkbox, `Catalog.highlights`) product page pe ✓ list; Google description bhi yahi. Category description product page se hata di
 - [ ] Browser mein check: admin mein kisi product ke points tick kar ke save, product page pe ✓ list
+- [x] Product form (2026-12-01): URL slug field hata diya (naye product ka address code se, purane ka address waisa hi). Product type dropdown ki jagah "Product name" field + suggestions: list wala naam = translate 5 languages mein, apna likha naam = har language mein waisa hi (`name` field, type general), khaali = category ka naam. Duplicate code save nahi hota
+- [ ] Browser mein check: admin → New product → list se naam chuno aur apna naam likh ke save karo
 - [ ] Browser mein check: category edit + save, cover upload, switch off karne pe website se category ghayab
 - [ ] Vercel pe bhi `CLOUDINARY_CLOUD_NAME/API_KEY/API_SECRET` daalne hain
 - Note: `public/products/` mein ab sirf 9 photos + `details/` hain (About, departments, home film ki design photos). Baaki 87 Cloudinary pe hain, local se hata di (2026-11-25)

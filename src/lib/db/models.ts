@@ -44,6 +44,8 @@ const ProductSchema = new Schema(
     },
     type: { type: String, required: true, enum: PRODUCT_TYPES },
     line: { type: String, trim: true },
+    /** Name typed in the admin (no translation); empty means the name of the type. */
+    name: { type: String, trim: true },
     specs: { type: [SpecSchema], default: [] },
     images: { type: [String], default: [] },
     /** Ready-made description sentences (Catalog.highlights). */

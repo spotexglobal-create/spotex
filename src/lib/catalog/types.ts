@@ -126,6 +126,8 @@ export interface Product {
   type: ProductType;
   /** Product line name, kept as-is in every language (e.g. "Academy"). */
   line?: string;
+  /** Name typed in the admin when no type fits; shown as written in every language. Empty: the type name. */
+  name?: string;
   specs: Spec[];
   /** Absolute image URLs, main photo first. */
   images: string[];

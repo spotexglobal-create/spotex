@@ -71,9 +71,15 @@ export async function saveProduct(_: ProductFormState, form: FormData): Promise<
 
   const originalSlug = str(form, 'originalSlug');
   const code = str(form, 'code', 40).toUpperCase();
-  const slug = (str(form, 'slug', 80) || code).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // web address: made from the code for a new product; an existing product keeps its address so links keep working
+  const slug = originalSlug || code.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const category = str(form, 'category');
-  const type = str(form, 'type');
+  // product name: a name from the list becomes its type (translated everywhere); anything else is kept
+  // as typed (type "general"); empty = the category name
+  const typedName = str(form, 'name', 80).replace(/\s+/g, ' ');
+  const known = PRODUCT_TYPES.find((t) => t !== 'general' && en.Catalog.types[t].toLowerCase() === typedName.toLowerCase());
+  const type: string = known ?? 'general';
+  const name = known || !typedName ? '' : typedName;
   const line = str(form, 'line', 60);
   const specs = parseSpecs(String(form.get('specs') ?? '[]'));
   const images = parseImages(String(form.get('images') ?? '[]'));
@@ -82,21 +88,19 @@ export async function saveProduct(_: ProductFormState, form: FormData): Promise<
   const highlights = HIGHLIGHTS.filter((h) => ticked.has(h));
 
   const fields: string[] = [];
-  if (!code) fields.push('code');
-  if (!SLUG.test(slug)) fields.push('slug');
+  if (!code || !SLUG.test(slug)) fields.push('code');
   if (!(await getCategoryRecords()).some((c) => c.slug === category)) fields.push('category');
-  if (!oneOf(PRODUCT_TYPES, type)) fields.push('type');
   if (!specs) fields.push('specs');
   if (!images) fields.push('images');
   else if (!images.length) fields.push('images');
   if (fields.length) return { error: 'Please check the highlighted fields.', fields };
 
   await connectDb();
-  const clash = slug !== originalSlug && (await ProductModel.exists({ slug }));
+  // a new product may not take an existing address; no two products share a code
+  const clash =
+    (!originalSlug && (await ProductModel.exists({ slug }))) || (await ProductModel.exists({ code, slug: { $ne: originalSlug || slug } }));
   if (clash) {
-    return str(form, 'slug')
-      ? { error: `Another product already uses the web address “${slug}”. Type a different URL slug.`, fields: ['slug'] }
-      : { error: `Product ${code} already exists. Use a new product code, or open ${code} from the product list to edit it.`, fields: ['code'] };
+    return { error: `Product ${code} already exists. Use a new product code, or open ${code} from the product list to edit it.`, fields: ['code'] };
   }
 
   const data = {
@@ -104,6 +108,7 @@ export async function saveProduct(_: ProductFormState, form: FormData): Promise<
     code,
     category,
     type,
+    ...(name ? { name } : {}),
     ...(line ? { line } : {}),
     ...(highlights.length ? { highlights } : {}),
     specs: specs!,
@@ -114,7 +119,7 @@ export async function saveProduct(_: ProductFormState, form: FormData): Promise<
 
   if (originalSlug) {
     // fields left empty in the form are removed from the record
-    const unset = { ...(line ? {} : { line: 1 }), ...(highlights.length ? {} : { highlights: 1 }) };
+    const unset = { ...(name ? {} : { name: 1 }), ...(line ? {} : { line: 1 }), ...(highlights.length ? {} : { highlights: 1 }) };
     const res = await ProductModel.updateOne({ slug: originalSlug }, { $set: data, ...(Object.keys(unset).length ? { $unset: unset } : {}) });
     if (!res.matchedCount) return { error: 'This product no longer exists. It may have been deleted.' };
   } else {

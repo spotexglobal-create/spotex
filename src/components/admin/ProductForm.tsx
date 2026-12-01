@@ -63,16 +63,12 @@ export function ProductForm({
   const [newImage, setNewImage] = useState('');
   const [deleting, startDelete] = useTransition();
   const disabled = !dbReady || saving;
-  // the type list follows the category: its own types first, "Other" last; categories added in the
-  // admin offer every type. A product's current type always stays in the list.
+  // name suggestions follow the category (its own translated names; categories added in the admin get all)
   const [category, setCategory] = useState(product?.category ?? options.categories[0]?.value ?? '');
-  const typesFor = (slug: string) => {
-    const own = TYPES_BY_CATEGORY[slug];
-    return options.types.filter(
-      (o) => o.value === 'general' || o.value === product?.type || !own || (own as readonly string[]).includes(o.value),
-    );
-  };
-  const [type, setType] = useState(product?.type ?? typesFor(category)[0]?.value ?? 'general');
+  const own = TYPES_BY_CATEGORY[category];
+  const suggestions = options.types.filter((o) => o.value !== 'general' && (!own || (own as readonly string[]).includes(o.value)));
+  // what the name field shows: a typed name, else the translated name of its type ("general" = empty)
+  const initialName = product?.name ?? (product && product.type !== 'general' ? (options.types.find((o) => o.value === product.type)?.label ?? '') : '');
 
   const setSpec = (i: number, patch: Partial<SpecRow>) => setSpecs((rows) => rows.map((r, j) => (j === i ? { ...r, ...patch } : r)));
   const moveImage = (i: number, to: number) =>
@@ -142,24 +138,8 @@ export function ProductForm({
                 <input name="code" className={fieldCls(state, 'code')} defaultValue={product?.code} placeholder="SI-JJU-1010" required disabled={disabled} />
               </label>
               <label>
-                <span className={fieldLabel}>URL slug</span>
-                <input name="slug" className={fieldCls(state, 'slug')} defaultValue={product?.slug} placeholder="made from the code if empty" disabled={disabled} />
-              </label>
-              <label>
                 <span className={fieldLabel}>Category</span>
-                <select
-                  name="category"
-                  className={fieldCls(state, 'category')}
-                  value={category}
-                  onChange={(e) => {
-                    const next = e.target.value;
-                    setCategory(next);
-                    // keep the type when it fits the new category, else take the first one that does
-                    const fits = typesFor(next);
-                    if (!fits.some((o) => o.value === type)) setType(fits[0]?.value ?? 'general');
-                  }}
-                  disabled={disabled}
-                >
+                <select name="category" className={fieldCls(state, 'category')} value={category} onChange={(e) => setCategory(e.target.value)} disabled={disabled}>
                   {options.categories.map((c) => (
                     <option key={c.value} value={c.value}>
                       {c.label}
@@ -167,21 +147,28 @@ export function ProductForm({
                   ))}
                 </select>
               </label>
-              <label>
-                <span className={fieldLabel}>Product type</span>
-                <select name="type" className={fieldCls(state, 'type')} value={type} onChange={(e) => setType(e.target.value)} disabled={disabled}>
-                  {typesFor(category).map((t) => (
-                    <option key={t.value} value={t.value}>
-                      {t.label}
-                    </option>
+              <label className="sm:col-span-2">
+                <span className={fieldLabel}>Product name</span>
+                <input
+                  name="name"
+                  list="product-name-suggestions"
+                  className={fieldCls(state, 'name')}
+                  defaultValue={initialName}
+                  placeholder={suggestions[0]?.label ? `e.g. ${suggestions[0].label}` : 'e.g. Hoodie'}
+                  maxLength={80}
+                  autoComplete="off"
+                  disabled={disabled}
+                />
+                <datalist id="product-name-suggestions">
+                  {suggestions.map((t) => (
+                    <option key={t.value} value={t.label} />
                   ))}
-                </select>
-                <span className="mt-1.5 block text-xs text-ink/60">The product name on the website, in every language.</span>
+                </datalist>
               </label>
               <label className="sm:col-span-2">
                 <span className={fieldLabel}>Line name (optional)</span>
                 <input name="line" className={field} defaultValue={product?.line} placeholder="e.g. Academy" disabled={disabled} />
-                <span className="mt-1 block text-xs text-ink/65">Shown after the type, the same in every language: “Judo Uniform Academy”.</span>
+                <span className="mt-1 block text-xs text-ink/65">Shown after the name, the same in every language: “Judo Uniform Academy”.</span>
               </label>
             </div>
           </Card>
