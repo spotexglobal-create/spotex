@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/admin/ui';
 import { getAdminCategories } from '@/lib/catalog';
 import { CATEGORY_LOCALES, type CategoryLocale, type LocalizedText } from '@/lib/catalog/types';
 import { dbConfigured } from '@/lib/db/connect';
+import { translationConfigured } from '@/lib/translate';
 import de from '@/messages/de.json';
 import en from '@/messages/en.json';
 import fr from '@/messages/fr.json';
@@ -20,7 +21,7 @@ const MESSAGES: Record<CategoryLocale, BuiltIn> = {
   fr: fr.Catalog.categories,
 };
 
-type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ created?: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ created?: string; untranslated?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -39,7 +40,7 @@ function current(slug: string, field: 'name' | 'intro', stored: LocalizedText) {
 const EMPTY = { en: '', de: '', no: '', it: '', fr: '' };
 
 export default async function AdminCategoryPage({ params, searchParams }: Props) {
-  const [{ slug }, { created }] = await Promise.all([params, searchParams]);
+  const [{ slug }, { created, untranslated }] = await Promise.all([params, searchParams]);
   const all = await getAdminCategories();
 
   if (slug === 'new') {
@@ -54,6 +55,7 @@ export default async function AdminCategoryPage({ params, searchParams }: Props)
         />
         <CategoryForm
           dbReady={dbConfigured()}
+          translation={translationConfigured()}
           category={{ slug: '', name: EMPTY, intro: EMPTY, cover: '', autoCover: '', visible: true, order: last + 10, count: 0, isNew: true }}
         />
       </>
@@ -75,7 +77,9 @@ export default async function AdminCategoryPage({ params, searchParams }: Props)
       <CategoryForm
         key={slug}
         dbReady={dbConfigured()}
+        translation={translationConfigured()}
         created={created === '1'}
+        untranslated={untranslated === '1'}
         category={{
           slug,
           name,

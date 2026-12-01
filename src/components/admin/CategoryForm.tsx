@@ -34,7 +34,21 @@ export interface CategoryFormData {
  * Category editor (admin → Categories → Edit / New category): texts in five languages, cover photo,
  * visibility and order; a new category also gets its web address. Empty categories can be deleted.
  */
-export function CategoryForm({ category, dbReady, created }: { category: CategoryFormData; dbReady: boolean; created?: boolean }) {
+export function CategoryForm({
+  category,
+  dbReady,
+  created,
+  untranslated,
+  translation,
+}: {
+  category: CategoryFormData;
+  dbReady: boolean;
+  created?: boolean;
+  /** The last save could not translate the other languages. */
+  untranslated?: boolean;
+  /** DeepL is set up, so the other languages are written automatically. */
+  translation: boolean;
+}) {
   const [state, action, saving] = useActionState<CategoryFormState, FormData>(saveCategory, {});
   const [, start] = useTransition();
   const [deleting, startDelete] = useTransition();
@@ -78,6 +92,11 @@ export function CategoryForm({ category, dbReady, created }: { category: Categor
       {state.error && (
         <p role="alert" className="rounded-2xl border border-brand/30 bg-brand/5 px-4 py-3 text-sm font-semibold text-brand">
           {state.error}
+        </p>
+      )}
+      {((state.saved && state.untranslated) || (untranslated && !state.saved && !state.error)) && !saving && (
+        <p className="rounded-2xl border border-amber-500/30 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">
+          Saved, but the other languages could not be translated right now, so they show the English text. Save again later to translate them.
         </p>
       )}
       {state.saved && !saving && (
@@ -169,7 +188,13 @@ export function CategoryForm({ category, dbReady, created }: { category: Categor
             >
               {otherOpen ? 'Hide other languages' : 'Other languages (optional) →'}
             </button>
-            {!otherOpen && <span className="ml-2 text-ink/55">Not needed: empty languages show the English text.</span>}
+            {!otherOpen && (
+              <span className="ml-2 text-ink/55">
+                {translation
+                  ? 'Not needed: German, Norwegian, Italian and French are translated automatically when you save.'
+                  : 'Not needed: empty languages show the English text.'}
+              </span>
+            )}
           </div>
         </Card>
 

@@ -4,13 +4,16 @@ import { revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { requireAdmin } from '@/lib/admin/auth';
 import { CATALOG_TAG, getCategoryRecords } from '@/lib/catalog';
-import { CATEGORY_LOCALES, CATEGORY_SLUG_RE, type LocalizedText } from '@/lib/catalog/types';
+import { CATEGORY_LOCALES, CATEGORY_SLUG_RE, type CategoryLocale, type LocalizedText } from '@/lib/catalog/types';
+import { translateFromEnglish } from '@/lib/translate';
 import { connectDb, dbConfigured } from '@/lib/db/connect';
 import { CategoryModel, ProductModel } from '@/lib/db/models';
 
 export interface CategoryFormState {
   error?: string;
   saved?: boolean;
+  /** Saved, but the other languages could not be translated (they show English for now). */
+  untranslated?: boolean;
   /** Names of fields with a problem, highlighted in the form. */
   fields?: string[];
 }
@@ -65,14 +68,56 @@ export async function saveCategory(_: CategoryFormState, form: FormData): Promis
     const records = await getCategoryRecords();
     await CategoryModel.insertMany(records.map((r) => ({ ...r })));
   }
-  const exists = await CategoryModel.exists({ slug });
-  if (isNew && exists) return { error: `A category with the web address “/${slug}” already exists. Choose another name or address.`, fields: ['slug'] };
-  if (!isNew && !exists) return { error: 'This category no longer exists.' };
+  const old = await CategoryModel.findOne({ slug }).lean();
+  if (isNew && old) return { error: `A category with the web address “/${slug}” already exists. Choose another name or address.`, fields: ['slug'] };
+  if (!isNew && !old) return { error: 'This category no longer exists.' };
+
+  // Only English has to be written: the other languages are translated by DeepL when they are empty,
+  // or when the English text changed and that language was not edited by hand in this save.
+  const translated = await translateMissing({ name, intro }, old ? { name: (old.name ?? {}) as LocalizedText, intro: (old.intro ?? {}) as LocalizedText } : null);
 
   await CategoryModel.updateOne({ slug }, { $set: { name, intro, cover, order, visible } }, { upsert: true });
   revalidateTag(CATALOG_TAG);
-  if (isNew) redirect(`/admin/categories/${slug}?created=1`);
-  return { saved: true };
+  if (isNew) redirect(`/admin/categories/${slug}?created=1${translated === false ? '&untranslated=1' : ''}`);
+  return translated === false ? { saved: true, untranslated: true } : { saved: true };
+}
+
+type Texts = { name: LocalizedText; intro: LocalizedText };
+const OTHER = CATEGORY_LOCALES.filter((l): l is Exclude<CategoryLocale, 'en'> => l !== 'en');
+
+/**
+ * Fills in `texts` (in place) for every language that needs a translation. Returns true when something
+ * was translated, false when translation was needed but not possible (no DeepL key or DeepL error),
+ * null when nothing needed translating.
+ */
+async function translateMissing(texts: Texts, old: Texts | null): Promise<boolean | null> {
+  let needed = false;
+  let failed = false;
+  await Promise.all(
+    OTHER.map(async (l) => {
+      const fields = (['name', 'intro'] as const).filter((f) => {
+        const value = texts[f][l] ?? '';
+        if (!value) return true;
+        // English changed and this language still holds what was stored before: it belongs to the old English
+        const enChanged = (old?.[f].en ?? '') !== (texts[f].en ?? '');
+        return enChanged && value === (old?.[f][l] ?? '');
+      });
+      if (!fields.length) return;
+      needed = true;
+      const out = await translateFromEnglish(
+        fields.map((f) => texts[f].en ?? ''),
+        l,
+      );
+      if (!out) {
+        failed = true;
+        // keep an empty language empty (the website then shows English); drop a text that no longer matches
+        for (const f of fields) if ((old?.[f].en ?? '') !== (texts[f].en ?? '')) texts[f][l] = '';
+        return;
+      }
+      fields.forEach((f, i) => (texts[f][l] = out[i]));
+    }),
+  );
+  return needed ? !failed : null;
 }
 
 /** Deletes an empty category (admin → Categories → Edit → Delete). Categories with products are kept. */
