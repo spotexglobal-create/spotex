@@ -9,9 +9,9 @@ import type messages from '@/messages/en.json';
 /**
  * Built-in categories: used when there is no database (or it has no categories yet) and by the seed.
  * With a database, admin → Categories is the real list: categories can be added and deleted there.
- * ('belts' is shown as "BJJ Belts", 'bags' as "Gi Bags".)
+ * Trimmed to the client's list on 2026-12-01.
  */
-export const CATEGORY_SLUGS = ['bjj-gis', 'judo-uniforms', 'rash-guards', 'mma-shorts', 'bags', 'belts'] as const;
+export const CATEGORY_SLUGS = ['bjj-gis', 'judo-uniforms', 'nogi-products', 'belts', 'key-chains'] as const;
 
 /** A category's web address part, e.g. "bjj-gis". Any category stored in the database. */
 export type CategorySlug = string;

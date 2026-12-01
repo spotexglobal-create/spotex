@@ -429,27 +429,23 @@
     "categories": {
       "bjj-gis": {
         "name": "BJJ-Uniformen",
-        "intro": "Brazilian-Jiu-Jitsu-Gis von 280 bis 550 GSM in Pearl-, Gold-, All-Play-, Honeycomb- und weiteren Webarten, mit Hosen aus Ripstop, Baumwoll-Twill oder Canvas. Auf Bestellung in allen IBJJF-zugelassenen Farben, mit dem Branding Ihrer Akademie."
+        "intro": "BJJ-Gis in 280, 350, 380, 450 und 550 GSM, in allen IBJJF-zugelassenen Farben. Webarten: Pearl, Judo All-Play, Chess, Hemp, Bambus-Baumwolle, Gold, Pearl Plus, Honeycomb und Diamond. Hosen aus Ripstop, Baumwoll-Twill oder Baby-Canvas, 8 bis 12 oz."
       },
       "judo-uniforms": {
         "name": "Judoanzüge",
-        "intro": "Judo-Anzüge in drei Gewichten: 450 GSM Academy, 550 GSM Challenger und 750 GSM Winner, mit Hosen aus 100 % Baumwoll-Drill. In Weiß, Blau, Schwarz oder Pink."
+        "intro": "Judoanzüge in 450, 550 und 750 GSM, in Weiß, Blau, Schwarz oder Pink."
+      },
+      "nogi-products": {
+        "name": "No-Gi-Produkte",
+        "intro": "Rashguards, MMA-Shorts, Spats, Kompressionsshorts, Muay-Thai-Shorts, Hoodies, Jacken mit Reißverschluss, Trainingshosen, sublimierte Gi-Taschen, Duffel Bags, Umhängetaschen, Ringertrikots, Kopftücher und sublimierte Handtücher."
       },
       "belts": {
-        "name": "BJJ-Gürtel",
-        "intro": "Graduierungsgürtel für BJJ und Judo, Gürtel mit Metallschlaufe, Meistergürtel, Gürtel mit 13 Steppreihen, 350-GSM-Gi-Stoff-Gürtel und Freizeitgürtel, in allen Gürtelfarben und den Größen S bis 3XL."
+        "name": "Gürtel",
+        "intro": "BJJ-Gürtel, Karategürtel, Gürtel mit Metallschlaufe, Meistergürtel und Gürtel mit 13 Steppreihen."
       },
-      "mma-shorts": {
-        "name": "MMA-Shorts",
-        "intro": "Vollflächig sublimierte MMA- und Grappling-Shorts aus Stretch-Polyester, bedruckt mit Ihren Designs und Teamfarben."
-      },
-      "rash-guards": {
-        "name": "Rashguard",
-        "intro": "Kurz- und langärmelige Rash Guards aus Kompressionsstoff, sublimiert mit Ihren Designs und Gurtfarben."
-      },
-      "bags": {
-        "name": "Gi-Taschen",
-        "intro": "Sublimierte Gi-Taschen, Gi-Rucksäcke, Duffel Bags und Umhängetaschen, mit dem Branding Ihrer Akademie."
+      "key-chains": {
+        "name": "Schlüsselanhänger",
+        "intro": "Schlüsselanhänger in allen gängigen Farben."
       }
     },
     "types": {

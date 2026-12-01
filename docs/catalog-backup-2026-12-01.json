@@ -1,0 +1,1640 @@
+{
+  "takenAt": "2026-12-01T07:02:56.813Z",
+  "products": [
+    {
+      "_id": "6b03d811d8d6dc346f961a98",
+      "slug": "si-jju-1001",
+      "__v": 0,
+      "category": "bjj-gis",
+      "code": "SI-JJU-1001",
+      "createdAt": "2026-11-23T06:07:13.382Z",
+      "featured": true,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599006/spotex/products/jiu-jitsu-uniforms-si-jju-1001-631636-1775541913.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599006/spotex/products/jiu-jitsu-uniforms-si-jju-1001-361636-1775541915.webp"
+      ],
+      "order": 0,
+      "specs": [
+        {
+          "label": "weave",
+          "value": "pearl"
+        },
+        {
+          "label": "jacket",
+          "value": "polyCotton"
+        },
+        {
+          "label": "weight",
+          "value": "cotton"
+        },
+        {
+          "label": "pants",
+          "value": "sToXxxl"
+        }
+      ],
+      "type": "bjjGi",
+      "updatedAt": "2026-11-23T06:23:05.805Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961a99",
+      "slug": "si-jju-1002",
+      "__v": 0,
+      "category": "bjj-gis",
+      "code": "SI-JJU-1002",
+      "createdAt": "2026-11-23T06:07:13.382Z",
+      "featured": true,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599006/spotex/products/jiu-jitsu-uniform-si-jju-1002-778279-1775542141.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599006/spotex/products/jiu-jitsu-uniform-si-jju-1002-118840-1775542142.webp"
+      ],
+      "order": 1,
+      "specs": [
+        {
+          "label": "weave",
+          "value": "pearl"
+        },
+        {
+          "label": "jacket",
+          "value": "polyCotton"
+        },
+        {
+          "label": "weight",
+          "amount": 280,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "ripstop"
+        }
+      ],
+      "type": "bjjGi",
+      "updatedAt": "2026-11-23T06:07:13.382Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961a9a",
+      "slug": "si-jju-1003",
+      "__v": 0,
+      "category": "bjj-gis",
+      "code": "SI-JJU-1003",
+      "createdAt": "2026-11-23T06:07:13.382Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599007/spotex/products/jiu-jitsu-uniforms-si-jju-1003-399358-1775542290.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599007/spotex/products/jiu-jitsu-uniforms-si-jju-1003-623749-1775542291.webp"
+      ],
+      "order": 2,
+      "specs": [
+        {
+          "label": "weave",
+          "value": "gold"
+        },
+        {
+          "label": "jacket",
+          "value": "cotton"
+        },
+        {
+          "label": "weight",
+          "amount": 350,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "ripstopCotton"
+        }
+      ],
+      "type": "bjjGi",
+      "updatedAt": "2026-11-23T06:07:13.382Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961a9b",
+      "slug": "si-jju-1004",
+      "__v": 0,
+      "category": "bjj-gis",
+      "code": "SI-JJU-1004",
+      "createdAt": "2026-11-23T06:07:13.382Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599007/spotex/products/jiu-jitsu-uniforms-si-jju-1004-106869-1775542391.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599007/spotex/products/jiu-jitsu-uniforms-si-jju-1004-4335-1775542392.webp"
+      ],
+      "order": 3,
+      "specs": [
+        {
+          "label": "weave",
+          "value": "gold"
+        },
+        {
+          "label": "jacket",
+          "value": "cotton"
+        },
+        {
+          "label": "weight",
+          "amount": 350,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "ripstopCotton"
+        }
+      ],
+      "type": "bjjGi",
+      "updatedAt": "2026-11-23T06:07:13.382Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961a9c",
+      "slug": "si-jju-1005",
+      "__v": 0,
+      "category": "bjj-gis",
+      "code": "SI-JJU-1005",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599007/spotex/products/jiu-jitsu-uniforms-si-jju-1005-318594-1775542495.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599007/spotex/products/jiu-jitsu-uniforms-si-jju-1005-235977-1775542497.webp"
+      ],
+      "order": 4,
+      "specs": [
+        {
+          "label": "weave",
+          "value": "gold"
+        },
+        {
+          "label": "jacket",
+          "value": "cotton"
+        },
+        {
+          "label": "weight",
+          "amount": 350,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "ripstopCotton"
+        }
+      ],
+      "type": "bjjGi",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961a9d",
+      "slug": "si-jju-1006",
+      "__v": 0,
+      "category": "bjj-gis",
+      "code": "SI-JJU-1006",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599008/spotex/products/jiu-jitsu-uniforms-si-jju-1006-941276-1775542588.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599008/spotex/products/jiu-jitsu-uniforms-si-jju-1006-773304-1775542589.webp"
+      ],
+      "order": 5,
+      "specs": [
+        {
+          "label": "weave",
+          "value": "allPlay"
+        },
+        {
+          "label": "jacket",
+          "value": "bambooCotton"
+        },
+        {
+          "label": "weight",
+          "amount": 400,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "ripstop10oz"
+        }
+      ],
+      "type": "bjjGi",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961a9e",
+      "slug": "si-jju-1007",
+      "__v": 0,
+      "category": "bjj-gis",
+      "code": "SI-JJU-1007",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599008/spotex/products/jiu-jitsu-uniforms-si-jju-1007-64771-1775542673.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599008/spotex/products/jiu-jitsu-uniforms-si-jju-1007-834909-1775542675.webp"
+      ],
+      "order": 6,
+      "specs": [
+        {
+          "label": "weave",
+          "value": "allPlay"
+        },
+        {
+          "label": "jacket",
+          "value": "bambooCotton"
+        },
+        {
+          "label": "weight",
+          "amount": 400,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "ripstop10oz"
+        }
+      ],
+      "type": "bjjGi",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961aa0",
+      "slug": "si-jju-1009",
+      "__v": 0,
+      "category": "bjj-gis",
+      "code": "SI-JJU-1009",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599008/spotex/products/jiu-jitsu-uniforms-si-jju-1009-173170-1775542992.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599008/spotex/products/jiu-jitsu-uniforms-si-jju-1009-335527-1775542993.webp"
+      ],
+      "order": 8,
+      "specs": [
+        {
+          "label": "weave",
+          "value": "pearl"
+        },
+        {
+          "label": "jacket",
+          "value": "cotton"
+        },
+        {
+          "label": "weight",
+          "amount": 350,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "ripstopCotton"
+        }
+      ],
+      "type": "bjjGi",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961a9f",
+      "slug": "si-jju-1008",
+      "__v": 0,
+      "category": "bjj-gis",
+      "code": "SI-JJU-1008",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599009/spotex/products/jiu-jitsu-uniforms-si-jju-1008-332339-1775542756.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599009/spotex/products/jiu-jitsu-uniforms-si-jju-1008-947954-1775542757.webp"
+      ],
+      "order": 7,
+      "specs": [
+        {
+          "label": "weave",
+          "value": "allPlay"
+        },
+        {
+          "label": "jacket",
+          "value": "bambooCotton"
+        },
+        {
+          "label": "weight",
+          "amount": 400,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "ripstop10oz"
+        }
+      ],
+      "type": "bjjGi",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961aa1",
+      "slug": "si-ju-1001",
+      "__v": 0,
+      "category": "judo-uniforms",
+      "code": "SI-JU-1001",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": true,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599009/spotex/products/judo-uniforms-si-ju-1001-987222-1775543618.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599009/spotex/products/judo-uniforms-si-ju-1001-214115-1775543625.webp"
+      ],
+      "line": "Academy",
+      "order": 9,
+      "specs": [
+        {
+          "label": "jacket",
+          "value": "polyCotton"
+        },
+        {
+          "label": "weight",
+          "amount": 450,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "drillCotton"
+        }
+      ],
+      "type": "judoUniform",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961aa2",
+      "slug": "si-ju-1002",
+      "__v": 0,
+      "category": "judo-uniforms",
+      "code": "SI-JU-1002",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599009/spotex/products/judo-uniforms-si-ju-1002-866068-1775543725.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599010/spotex/products/judo-uniforms-si-ju-1002-523020-1775543727.webp"
+      ],
+      "line": "Academy",
+      "order": 10,
+      "specs": [
+        {
+          "label": "jacket",
+          "value": "polyCotton"
+        },
+        {
+          "label": "weight",
+          "amount": 450,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "drillCotton"
+        }
+      ],
+      "type": "judoUniform",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961aa3",
+      "slug": "si-ju-1003",
+      "__v": 0,
+      "category": "judo-uniforms",
+      "code": "SI-JU-1003",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599010/spotex/products/judo-uniforms-si-ju-1003-153351-1775543799.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599010/spotex/products/judo-uniforms-si-ju-1003-561835-1775543804.webp"
+      ],
+      "line": "Academy",
+      "order": 11,
+      "specs": [
+        {
+          "label": "jacket",
+          "value": "polyCotton"
+        },
+        {
+          "label": "weight",
+          "amount": 450,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "drillCotton"
+        }
+      ],
+      "type": "judoUniform",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961aa4",
+      "slug": "si-ju-1004",
+      "__v": 0,
+      "category": "judo-uniforms",
+      "code": "SI-JU-1004",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599010/spotex/products/judo-uniforms-si-ju-1004-477428-1775543864.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599011/spotex/products/judo-uniforms-si-ju-1004-759763-1775543866.webp"
+      ],
+      "line": "Academy",
+      "order": 12,
+      "specs": [
+        {
+          "label": "jacket",
+          "value": "polyCotton"
+        },
+        {
+          "label": "weight",
+          "amount": 450,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "drillCotton"
+        }
+      ],
+      "type": "judoUniform",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961aa5",
+      "slug": "si-ju-1005",
+      "__v": 0,
+      "category": "judo-uniforms",
+      "code": "SI-JU-1005",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": true,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599010/spotex/products/judo-uniforms-si-ju-1005-190467-1775543959.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599010/spotex/products/judo-uniforms-si-ju-1005-785431-1775543961.webp"
+      ],
+      "line": "Challenger",
+      "order": 13,
+      "specs": [
+        {
+          "label": "jacket",
+          "value": "polyCotton"
+        },
+        {
+          "label": "weight",
+          "amount": 550,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "drillCotton"
+        }
+      ],
+      "type": "judoUniform",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961aa6",
+      "slug": "si-ju-1006",
+      "__v": 0,
+      "category": "judo-uniforms",
+      "code": "SI-JU-1006",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599011/spotex/products/judo-uniforms-si-ju-1006-97532-1775544021.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599011/spotex/products/judo-uniforms-si-ju-1006-561736-1775544023.webp"
+      ],
+      "line": "Challenger",
+      "order": 14,
+      "specs": [
+        {
+          "label": "jacket",
+          "value": "polyCotton"
+        },
+        {
+          "label": "weight",
+          "amount": 550,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "drillCotton"
+        }
+      ],
+      "type": "judoUniform",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961aa7",
+      "slug": "si-ju-1007",
+      "__v": 0,
+      "category": "judo-uniforms",
+      "code": "SI-JU-1007",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599011/spotex/products/judo-uniforms-si-ju-1007-109627-1775544152.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599011/spotex/products/judo-uniforms-si-ju-1007-969900-1775544154.webp"
+      ],
+      "line": "Winner",
+      "order": 15,
+      "specs": [
+        {
+          "label": "jacket",
+          "value": "polyCotton"
+        },
+        {
+          "label": "weight",
+          "amount": 750,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "drillCotton"
+        }
+      ],
+      "type": "judoUniform",
+      "updatedAt": "2026-11-25T07:39:02.484Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961aa8",
+      "slug": "si-ju-1008",
+      "__v": 0,
+      "category": "judo-uniforms",
+      "code": "SI-JU-1008",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599011/spotex/products/judo-uniforms-si-ju-1008-404480-1775544230.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599012/spotex/products/judo-uniforms-si-ju-1008-855150-1775544232.webp"
+      ],
+      "line": "Winner",
+      "order": 16,
+      "specs": [
+        {
+          "label": "jacket",
+          "value": "polyCotton"
+        },
+        {
+          "label": "weight",
+          "amount": 750,
+          "unit": "gsm"
+        },
+        {
+          "label": "pants",
+          "value": "drillCotton"
+        }
+      ],
+      "type": "judoUniform",
+      "updatedAt": "2026-11-25T07:39:50.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961abc",
+      "slug": "jjb-101-sti-01",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-101 (STI-01)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": true,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599015/spotex/products/bjj-belts-jjb-101-sti-01-273480-1731403590.webp"
+      ],
+      "order": 36,
+      "specs": [
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "use",
+          "value": "bjjRank"
+        }
+      ],
+      "type": "bjjBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961abd",
+      "slug": "jjb-101-sti-02",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-101 (STI-02)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599015/spotex/products/bjj-belts-jjb-101-sti-02-601904-1731403877.webp"
+      ],
+      "order": 37,
+      "specs": [
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "use",
+          "value": "bjjRank"
+        }
+      ],
+      "type": "bjjBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961abe",
+      "slug": "jjb-101-sti-03",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-101 (STI-03)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599015/spotex/products/bjj-belts-jjb-101-sti-03-234841-1731403914.webp"
+      ],
+      "order": 38,
+      "specs": [
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "use",
+          "value": "bjjRank"
+        }
+      ],
+      "type": "bjjBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961abf",
+      "slug": "jjb-101-sti-04",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-101 (STI-04)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599016/spotex/products/bjj-belts-jjb-101-sti-04-274474-1731403993.webp"
+      ],
+      "order": 39,
+      "specs": [
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "use",
+          "value": "bjjRank"
+        }
+      ],
+      "type": "bjjBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ac0",
+      "slug": "jjb-101-sti-05",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-101 (STI-05)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599016/spotex/products/bjj-belts-jjb-101-sti-05-320054-1731404077.webp"
+      ],
+      "order": 40,
+      "specs": [
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "use",
+          "value": "bjjRank"
+        }
+      ],
+      "type": "bjjBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ac1",
+      "slug": "jjb-101-sti-06",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-101 (STI-06)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599016/spotex/products/bjj-belts-jjb-101-sti-06-787974-1731404548.webp"
+      ],
+      "order": 41,
+      "specs": [
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "use",
+          "value": "bjjRank"
+        }
+      ],
+      "type": "bjjBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ac2",
+      "slug": "jjb-101-sti-07",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-101 (STI-07)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599016/spotex/products/bjj-belts-jjb-101-sti-07-968807-1731404684.webp"
+      ],
+      "order": 42,
+      "specs": [
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "use",
+          "value": "bjjRank"
+        }
+      ],
+      "type": "bjjBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ac3",
+      "slug": "jjb-101-sti-08",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-101 (STI-08)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599016/spotex/products/bjj-belts-jjb-101-sti-08-411752-1731404808.webp"
+      ],
+      "order": 43,
+      "specs": [
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "use",
+          "value": "bjjRank"
+        }
+      ],
+      "type": "bjjBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ac7",
+      "slug": "jjb103-sti-03",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB103 (STI-03)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599016/spotex/products/bjj-350-gram-belts-jjb103sti-03350-gsm-gi-fabric-467573-1731411531.webp"
+      ],
+      "order": 47,
+      "specs": [
+        {
+          "label": "weight",
+          "amount": 350,
+          "unit": "gsm"
+        },
+        {
+          "label": "jacket",
+          "value": "giFabric"
+        },
+        {
+          "label": "sizes",
+          "value": "sToXxxl"
+        },
+        {
+          "label": "colours",
+          "value": "allRanks"
+        }
+      ],
+      "type": "giFabricBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ac8",
+      "slug": "jjb103-sti-04",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB103 (STI-04)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599016/spotex/products/bjj-350-gram-belts-jjb103sti-04350-gsm-gi-fabric-500625-1731411612.webp"
+      ],
+      "order": 48,
+      "specs": [
+        {
+          "label": "weight",
+          "amount": 350,
+          "unit": "gsm"
+        },
+        {
+          "label": "jacket",
+          "value": "giFabric"
+        },
+        {
+          "label": "sizes",
+          "value": "sToXxxl"
+        },
+        {
+          "label": "colours",
+          "value": "allRanks"
+        }
+      ],
+      "type": "giFabricBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ac6",
+      "slug": "jjb103-sti-02",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB103 (STI-02)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599017/spotex/products/bjj-350-gram-belts-jjb103sti-02350-gsm-gi-fabric-791091-1731411452.webp"
+      ],
+      "order": 46,
+      "specs": [
+        {
+          "label": "weight",
+          "amount": 350,
+          "unit": "gsm"
+        },
+        {
+          "label": "jacket",
+          "value": "giFabric"
+        },
+        {
+          "label": "sizes",
+          "value": "sToXxxl"
+        },
+        {
+          "label": "colours",
+          "value": "allRanks"
+        }
+      ],
+      "type": "giFabricBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ac4",
+      "slug": "jjb-101-sti-09",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-101 (STI-09)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599017/spotex/products/bjj-belts-jjb-101-sti-09-479193-1731404886.webp"
+      ],
+      "order": 44,
+      "specs": [
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "use",
+          "value": "bjjRank"
+        }
+      ],
+      "type": "bjjBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ac5",
+      "slug": "jjb103-sti-01",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB103 (STI-01)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599017/spotex/products/bjj-350-gram-belts-jjb103sti-01350-gsm-gi-fabric-353397-1731411359.webp"
+      ],
+      "order": 45,
+      "specs": [
+        {
+          "label": "weight",
+          "amount": 350,
+          "unit": "gsm"
+        },
+        {
+          "label": "jacket",
+          "value": "giFabric"
+        },
+        {
+          "label": "sizes",
+          "value": "sToXxxl"
+        },
+        {
+          "label": "colours",
+          "value": "allRanks"
+        }
+      ],
+      "type": "giFabricBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ac9",
+      "slug": "jjb-103-sti-01",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-103 (STI-01)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599017/spotex/products/bjj-350-gram-belts-jjb-103-sti-01-350-gsm-gi-fabric-410089-1731411945.webp"
+      ],
+      "order": 49,
+      "specs": [
+        {
+          "label": "weight",
+          "amount": 350,
+          "unit": "gsm"
+        },
+        {
+          "label": "jacket",
+          "value": "giFabric"
+        },
+        {
+          "label": "sizes",
+          "value": "sToXxxl"
+        },
+        {
+          "label": "colours",
+          "value": "allRanks"
+        }
+      ],
+      "type": "giFabricBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961acd",
+      "slug": "jjb-102-sti-03",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-102 (STI-03)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599017/spotex/products/casual-belts-jjb-102-sti-03-327555-1731410691.webp"
+      ],
+      "order": 53,
+      "specs": [
+        {
+          "label": "width",
+          "amount": 4,
+          "unit": "cm"
+        },
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "sizes",
+          "value": "sToXxxl"
+        }
+      ],
+      "type": "casualBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961aca",
+      "slug": "jjb103-sti-22",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB103 (STI-22)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599018/spotex/products/bjj-350-gram-belts-jjb103sti-22350-gsm-gi-fabric-488308-1731411989.webp"
+      ],
+      "order": 50,
+      "specs": [
+        {
+          "label": "weight",
+          "amount": 350,
+          "unit": "gsm"
+        },
+        {
+          "label": "jacket",
+          "value": "giFabric"
+        },
+        {
+          "label": "sizes",
+          "value": "sToXxxl"
+        },
+        {
+          "label": "colours",
+          "value": "allRanks"
+        }
+      ],
+      "type": "giFabricBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ace",
+      "slug": "jjb-102-sti-04",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-102 (STI-04)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599018/spotex/products/casual-belts-jjb-102-sti-04-361226-1731410881.webp"
+      ],
+      "order": 54,
+      "specs": [
+        {
+          "label": "width",
+          "amount": 4,
+          "unit": "cm"
+        },
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "sizes",
+          "value": "sToXxxl"
+        }
+      ],
+      "type": "casualBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961acb",
+      "slug": "jjb-102-sti-01",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-102 (STI-01)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599018/spotex/products/casual-belts-jjb-102-sti-01-48253-1731410493.webp"
+      ],
+      "order": 51,
+      "specs": [
+        {
+          "label": "width",
+          "amount": 4,
+          "unit": "cm"
+        },
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "sizes",
+          "value": "sToXxxl"
+        }
+      ],
+      "type": "casualBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961acf",
+      "slug": "jjb-102-sti-05",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-102 (STI-05)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599018/spotex/products/casual-belts-jjb-102-sti-05-437927-1731410933.webp"
+      ],
+      "order": 55,
+      "specs": [
+        {
+          "label": "width",
+          "amount": 4,
+          "unit": "cm"
+        },
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "sizes",
+          "value": "sToXxxl"
+        }
+      ],
+      "type": "casualBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961acc",
+      "slug": "jjb-102-sti-02",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-102 (STI-02)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599018/spotex/products/casual-belts-jjb-102-sti-02-865821-1731410570.webp"
+      ],
+      "order": 52,
+      "specs": [
+        {
+          "label": "width",
+          "amount": 4,
+          "unit": "cm"
+        },
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "sizes",
+          "value": "sToXxxl"
+        }
+      ],
+      "type": "casualBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ad0",
+      "slug": "jjb-102-sti-06",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-102 (STI-06)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599018/spotex/products/casual-belts-jjb-102-sti-06-685400-1731410991.webp"
+      ],
+      "order": 56,
+      "specs": [
+        {
+          "label": "width",
+          "amount": 4,
+          "unit": "cm"
+        },
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "sizes",
+          "value": "sToXxxl"
+        }
+      ],
+      "type": "casualBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ad1",
+      "slug": "jjb-102-sti-21",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-102 (STI-21)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599019/spotex/products/casual-belts-jjb-102-sti-21-487592-1731411151.webp"
+      ],
+      "order": 57,
+      "specs": [
+        {
+          "label": "width",
+          "amount": 4,
+          "unit": "cm"
+        },
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "sizes",
+          "value": "sToXxxl"
+        }
+      ],
+      "type": "casualBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ad2",
+      "slug": "jjb-102-sti-22",
+      "__v": 0,
+      "category": "belts",
+      "code": "JJB-102 (STI-22)",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599019/spotex/products/casual-belts-jjb-102-sti-22-408641-1731411196.webp"
+      ],
+      "order": 58,
+      "specs": [
+        {
+          "label": "width",
+          "amount": 4,
+          "unit": "cm"
+        },
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "sizes",
+          "value": "sToXxxl"
+        }
+      ],
+      "type": "casualBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ad3",
+      "slug": "j-101-sti-1",
+      "__v": 0,
+      "category": "belts",
+      "code": "J-101 STI-1",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599019/spotex/products/judo-belt-j-101-sti-1-131668-1731412144.webp"
+      ],
+      "order": 59,
+      "specs": [
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "use",
+          "value": "judoRank"
+        }
+      ],
+      "type": "judoBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ad4",
+      "slug": "j-101-sti-2",
+      "__v": 0,
+      "category": "belts",
+      "code": "J-101 STI-2",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599019/spotex/products/judo-belt-j-101-sti-2-301223-1731412444.webp"
+      ],
+      "order": 60,
+      "specs": [
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "use",
+          "value": "judoRank"
+        }
+      ],
+      "type": "judoBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ad5",
+      "slug": "j-101-sti-3",
+      "__v": 0,
+      "category": "belts",
+      "code": "J-101 STI-3",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599019/spotex/products/judo-belt-j-101-sti-3-833946-1731412612.webp"
+      ],
+      "order": 61,
+      "specs": [
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "use",
+          "value": "judoRank"
+        }
+      ],
+      "type": "judoBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ad6",
+      "slug": "j-101-sti-4",
+      "__v": 0,
+      "category": "belts",
+      "code": "J-101 STI-4",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599019/spotex/products/judo-belt-j-101-sti-4-899382-1731412656.webp"
+      ],
+      "order": 62,
+      "specs": [
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "use",
+          "value": "judoRank"
+        }
+      ],
+      "type": "judoBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ad7",
+      "slug": "j-101-sti-5",
+      "__v": 0,
+      "category": "belts",
+      "code": "J-101 STI-5",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599019/spotex/products/judo-belt-j-101-sti-5-256849-1731412697.webp"
+      ],
+      "order": 63,
+      "specs": [
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "use",
+          "value": "judoRank"
+        }
+      ],
+      "type": "judoBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ad8",
+      "slug": "j-101-sti-6",
+      "__v": 0,
+      "category": "belts",
+      "code": "J-101 STI-6",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599020/spotex/products/judo-belt-j-101-sti-6-413231-1731412734.webp"
+      ],
+      "order": 64,
+      "specs": [
+        {
+          "label": "colours",
+          "value": "allRanks"
+        },
+        {
+          "label": "use",
+          "value": "judoRank"
+        }
+      ],
+      "type": "judoBelt",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ad9",
+      "slug": "si-mms-1001",
+      "__v": 0,
+      "category": "mma-shorts",
+      "code": "SI-MMS-1001",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": false,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599020/spotex/products/mma-short-si-mms-1001-887091-1775555265.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599020/spotex/products/mma-short-si-mms-1001-105218-1775555267.webp"
+      ],
+      "order": 65,
+      "specs": [
+        {
+          "label": "print",
+          "value": "sublimated"
+        },
+        {
+          "label": "jacket",
+          "value": "polyester"
+        }
+      ],
+      "type": "mmaShorts",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961ada",
+      "slug": "si-ms-1001",
+      "__v": 0,
+      "category": "mma-shorts",
+      "code": "SI-MS-1001",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": true,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599020/spotex/products/mma-shorts-si-ms-1001-813389-1775545568.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599020/spotex/products/mma-shorts-si-ms-1001-84188-1775545570.webp"
+      ],
+      "order": 66,
+      "specs": [
+        {
+          "label": "print",
+          "value": "sublimated"
+        },
+        {
+          "label": "jacket",
+          "value": "polyester"
+        }
+      ],
+      "type": "mmaShorts",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    },
+    {
+      "_id": "6b03d811d8d6dc346f961add",
+      "slug": "si-gbp-1001",
+      "__v": 0,
+      "category": "bags",
+      "code": "SI-GBP-1001",
+      "createdAt": "2026-11-23T06:07:13.383Z",
+      "featured": true,
+      "images": [
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599021/spotex/products/gi-bag-pack-si-gbp-1001-432446-1775544337.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599021/spotex/products/gi-bag-pack-si-gbp-1001-371366-1775544335.webp",
+        "https://res.cloudinary.com/vmom2s9f/image/upload/v1795599021/spotex/products/gi-bag-pack-si-gbp-1001-411624-1775544342.webp"
+      ],
+      "order": 69,
+      "specs": [
+        {
+          "label": "use",
+          "value": "giAndGear"
+        }
+      ],
+      "type": "giBag",
+      "updatedAt": "2026-11-23T06:07:13.383Z",
+      "visible": true
+    }
+  ],
+  "categories": [
+    {
+      "_id": "6b06aa9217738b3069461d0f",
+      "slug": "bjj-gis",
+      "__v": 0,
+      "cover": "",
+      "createdAt": "2026-11-25T09:29:54.070Z",
+      "intro": {
+        "en": "Brazilian Jiu-Jitsu gis from 280 to 550 GSM in pearl, gold, all-play, honeycomb and other weaves, with ripstop, cotton twill or canvas pants. Made to order in every IBJJF-approved colour, with your academy branding.",
+        "de": "Brazilian-Jiu-Jitsu-Gis von 280 bis 550 GSM in Pearl-, Gold-, All-Play-, Honeycomb- und weiteren Webarten, mit Hosen aus Ripstop, Baumwoll-Twill oder Canvas. Auf Bestellung in allen IBJJF-zugelassenen Farben, mit dem Branding Ihrer Akademie.",
+        "no": "Brasiliansk jiu-jitsu-gier fra 280 til 550 GSM i pearl, gold, all-play, honeycomb og andre vev, med bukser i ripstop, bomullstwill eller canvas. Lages på bestilling i alle IBJJF-godkjente farger, med akademiets merkevare.",
+        "it": "Gi di Brazilian Jiu-Jitsu da 280 a 550 GSM in trama pearl, gold, all-play, honeycomb e altre, con pantaloni in ripstop, twill di cotone o canvas. Su ordinazione in tutti i colori approvati IBJJF, con il marchio della tua accademia.",
+        "fr": "Kimonos de jiu-jitsu brésilien de 280 à 550 GSM en tissage pearl, gold, all-play, honeycomb et autres, avec pantalon en ripstop, sergé de coton ou canvas. Fabriqués sur commande dans toutes les couleurs approuvées IBJJF, aux couleurs de votre académie."
+      },
+      "name": {
+        "en": "BJJ Uniforms",
+        "de": "BJJ-Uniformen",
+        "no": "BJJ-uniformer",
+        "it": "Uniformi BJJ",
+        "fr": "Kimonos de JJB"
+      },
+      "order": 0,
+      "updatedAt": "2026-11-25T09:56:47.210Z",
+      "visible": true
+    },
+    {
+      "_id": "6b06aa9217738b3069461d10",
+      "slug": "judo-uniforms",
+      "__v": 0,
+      "cover": "",
+      "createdAt": "2026-11-25T09:29:54.070Z",
+      "intro": {
+        "en": "Judo gis in three weights: 450 GSM Academy, 550 GSM Challenger and 750 GSM Winner, with 100% cotton drill pants. In white, blue, black or pink.",
+        "de": "Judo-Anzüge in drei Gewichten: 450 GSM Academy, 550 GSM Challenger und 750 GSM Winner, mit Hosen aus 100 % Baumwoll-Drill. In Weiß, Blau, Schwarz oder Pink.",
+        "no": "Judodrakter i tre vekter: 450 GSM Academy, 550 GSM Challenger og 750 GSM Winner, med bukser i 100 % bomullsdrill. I hvit, blå, svart eller rosa.",
+        "it": "Judogi in tre pesi: 450 GSM Academy, 550 GSM Challenger e 750 GSM Winner, con pantaloni in drill 100% cotone. In bianco, blu, nero o rosa.",
+        "fr": "Judogis en trois grammages : 450 GSM Academy, 550 GSM Challenger et 750 GSM Winner, avec pantalon en drill 100 % coton. En blanc, bleu, noir ou rose."
+      },
+      "name": {
+        "en": "Judo Uniforms",
+        "de": "Judoanzüge",
+        "no": "Judodrakter",
+        "it": "Judogi",
+        "fr": "Judogis"
+      },
+      "order": 10,
+      "updatedAt": "2026-11-25T09:29:54.070Z",
+      "visible": true
+    },
+    {
+      "_id": "6b06aa9217738b3069461d14",
+      "slug": "belts",
+      "__v": 0,
+      "cover": "",
+      "createdAt": "2026-11-25T09:29:54.071Z",
+      "intro": {
+        "en": "BJJ and judo rank belts, metal-loop belts, master belts, 13-row stitched belts, 350 GSM gi-fabric belts and casual belts, in every rank colour and in sizes S to 3XL.",
+        "de": "Graduierungsgürtel für BJJ und Judo, Gürtel mit Metallschlaufe, Meistergürtel, Gürtel mit 13 Steppreihen, 350-GSM-Gi-Stoff-Gürtel und Freizeitgürtel, in allen Gürtelfarben und den Größen S bis 3XL.",
+        "no": "Gradsbelter for BJJ og judo, belter med metallløkke, masterbelter, belter med 13 sydde rader, 350 GSM gi-stoffbelter og fritidsbelter, i alle gradfarger og i størrelse S til 3XL.",
+        "it": "Cinture di grado per BJJ e judo, cinture con passante in metallo, cinture master, cinture a 13 cuciture, cinture in tessuto da gi 350 GSM e cinture casual, in tutti i colori di grado e nelle taglie dalla S alla 3XL.",
+        "fr": "Ceintures de grade de JJB et de judo, ceintures à boucle métallique, ceintures de maître, ceintures à 13 rangs de coutures, ceintures en tissu de kimono 350 GSM et ceintures casual, dans toutes les couleurs de grade, du S au 3XL."
+      },
+      "name": {
+        "en": "BJJ Belts",
+        "de": "BJJ-Gürtel",
+        "no": "BJJ-belter",
+        "it": "Cinture BJJ",
+        "fr": "Ceintures JJB"
+      },
+      "order": 50,
+      "updatedAt": "2026-11-25T09:29:54.071Z",
+      "visible": true
+    },
+    {
+      "_id": "6b06aa9217738b3069461d15",
+      "slug": "mma-shorts",
+      "__v": 0,
+      "cover": "",
+      "createdAt": "2026-11-25T09:29:54.071Z",
+      "intro": {
+        "en": "Fully sublimated MMA and grappling shorts in stretch polyester, printed with your designs and team colours.",
+        "de": "Vollflächig sublimierte MMA- und Grappling-Shorts aus Stretch-Polyester, bedruckt mit Ihren Designs und Teamfarben.",
+        "no": "Helsublimerte MMA- og grappling-shorts i stretch-polyester, trykket med ditt design og lagets farger.",
+        "it": "Pantaloncini MMA e grappling in poliestere elasticizzato a sublimazione totale, con le tue grafiche e i colori della squadra.",
+        "fr": "Shorts de MMA et de grappling en polyester stretch à sublimation intégrale, imprimés avec vos designs et les couleurs de votre équipe."
+      },
+      "name": {
+        "en": "MMA Shorts",
+        "de": "MMA-Shorts",
+        "no": "MMA-shorts",
+        "it": "Pantaloncini MMA",
+        "fr": "Shorts de MMA"
+      },
+      "order": 30,
+      "updatedAt": "2026-11-25T09:29:54.071Z",
+      "visible": true
+    },
+    {
+      "_id": "6b06aa9217738b3069461d18",
+      "slug": "bags",
+      "__v": 0,
+      "cover": "",
+      "createdAt": "2026-11-25T09:29:54.071Z",
+      "intro": {
+        "en": "Sublimated gi bags, gi backpacks, duffel bags and shoulder-strap bags, branded for your academy.",
+        "de": "Sublimierte Gi-Taschen, Gi-Rucksäcke, Duffel Bags und Umhängetaschen, mit dem Branding Ihrer Akademie.",
+        "no": "Sublimerte gi-bager, gi-ryggsekker, duffelbager og skulderbager, med akademiets merkevare.",
+        "it": "Borse per gi sublimate, zaini per gi, borsoni e borse a tracolla, con il marchio della tua accademia.",
+        "fr": "Sacs à kimono sublimés, sacs à dos pour kimono, sacs de sport et sacs à bandoulière, aux couleurs de votre académie."
+      },
+      "name": {
+        "en": "Gi Bags",
+        "de": "Gi-Taschen",
+        "no": "Gi-bager",
+        "it": "Borse per gi",
+        "fr": "Sacs à kimono"
+      },
+      "order": 40,
+      "updatedAt": "2026-11-25T09:29:54.071Z",
+      "visible": true
+    }
+  ]
+}

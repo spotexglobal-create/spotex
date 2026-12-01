@@ -95,6 +95,8 @@
 - [ ] Browser mein check: product mein 4–5 bari mobile photos upload kar ke speed dekhni hai
 - [x] Admin navigation: `(panel)/loading.tsx` (click karte hi loading dikhe + Next prefetch), sidebar/dashboard/products page ab saari categories ginte hain (band wali bhi, Categories page jaisi ginti), dashboard bar chart khaali database mein bhi theek (2026-12-01)
 - [ ] Browser mein check: sidebar links par click → loading turant dikhe; band category Products filter mein aaye
+- [x] Catalogue client ki list ke mutabiq (2026-12-01): 5 categories (BJJ Uniforms 6, Judo Uniforms 8, Nogi Products 3 = MMA Shorts + Gi Bag, Belts 9 BJJ belts, Key Chains 0). 23 products delete (BJJ 400 GSM x3, Gi-Fabric/Casual/Judo belts x20), MMA Shorts + Gi Bags categories delete. Har category ki description 5 languages mein GSM/colours/weaves/item list. Database + `src/data/products.ts` + messages + `CATEGORY_SLUGS`. Backup: `docs/catalog-backup-2026-12-01.json`
+- [ ] Photos chahiye: Nogi ke baaki items (Rash Guard, Spats, Hoodie…), Karate/Metal loop/Master/13-row belts, Key Chains. Admin se product add karne hain (Key Chains photo ke baghair website par nahi dikhe gi)
 - [ ] Browser mein check: category edit + save, cover upload, switch off karne pe website se category ghayab
 - [ ] Vercel pe bhi `CLOUDINARY_CLOUD_NAME/API_KEY/API_SECRET` daalne hain
 - Note: `public/products/` mein ab sirf 9 photos + `details/` hain (About, departments, home film ki design photos). Baaki 87 Cloudinary pe hain, local se hata di (2026-11-25)

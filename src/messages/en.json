@@ -429,27 +429,23 @@
     "categories": {
       "bjj-gis": {
         "name": "BJJ Uniforms",
-        "intro": "Brazilian Jiu-Jitsu gis from 280 to 550 GSM in pearl, gold, all-play, honeycomb and other weaves, with ripstop, cotton twill or canvas pants. Made to order in every IBJJF-approved colour, with your academy branding."
+        "intro": "BJJ gis in 280, 350, 380, 450 and 550 GSM, in every IBJJF-approved colour. Weaves: pearl, judo all-play, chess, hemp, bamboo cotton, gold, pearl plus, honeycomb and diamond. Pants in ripstop, cotton twill or baby canvas, 8 to 12 oz."
       },
       "judo-uniforms": {
         "name": "Judo Uniforms",
-        "intro": "Judo gis in three weights: 450 GSM Academy, 550 GSM Challenger and 750 GSM Winner, with 100% cotton drill pants. In white, blue, black or pink."
+        "intro": "Judo uniforms in 450, 550 and 750 GSM, in white, blue, black or pink."
+      },
+      "nogi-products": {
+        "name": "Nogi Products",
+        "intro": "Rash guards, MMA shorts, spats, compression shorts, Muay Thai shorts, hoodies, zipper jackets, warm-up pants, sublimated gi bags, duffel bags, shoulder-strap bags, wrestling singlets, head bandanas and sublimated towels."
       },
       "belts": {
-        "name": "BJJ Belts",
-        "intro": "BJJ and judo rank belts, metal-loop belts, master belts, 13-row stitched belts, 350 GSM gi-fabric belts and casual belts, in every rank colour and in sizes S to 3XL."
+        "name": "Belts",
+        "intro": "BJJ belts, karate belts, metal-loop belts, master belts and 13-row stitched belts."
       },
-      "mma-shorts": {
-        "name": "MMA Shorts",
-        "intro": "Fully sublimated MMA and grappling shorts in stretch polyester, printed with your designs and team colours."
-      },
-      "rash-guards": {
-        "name": "Rash Guard",
-        "intro": "Short and long sleeve rash guards in compression fabric, sublimated with your designs and rank colours."
-      },
-      "bags": {
-        "name": "Gi Bags",
-        "intro": "Sublimated gi bags, gi backpacks, duffel bags and shoulder-strap bags, branded for your academy."
+      "key-chains": {
+        "name": "Key Chains",
+        "intro": "Key chains in all regular colours."
       }
     },
     "types": {

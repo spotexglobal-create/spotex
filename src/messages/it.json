@@ -429,27 +429,23 @@
     "categories": {
       "bjj-gis": {
         "name": "Uniformi BJJ",
-        "intro": "Gi di Brazilian Jiu-Jitsu da 280 a 550 GSM in trama pearl, gold, all-play, honeycomb e altre, con pantaloni in ripstop, twill di cotone o canvas. Su ordinazione in tutti i colori approvati IBJJF, con il marchio della tua accademia."
+        "intro": "Gi di BJJ da 280, 350, 380, 450 e 550 GSM, in tutti i colori approvati IBJJF. Trame: pearl, judo all-play, chess, hemp, cotone di bambù, gold, pearl plus, honeycomb e diamond. Pantaloni in ripstop, twill di cotone o baby canvas, da 8 a 12 oz."
       },
       "judo-uniforms": {
         "name": "Judogi",
-        "intro": "Judogi in tre pesi: 450 GSM Academy, 550 GSM Challenger e 750 GSM Winner, con pantaloni in drill 100% cotone. In bianco, blu, nero o rosa."
+        "intro": "Judogi da 450, 550 e 750 GSM, in bianco, blu, nero o rosa."
+      },
+      "nogi-products": {
+        "name": "Prodotti No-Gi",
+        "intro": "Rash guard, pantaloncini MMA, spats, pantaloncini a compressione, pantaloncini Muay Thai, felpe con cappuccio, giacche con zip, pantaloni da riscaldamento, borse per gi sublimate, borsoni, borse a tracolla, body da lotta, bandane e asciugamani sublimati."
       },
       "belts": {
-        "name": "Cinture BJJ",
-        "intro": "Cinture di grado per BJJ e judo, cinture con passante in metallo, cinture master, cinture a 13 cuciture, cinture in tessuto da gi 350 GSM e cinture casual, in tutti i colori di grado e nelle taglie dalla S alla 3XL."
+        "name": "Cinture",
+        "intro": "Cinture BJJ, cinture da karate, cinture con passante in metallo, cinture master e cinture a 13 cuciture."
       },
-      "mma-shorts": {
-        "name": "Pantaloncini MMA",
-        "intro": "Pantaloncini MMA e grappling in poliestere elasticizzato a sublimazione totale, con le tue grafiche e i colori della squadra."
-      },
-      "rash-guards": {
-        "name": "Rash guard",
-        "intro": "Rash guard a manica corta e lunga in tessuto compressivo, sublimati con le tue grafiche e i colori delle cinture."
-      },
-      "bags": {
-        "name": "Borse per gi",
-        "intro": "Borse per gi sublimate, zaini per gi, borsoni e borse a tracolla, con il marchio della tua accademia."
+      "key-chains": {
+        "name": "Portachiavi",
+        "intro": "Portachiavi in tutti i colori standard."
       }
     },
     "types": {

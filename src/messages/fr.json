@@ -429,27 +429,23 @@
     "categories": {
       "bjj-gis": {
         "name": "Kimonos de JJB",
-        "intro": "Kimonos de jiu-jitsu brésilien de 280 à 550 GSM en tissage pearl, gold, all-play, honeycomb et autres, avec pantalon en ripstop, sergé de coton ou canvas. Fabriqués sur commande dans toutes les couleurs approuvées IBJJF, aux couleurs de votre académie."
+        "intro": "Kimonos de JJB en 280, 350, 380, 450 et 550 GSM, dans toutes les couleurs approuvées IBJJF. Tissages : pearl, judo all-play, chess, hemp, coton de bambou, gold, pearl plus, honeycomb et diamond. Pantalon en ripstop, sergé de coton ou baby canvas, de 8 à 12 oz."
       },
       "judo-uniforms": {
         "name": "Judogis",
-        "intro": "Judogis en trois grammages : 450 GSM Academy, 550 GSM Challenger et 750 GSM Winner, avec pantalon en drill 100 % coton. En blanc, bleu, noir ou rose."
+        "intro": "Judogis en 450, 550 et 750 GSM, en blanc, bleu, noir ou rose."
+      },
+      "nogi-products": {
+        "name": "Produits No-Gi",
+        "intro": "Rashguards, shorts de MMA, spats, shorts de compression, shorts de Muay Thai, sweats à capuche, vestes zippées, pantalons d'échauffement, sacs à kimono sublimés, sacs de sport, sacs à bandoulière, maillots de lutte, bandanas et serviettes sublimées."
       },
       "belts": {
-        "name": "Ceintures JJB",
-        "intro": "Ceintures de grade de JJB et de judo, ceintures à boucle métallique, ceintures de maître, ceintures à 13 rangs de coutures, ceintures en tissu de kimono 350 GSM et ceintures casual, dans toutes les couleurs de grade, du S au 3XL."
+        "name": "Ceintures",
+        "intro": "Ceintures de JJB, ceintures de karaté, ceintures à boucle métallique, ceintures de maître et ceintures à 13 rangs de coutures."
       },
-      "mma-shorts": {
-        "name": "Shorts de MMA",
-        "intro": "Shorts de MMA et de grappling en polyester stretch à sublimation intégrale, imprimés avec vos designs et les couleurs de votre équipe."
-      },
-      "rash-guards": {
-        "name": "Rashguard",
-        "intro": "Rashguards à manches courtes et longues en tissu de compression, sublimés avec vos designs et les couleurs de grade."
-      },
-      "bags": {
-        "name": "Sacs à kimono",
-        "intro": "Sacs à kimono sublimés, sacs à dos pour kimono, sacs de sport et sacs à bandoulière, aux couleurs de votre académie."
+      "key-chains": {
+        "name": "Porte-clés",
+        "intro": "Porte-clés dans toutes les couleurs standard."
       }
     },
     "types": {

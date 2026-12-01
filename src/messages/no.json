@@ -429,27 +429,23 @@
     "categories": {
       "bjj-gis": {
         "name": "BJJ-uniformer",
-        "intro": "Brasiliansk jiu-jitsu-gier fra 280 til 550 GSM i pearl, gold, all-play, honeycomb og andre vev, med bukser i ripstop, bomullstwill eller canvas. Lages på bestilling i alle IBJJF-godkjente farger, med akademiets merkevare."
+        "intro": "BJJ-gier i 280, 350, 380, 450 og 550 GSM, i alle IBJJF-godkjente farger. Vev: pearl, judo all-play, chess, hemp, bambusbomull, gold, pearl plus, honeycomb og diamond. Bukser i ripstop, bomullstwill eller baby canvas, 8 til 12 oz."
       },
       "judo-uniforms": {
         "name": "Judodrakter",
-        "intro": "Judodrakter i tre vekter: 450 GSM Academy, 550 GSM Challenger og 750 GSM Winner, med bukser i 100 % bomullsdrill. I hvit, blå, svart eller rosa."
+        "intro": "Judodrakter i 450, 550 og 750 GSM, i hvit, blå, svart eller rosa."
+      },
+      "nogi-products": {
+        "name": "No-gi-produkter",
+        "intro": "Rashguards, MMA-shorts, spats, kompresjonsshorts, Muay Thai-shorts, hettegensere, glidelåsjakker, treningsbukser, sublimerte gi-bager, duffelbager, skulderbager, brytedrakter, hodebandanaer og sublimerte håndklær."
       },
       "belts": {
-        "name": "BJJ-belter",
-        "intro": "Gradsbelter for BJJ og judo, belter med metallløkke, masterbelter, belter med 13 sydde rader, 350 GSM gi-stoffbelter og fritidsbelter, i alle gradfarger og i størrelse S til 3XL."
+        "name": "Belter",
+        "intro": "BJJ-belter, karatebelter, belter med metallløkke, masterbelter og belter med 13 sydde rader."
       },
-      "mma-shorts": {
-        "name": "MMA-shorts",
-        "intro": "Helsublimerte MMA- og grappling-shorts i stretch-polyester, trykket med ditt design og lagets farger."
-      },
-      "rash-guards": {
-        "name": "Rashguard",
-        "intro": "Rash guards med korte og lange ermer i kompresjonsstoff, sublimert med ditt design og beltefarger."
-      },
-      "bags": {
-        "name": "Gi-bager",
-        "intro": "Sublimerte gi-bager, gi-ryggsekker, duffelbager og skulderbager, med akademiets merkevare."
+      "key-chains": {
+        "name": "Nøkkelringer",
+        "intro": "Nøkkelringer i alle vanlige farger."
       }
     },
     "types": {
