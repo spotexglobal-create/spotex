@@ -39,7 +39,6 @@ export function CategoryForm({
   dbReady,
   created,
   untranslated,
-  translation,
 }: {
   category: CategoryFormData;
   dbReady: boolean;
@@ -47,7 +46,7 @@ export function CategoryForm({
   /** The last save could not translate the other languages. */
   untranslated?: boolean;
   /** DeepL is set up, so the other languages are written automatically. */
-  translation: boolean;
+  translation?: boolean;
 }) {
   const [state, action, saving] = useActionState<CategoryFormState, FormData>(saveCategory, {});
   const [, start] = useTransition();
@@ -55,9 +54,8 @@ export function CategoryForm({
   const [deleteError, setDeleteError] = useState('');
   const [slugHint, setSlugHint] = useState('');
   const [lang, setLang] = useState<CategoryLocale>('en');
-  // only English is needed; the other languages stay folded away unless the admin opens them
-  const [showOther, setShowOther] = useState(false);
-  const otherOpen = showOther || Boolean(state.fields?.some((f) => /_(de|no|it|fr)$/.test(f)));
+  // only English is shown (the other languages are translated on save); they open only to show a problem
+  const otherOpen = Boolean(state.fields?.some((f) => /_(de|no|it|fr)$/.test(f)));
   const current: CategoryLocale = otherOpen ? lang : 'en';
   const [cover, setCover] = useState(category.cover);
   const bad = (name: string) => (state.fields?.includes(name) ? '!border-brand' : '');
@@ -177,25 +175,6 @@ export function CategoryForm({
               </label>
             </div>
           ))}
-          <div className="border-t border-ink/[0.07] px-5 py-3 text-xs">
-            <button
-              type="button"
-              className="font-bold text-ink/70 hover:text-brand"
-              onClick={() => {
-                setShowOther(!otherOpen);
-                setLang('en');
-              }}
-            >
-              {otherOpen ? 'Hide other languages' : 'Other languages (optional) →'}
-            </button>
-            {!otherOpen && (
-              <span className="ml-2 text-ink/55">
-                {translation
-                  ? 'Not needed: German, Norwegian, Italian and French are translated automatically when you save.'
-                  : 'Not needed: empty languages show the English text.'}
-              </span>
-            )}
-          </div>
         </Card>
 
         <div className="space-y-6">
