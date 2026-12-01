@@ -41,6 +41,10 @@ export function CategoryForm({ category, dbReady, created }: { category: Categor
   const [deleteError, setDeleteError] = useState('');
   const [slugHint, setSlugHint] = useState('');
   const [lang, setLang] = useState<CategoryLocale>('en');
+  // only English is needed; the other languages stay folded away unless the admin opens them
+  const [showOther, setShowOther] = useState(false);
+  const otherOpen = showOther || Boolean(state.fields?.some((f) => /_(de|no|it|fr)$/.test(f)));
+  const current: CategoryLocale = otherOpen ? lang : 'en';
   const [cover, setCover] = useState(category.cover);
   const bad = (name: string) => (state.fields?.includes(name) ? '!border-brand' : '');
   const disabled = !dbReady || saving || deleting;
@@ -86,28 +90,30 @@ export function CategoryForm({ category, dbReady, created }: { category: Categor
         {/* texts */}
         <Card>
           <CardTitle title="Name and description" />
-          <div className="flex flex-wrap gap-1.5 border-b border-ink/10 px-5 py-3" role="tablist">
-            {LANGUAGES.map(([l, label]) => {
-              const missing = state.fields?.some((f) => f.endsWith(`_${l}`));
-              return (
-                <button
-                  key={l}
-                  type="button"
-                  role="tab"
-                  aria-selected={lang === l}
-                  onClick={() => setLang(l)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
-                    lang === l ? 'bg-ink text-white' : 'text-ink/70 hover:bg-ink/5'
-                  } ${missing ? '!text-brand' : ''}`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
+          {otherOpen && (
+            <div className="flex flex-wrap gap-1.5 border-b border-ink/10 px-5 py-3" role="tablist">
+              {LANGUAGES.map(([l, label]) => {
+                const missing = state.fields?.some((f) => f.endsWith(`_${l}`));
+                return (
+                  <button
+                    key={l}
+                    type="button"
+                    role="tab"
+                    aria-selected={current === l}
+                    onClick={() => setLang(l)}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                      current === l ? 'bg-ink text-white' : 'text-ink/70 hover:bg-ink/5'
+                    } ${missing ? '!text-brand' : ''}`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           {/* every language stays in the form (hidden ones too), so one save sends all five */}
           {LANGUAGES.map(([l, label]) => (
-            <div key={l} hidden={lang !== l} className="space-y-4 p-5">
+            <div key={l} hidden={current !== l} className="space-y-4 p-5">
               <label className="block">
                 <span className={fieldLabel}>Name ({label})</span>
                 <input
@@ -144,7 +150,7 @@ export function CategoryForm({ category, dbReady, created }: { category: Categor
                 />
                 <span className="mt-1 block text-xs text-ink/60">
                   {l === 'en'
-                    ? 'Required. Shown at the top of the category page and on the products page.'
+                    ? 'Required. Shown at the top of the category page and on the products page, in every language.'
                     : category.isNew
                       ? 'Leave empty to show the English text.'
                       : 'Leave empty to use the built-in translation (or the English text).'}
@@ -152,6 +158,19 @@ export function CategoryForm({ category, dbReady, created }: { category: Categor
               </label>
             </div>
           ))}
+          <div className="border-t border-ink/[0.07] px-5 py-3 text-xs">
+            <button
+              type="button"
+              className="font-bold text-ink/70 hover:text-brand"
+              onClick={() => {
+                setShowOther(!otherOpen);
+                setLang('en');
+              }}
+            >
+              {otherOpen ? 'Hide other languages' : 'Other languages (optional) →'}
+            </button>
+            {!otherOpen && <span className="ml-2 text-ink/55">Not needed: empty languages show the English text.</span>}
+          </div>
         </Card>
 
         <div className="space-y-6">
