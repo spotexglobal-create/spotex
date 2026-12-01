@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ProductsTable } from '@/components/admin/ProductsTable';
 import { Icon, PageHeader, StatCards, btnDark } from '@/components/admin/ui';
-import { getAllProducts, getCategories } from '@/lib/catalog';
+import { getAllProducts, getCategoryRecords } from '@/lib/catalog';
 import { getCatalogText } from '@/lib/catalog/text';
 import { dbConfigured } from '@/lib/db/connect';
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: 'Products' };
 
 export default async function AdminProductsPage({ searchParams }: { searchParams: Promise<{ category?: string; deleted?: string }> }) {
   const { category, deleted } = await searchParams;
-  const [products, categories, text] = await Promise.all([getAllProducts(), getCategories(), getCatalogText()]);
+  const [products, categories, text] = await Promise.all([getAllProducts(), getCategoryRecords(), getCatalogText()]);
   const hidden = products.filter((p) => p.visible === false).length;
 
   return (

@@ -91,6 +91,10 @@
 - [x] Cloudinary upload: API route `/admin/api/upload-signature` + "Upload photos" button (products + blog cover) — code bana
 - [x] Cloudinary keys `.env.local` mein; 96 catalogue photos Cloudinary pe (ek-baar wali script, kaam ke baad hata di), database + `src/data` seed files ke links badal gaye; purane→naye links `docs/cloudinary-images.json` (2026-11-25)
 - [x] Categories database mein (`CategoryModel`): naam + description 5 languages, cover photo (Cloudinary), Live/Switched off, position. Admin → Categories → Edit (2026-11-25)
+- [x] Upload speed: photo browser mein hi ~2000px WebP ban jaati hai (6 MB → ~300–500 KB), 4 photos ek saath upload, poori batch ke liye ek signature (`ImageUpload.tsx`) (2026-12-01)
+- [ ] Browser mein check: product mein 4–5 bari mobile photos upload kar ke speed dekhni hai
+- [x] Admin navigation: `(panel)/loading.tsx` (click karte hi loading dikhe + Next prefetch), sidebar/dashboard/products page ab saari categories ginte hain (band wali bhi, Categories page jaisi ginti), dashboard bar chart khaali database mein bhi theek (2026-12-01)
+- [ ] Browser mein check: sidebar links par click → loading turant dikhe; band category Products filter mein aaye
 - [ ] Browser mein check: category edit + save, cover upload, switch off karne pe website se category ghayab
 - [ ] Vercel pe bhi `CLOUDINARY_CLOUD_NAME/API_KEY/API_SECRET` daalne hain
 - Note: `public/products/` mein ab sirf 9 photos + `details/` hain (About, departments, home film ki design photos). Baaki 87 Cloudinary pe hain, local se hata di (2026-11-25)

@@ -4,24 +4,25 @@ import Link from 'next/link';
 import { QuotesChart } from '@/components/admin/QuotesChart';
 import { Card, CardTitle, Icon, PageHeader, Pill, StatCards, btnDark, btnLight, type Stat } from '@/components/admin/ui';
 import { getInquiriesPerDay, getInquiryCounts } from '@/lib/admin/inquiries';
-import { getAllProducts, getCategories } from '@/lib/catalog';
+import { getAllProducts, getCategories, getCategoryRecords } from '@/lib/catalog';
 import { getCatalogText } from '@/lib/catalog/text';
 
 export const metadata: Metadata = { title: 'Dashboard' };
 
 export default async function DashboardPage() {
-  const [products, categories, text, quotes, messages, perDay] = await Promise.all([
+  const [products, categories, allCategories, text, quotes, messages, perDay] = await Promise.all([
     getAllProducts(),
     getCategories(),
+    getCategoryRecords(),
     getCatalogText(),
     getInquiryCounts('quote'),
     getInquiryCounts('message'),
     getInquiriesPerDay(30, 'quote'),
   ]);
-  const max = Math.max(...categories.map((c) => c.count));
+  const max = Math.max(1, ...categories.map((c) => c.count));
   const stats: Stat[] = [
     { label: 'Products', value: products.length, icon: 'products', href: '/admin/products' },
-    { label: 'Categories', value: categories.length, icon: 'categories', href: '/admin/categories' },
+    { label: 'Categories', value: allCategories.length, icon: 'categories', href: '/admin/categories' },
     { label: 'New quote requests', value: quotes.new, icon: 'quotes', href: '/admin/quotes?status=new', alert: quotes.new > 0, hint: `${quotes.all} in total` },
     { label: 'New messages', value: messages.new, icon: 'chat', href: '/admin/messages?status=new', alert: messages.new > 0, hint: `${messages.all} in total` },
   ];

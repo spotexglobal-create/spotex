@@ -3,14 +3,14 @@ import { Sidebar } from '@/components/admin/Sidebar';
 import { requireAdmin } from '@/lib/admin/auth';
 import { getInquiryCounts } from '@/lib/admin/inquiries';
 import { getAllPosts } from '@/lib/blog';
-import { getAllProducts, getCategories } from '@/lib/catalog';
+import { getAllProducts, getCategoryRecords } from '@/lib/catalog';
 
 /** Every admin page below this layout needs a signed-in admin. */
 export default async function PanelLayout({ children }: { children: ReactNode }) {
   const session = await requireAdmin();
   const [products, categories, quotes, messages, posts] = await Promise.all([
     getAllProducts(),
-    getCategories(),
+    getCategoryRecords(),
     getInquiryCounts('quote'),
     getInquiryCounts('message'),
     getAllPosts(),
