@@ -56,7 +56,7 @@
     "eyebrow": "Spotex International",
     "titleA": "Uniformes sur mesure,",
     "titleB": "faits maison.",
-    "copy": "Kimonos de JJB, judogis, rashguards et shorts de MMA, fabriqués dans notre propre usine et personnalisés pour les clubs aux États-Unis et en Europe.",
+    "copy": "Kimonos de JJB, judogis, vêtements no-gi et ceintures, fabriqués dans notre propre usine et personnalisés pour les clubs aux États-Unis et en Europe.",
     "callouts": {
       "si-jju-1001": {
         "label": {
@@ -91,7 +91,7 @@
         },
         "belt": {
           "title": "Ceintures de grade",
-          "text": "Ceintures de judo de toutes les couleurs"
+          "text": "Ceintures dans toutes les couleurs de grade"
         },
         "range": {
           "title": "Trois grammages",
@@ -203,27 +203,20 @@
       "titleA": "Une usine.",
       "titleB": "Tout l’essentiel.",
       "allCategories": "Voir toutes les catégories",
-      "disciplines": [
-        "Jiu-Jitsu",
-        "Judo",
-        "Shorts de MMA",
-        "Sacs à kimono",
-        "Ceintures JJB"
-      ],
-      "facts": [
-        "Pearl, gold et plus · 280–550 GSM",
-        "450 · 550 · 750 GSM",
-        "Sublimation intégrale",
-        "Sacs et sacs à dos",
-        "Toutes les couleurs IBJJF"
-      ],
-      "notes": [
-        "Kimonos de JJB en tissage pearl, gold, all-play et nid d’abeille, dans toutes les couleurs approuvées par l’IBJJF, avec pantalon ripstop et les écussons de votre club.",
-        "Judogis en tissage simple et double de 450 à 750 GSM, en blanc, bleu, noir ou rose.",
-        "Shorts de MMA et de grappling en polyester extensible, entièrement sublimés à vos couleurs.",
-        "Sacs et sacs à dos à kimono sublimés, aux couleurs de votre club.",
-        "Ceintures de grade dans toutes les couleurs IBJJF, avec barrettes et votre broderie."
-      ]
+      "facts": {
+        "bjj-gis": "280–550 GSM · toutes les couleurs IBJJF",
+        "judo-uniforms": "450 · 550 · 750 GSM",
+        "nogi-products": "Rashguards, shorts, sacs et plus",
+        "belts": "Ceintures JJB, karaté et maître",
+        "key-chains": "Toutes les couleurs standard"
+      },
+      "notes": {
+        "bjj-gis": "Tissages pearl, gold et honeycomb dans toutes les couleurs IBJJF.",
+        "judo-uniforms": "Tissage simple ou double, en blanc, bleu, noir ou rose.",
+        "nogi-products": "Rashguards, shorts, spats, sweats et sacs, en sublimation intégrale.",
+        "belts": "Ceintures JJB, karaté, à boucle métallique et de maître, toutes couleurs.",
+        "key-chains": "Porte-clés à votre logo, dans toutes les couleurs standard."
+      }
     },
     "custom": {
       "eyebrow": "03 · Votre marque",
@@ -259,7 +252,7 @@
       "titleA": "L'équipement",
       "titleB": "complet.",
       "also": "Touchez un produit pour voir la fiche · Nous faisons aussi :",
-      "alsoList": "Spats · Shorts de grappling · Écussons · Porte-clés · Leggings"
+      "alsoList": "Rashguards · Spats · Shorts de compression · Sweats à capuche · Porte-clés"
     },
     "belts": {
       "eyebrow": "05 · Ceintures",
@@ -309,7 +302,7 @@
     "eyebrow": "Commencez par un échantillon",
     "titleA": "Fabriquons",
     "titleB": "votre uniforme.",
-    "text": "Dites-nous ce qu'il vous faut : uniformes, ceintures, rashguards ou shorts, avec ou sans votre logo."
+    "text": "Dites-nous ce qu'il vous faut : uniformes, ceintures, vêtements no-gi ou porte-clés, avec ou sans votre logo."
   },
   "Departments": {
     "design": {

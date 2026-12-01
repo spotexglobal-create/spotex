@@ -56,7 +56,7 @@
     "eyebrow": "Spotex International",
     "titleA": "Custom uniforms,",
     "titleB": "made in-house.",
-    "copy": "BJJ gis, judo uniforms, rash guards and MMA shorts, made in our own factory and branded for academies in the USA and Europe.",
+    "copy": "BJJ gis, judo uniforms, nogi wear and belts, made in our own factory and branded for academies in the USA and Europe.",
     "callouts": {
       "si-jju-1001": {
         "label": {
@@ -91,7 +91,7 @@
         },
         "belt": {
           "title": "Rank belts",
-          "text": "Judo belts in every colour"
+          "text": "Belts in every rank colour"
         },
         "range": {
           "title": "Three weights",
@@ -203,27 +203,20 @@
       "titleA": "One factory.",
       "titleB": "Every essential.",
       "allCategories": "View all categories",
-      "disciplines": [
-        "Jiu-Jitsu",
-        "Judo",
-        "MMA Shorts",
-        "Gi Bags",
-        "BJJ Belts"
-      ],
-      "facts": [
-        "Pearl, gold & more weaves · 280–550 GSM",
-        "450 · 550 · 750 GSM",
-        "Full sublimation",
-        "Gi bags & backpacks",
-        "Every IBJJF rank colour"
-      ],
-      "notes": [
-        "BJJ gis in pearl, gold, all-play and honeycomb weaves, in every IBJJF-approved colour, with ripstop pants and your academy patches.",
-        "Single and double-weave judo uniforms from 450 to 750 GSM, in white, blue, black or pink.",
-        "Fully sublimated MMA and grappling shorts in stretch polyester, printed with your designs and team colours.",
-        "Sublimated gi bags and backpacks, branded for your academy.",
-        "Rank belts in every IBJJF colour, with rank bars and your embroidery."
-      ]
+      "facts": {
+        "bjj-gis": "280–550 GSM · every IBJJF colour",
+        "judo-uniforms": "450 · 550 · 750 GSM",
+        "nogi-products": "Rash guards, shorts, bags & more",
+        "belts": "BJJ, karate & master belts",
+        "key-chains": "All regular colours"
+      },
+      "notes": {
+        "bjj-gis": "Pearl, gold and honeycomb weaves in every IBJJF colour.",
+        "judo-uniforms": "Single and double weave, in white, blue, black or pink.",
+        "nogi-products": "Rash guards, shorts, spats, hoodies and bags, fully sublimated.",
+        "belts": "BJJ, karate, metal-loop and master belts in every rank colour.",
+        "key-chains": "Branded key chains in all regular colours."
+      }
     },
     "custom": {
       "eyebrow": "03 · Your brand",
@@ -259,7 +252,7 @@
       "titleA": "The full",
       "titleB": "kit.",
       "also": "Tap any product for details · Also made:",
-      "alsoList": "Spats · Grappling shorts · Patches · Key chains · Leggings"
+      "alsoList": "Rash guards · Spats · Compression shorts · Hoodies · Key chains"
     },
     "belts": {
       "eyebrow": "05 · Belts",
@@ -309,7 +302,7 @@
     "eyebrow": "Start with a sample",
     "titleA": "Let's make",
     "titleB": "your uniform.",
-    "text": "Tell us what you need: uniforms, belts, rash guards or shorts, with or without your artwork."
+    "text": "Tell us what you need: uniforms, belts, nogi wear or key chains, with or without your artwork."
   },
   "Departments": {
     "design": {

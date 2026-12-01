@@ -56,7 +56,7 @@
     "eyebrow": "Spotex International",
     "titleA": "Tilpassede drakter,",
     "titleB": "laget av oss.",
-    "copy": "BJJ-gier, judodrakter, rashguards og MMA-shorts fra vår egen fabrikk, med klubbens eller merkevarens logo.",
+    "copy": "BJJ-gier, judodrakter, no-gi-klær og belter fra vår egen fabrikk, med klubbens eller merkevarens logo.",
     "callouts": {
       "si-jju-1001": {
         "label": {
@@ -91,7 +91,7 @@
         },
         "belt": {
           "title": "Gradsbelter",
-          "text": "Judobelter i alle farger"
+          "text": "Belter i alle gradfarger"
         },
         "range": {
           "title": "Tre vekter",
@@ -203,27 +203,20 @@
       "titleA": "Én fabrikk.",
       "titleB": "Alt du trenger.",
       "allCategories": "Se alle kategorier",
-      "disciplines": [
-        "Jiu-jitsu",
-        "Judo",
-        "MMA-shorts",
-        "Gi-bager",
-        "BJJ-belter"
-      ],
-      "facts": [
-        "Pearl, gold m.m. · 280–550 GSM",
-        "450 · 550 · 750 GSM",
-        "Full sublimering",
-        "Gi-bager og ryggsekker",
-        "Alle IBJJF-gradfarger"
-      ],
-      "notes": [
-        "BJJ-gier i pearl-, gold-, all-play- og honeycomb-vev, i alle IBJJF-godkjente farger, med ripstop-bukser og klubbens merker.",
-        "Enkelt- og dobbeltvevde judodrakter fra 450 til 750 GSM, i hvitt, blått, svart eller rosa.",
-        "Helsublimerte MMA- og grapplingshorts i stretch-polyester, med deres design og lagfarger.",
-        "Sublimerte gi-bager og ryggsekker med klubbens merking.",
-        "Gradsbelter i alle IBJJF-farger, med gradstriper og deres brodering."
-      ]
+      "facts": {
+        "bjj-gis": "280–550 GSM · alle IBJJF-farger",
+        "judo-uniforms": "450 · 550 · 750 GSM",
+        "nogi-products": "Rashguards, shorts, bager og mer",
+        "belts": "BJJ-, karate- og masterbelter",
+        "key-chains": "I alle vanlige farger"
+      },
+      "notes": {
+        "bjj-gis": "Pearl-, gold- og honeycomb-vev i alle IBJJF-farger.",
+        "judo-uniforms": "Enkel- og dobbeltvev, i hvit, blå, svart eller rosa.",
+        "nogi-products": "Rashguards, shorts, spats, hettegensere og bager, helsublimert.",
+        "belts": "BJJ-, karate-, metallløkke- og masterbelter i alle gradfarger.",
+        "key-chains": "Nøkkelringer med logo, i alle vanlige farger."
+      }
     },
     "custom": {
       "eyebrow": "03 · Din merkevare",
@@ -259,7 +252,7 @@
       "titleA": "Hele",
       "titleB": "utstyret.",
       "also": "Trykk på et produkt for detaljer · Vi lager også:",
-      "alsoList": "Spats · Grapplingshorts · Merker · Nøkkelringer · Leggings"
+      "alsoList": "Rashguards · Spats · Kompresjonsshorts · Hettegensere · Nøkkelringer"
     },
     "belts": {
       "eyebrow": "05 · Belter",
@@ -309,7 +302,7 @@
     "eyebrow": "Start med en prøve",
     "titleA": "La oss lage",
     "titleB": "din drakt.",
-    "text": "Fortell oss hva du trenger: drakter, belter, rashguards eller shorts, med eller uten ditt design."
+    "text": "Fortell oss hva du trenger: drakter, belter, no-gi-klær eller nøkkelringer, med eller uten ditt design."
   },
   "Departments": {
     "design": {

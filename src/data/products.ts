@@ -1,7 +1,7 @@
 import type { Product } from '@/lib/catalog/types';
 
 /**
- * Seed catalogue (26 products, trimmed to the client list on 2026-12-01) taken from the company's existing product list:
+ * Seed catalogue (27 products, trimmed to the client list on 2026-12-01) taken from the company's existing product list:
  * codes, photos and fabric specs only. Moves to MongoDB on day 2; keep this file as the seed.
  */
 export const PRODUCTS: Product[] = [
@@ -226,6 +226,15 @@ export const PRODUCTS: Product[] = [
     type: 'giBag',
     specs: [{ label: 'use', value: 'giAndGear' }],
     images: ['https://res.cloudinary.com/vmom2s9f/image/upload/v1795599021/spotex/products/gi-bag-pack-si-gbp-1001-432446-1775544337.webp', 'https://res.cloudinary.com/vmom2s9f/image/upload/v1795599021/spotex/products/gi-bag-pack-si-gbp-1001-371366-1775544335.webp', 'https://res.cloudinary.com/vmom2s9f/image/upload/v1795599021/spotex/products/gi-bag-pack-si-gbp-1001-411624-1775544342.webp'],
+    featured: true,
+  },
+  {
+    slug: 'si-kc-1001',
+    code: 'SI-KC-1001',
+    category: 'key-chains',
+    type: 'general',
+    specs: [{ label: 'colours', value: 'allRegular' }],
+    images: ['https://res.cloudinary.com/vmom2s9f/image/upload/v1796109957/spotex/products/key-chains-si-kc-1001.webp'],
     featured: true,
   },
 ];

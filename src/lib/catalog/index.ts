@@ -49,7 +49,7 @@ const loadFromDb = unstable_cache(
     const docs = await ProductModel.find().sort({ order: 1, code: 1 }).lean();
     return docs.map((d) => toProduct(d));
   },
-  ['catalog-products-v2'],
+  ['catalog-products-v3'],
   { tags: [CATALOG_TAG], revalidate: 3600 },
 );
 
@@ -91,7 +91,7 @@ const loadCategoriesFromDb = unstable_cache(
     const docs = await CategoryModel.find().lean();
     return docs.map((d) => toCategoryRecord(d));
   },
-  ['catalog-categories-v2'],
+  ['catalog-categories-v3'],
   { tags: [CATALOG_TAG], revalidate: 3600 },
 );
 

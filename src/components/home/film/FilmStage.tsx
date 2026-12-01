@@ -22,8 +22,8 @@ export interface FilmProduct {
 
 export interface FilmData {
   actorImage: string;
-  /** Discipline line-up, left to right. `discipline` indexes messages Film.uniforms.disciplines / facts. */
-  lineup: { discipline: number; category: CategorySlug; image: string; main?: boolean }[];
+  /** One card per live category, left to right (name, short fact and note come from the catalogue). */
+  lineup: { category: CategorySlug; name: string; fact: string; note: string; image: string; empty: boolean; main?: boolean }[];
   ring: QuickViewProduct[];
   belts: FilmProduct[];
   map: ExportMapData;
@@ -76,8 +76,6 @@ export function FilmStage({ data }: { data: FilmData }) {
 
   useFilmTimeline(root, { ringCount: data.ring.length, detailCount: FABRIC_DETAILS.length, onDetail: setDetail, onSpot: setSpot, onProgress });
 
-  const disciplines = t.raw('uniforms.disciplines') as string[];
-  const facts = t.raw('uniforms.facts') as string[];
   const steps = t.raw('custom.steps') as string[];
   const methods = t.raw('custom.methods') as string[];
   const ranks = t.raw('belts.ranks') as string[];
@@ -163,12 +161,19 @@ export function FilmStage({ data }: { data: FilmData }) {
             {data.lineup.map((item) => (
               <Link
                 key={item.category}
-                href={{ pathname: '/products/[category]', params: { category: item.category } }}
+                href={item.empty ? '/products' : { pathname: '/products/[category]', params: { category: item.category } }}
                 className={`item pick ${item.main ? 'main gi-m' : 'uni-side'}`}
               >
                 <span className="uni-in">
                   <span className="ph">
-                    <Image src={item.image} alt={disciplines[item.discipline]} fill loading="eager" quality={90} sizes="(max-width: 800px) 40vw, 480px" />
+                    {item.image ? (
+                      <Image src={item.image} alt={item.name} fill loading="eager" quality={90} sizes="(max-width: 800px) 40vw, 480px" />
+                    ) : (
+                      // new category without a photo yet: its name on a plain card
+                      <span className="ph-empty" aria-hidden>
+                        {item.name}
+                      </span>
+                    )}
                   </span>
                   {item.main && (
                     // where a customer's logo can go; shown one by one in the "your brand" scene
@@ -190,8 +195,8 @@ export function FilmStage({ data }: { data: FilmData }) {
                     </span>
                   )}
                   <span className="lab">
-                    <b>{disciplines[item.discipline]}</b>
-                    <small>{facts[item.discipline]}</small>
+                    <b>{item.name}</b>
+                    {item.fact && <small>{item.fact}</small>}
                   </span>
                 </span>
               </Link>
@@ -202,8 +207,8 @@ export function FilmStage({ data }: { data: FilmData }) {
             <p className="u-note" aria-live="polite">
               {spot >= 0 && (
                 <span key={spot}>
-                  <b>{disciplines[data.lineup[spot].discipline]}</b>
-                  {t.raw('uniforms.notes')[data.lineup[spot].discipline]}
+                  <b>{data.lineup[spot].name}</b>
+                  {data.lineup[spot].note}
                 </span>
               )}
             </p>

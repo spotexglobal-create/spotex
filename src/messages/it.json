@@ -56,7 +56,7 @@
     "eyebrow": "Spotex International",
     "titleA": "Divise personalizzate,",
     "titleB": "prodotte da noi.",
-    "copy": "Kimono BJJ, judogi, rash guard e pantaloncini MMA prodotti nella nostra fabbrica, con il marchio della tua palestra o del tuo brand.",
+    "copy": "Kimono BJJ, judogi, abbigliamento no-gi e cinture prodotti nella nostra fabbrica, con il marchio della tua palestra o del tuo brand.",
     "callouts": {
       "si-jju-1001": {
         "label": {
@@ -91,7 +91,7 @@
         },
         "belt": {
           "title": "Cinture di grado",
-          "text": "Cinture da judo in ogni colore"
+          "text": "Cinture in tutti i colori di grado"
         },
         "range": {
           "title": "Tre grammature",
@@ -203,27 +203,20 @@
       "titleA": "Una fabbrica.",
       "titleB": "Tutto l’essenziale.",
       "allCategories": "Vedi tutte le categorie",
-      "disciplines": [
-        "Jiu-Jitsu",
-        "Judo",
-        "Pantaloncini MMA",
-        "Borse per gi",
-        "Cinture BJJ"
-      ],
-      "facts": [
-        "Pearl, gold e altre trame · 280–550 GSM",
-        "450 · 550 · 750 GSM",
-        "Sublimazione totale",
-        "Borse e zaini per gi",
-        "Tutti i colori IBJJF"
-      ],
-      "notes": [
-        "Kimono BJJ in trama pearl, gold, all-play e honeycomb, in tutti i colori approvati IBJJF, con pantaloni ripstop e le patch della tua palestra.",
-        "Judogi a trama singola e doppia da 450 a 750 GSM, in bianco, blu, nero o rosa.",
-        "Pantaloncini MMA e grappling in poliestere elasticizzato, completamente sublimati con i tuoi design e colori.",
-        "Borse e zaini per gi sublimati, con il marchio della tua palestra.",
-        "Cinture di grado in tutti i colori IBJJF, con barre di grado e il tuo ricamo."
-      ]
+      "facts": {
+        "bjj-gis": "280–550 GSM · tutti i colori IBJJF",
+        "judo-uniforms": "450 · 550 · 750 GSM",
+        "nogi-products": "Rash guard, pantaloncini, borse e altro",
+        "belts": "Cinture BJJ, karate e master",
+        "key-chains": "In tutti i colori standard"
+      },
+      "notes": {
+        "bjj-gis": "Trame pearl, gold e honeycomb in tutti i colori IBJJF.",
+        "judo-uniforms": "Trama singola e doppia, in bianco, blu, nero o rosa.",
+        "nogi-products": "Rash guard, pantaloncini, spats, felpe e borse, a sublimazione.",
+        "belts": "Cinture BJJ, karate, con passante in metallo e master, in ogni colore.",
+        "key-chains": "Portachiavi con il tuo logo, in tutti i colori standard."
+      }
     },
     "custom": {
       "eyebrow": "03 · Il tuo marchio",
@@ -259,7 +252,7 @@
       "titleA": "Il kit",
       "titleB": "completo.",
       "also": "Tocca un prodotto per i dettagli · Produciamo anche:",
-      "alsoList": "Spats · Pantaloncini da grappling · Patch · Portachiavi · Leggings"
+      "alsoList": "Rash guard · Spats · Pantaloncini a compressione · Felpe · Portachiavi"
     },
     "belts": {
       "eyebrow": "05 · Cinture",
@@ -309,7 +302,7 @@
     "eyebrow": "Inizia con un campione",
     "titleA": "Creiamo insieme",
     "titleB": "la tua divisa.",
-    "text": "Dicci di cosa hai bisogno: divise, cinture, rashguard o pantaloncini, con o senza la tua grafica."
+    "text": "Dicci di cosa hai bisogno: divise, cinture, abbigliamento no-gi o portachiavi, con o senza la tua grafica."
   },
   "Departments": {
     "design": {

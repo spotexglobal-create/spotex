@@ -56,7 +56,7 @@
     "eyebrow": "Spotex International",
     "titleA": "Individuelle Anzüge,",
     "titleB": "selbst gefertigt.",
-    "copy": "BJJ-Gis, Judo-Anzüge, Rashguards und MMA-Shorts aus eigener Fertigung, mit dem Branding Ihres Vereins oder Ihrer Marke.",
+    "copy": "BJJ-Gis, Judo-Anzüge, No-Gi-Bekleidung und Gürtel aus eigener Fertigung, mit dem Branding Ihres Vereins oder Ihrer Marke.",
     "callouts": {
       "si-jju-1001": {
         "label": {
@@ -91,7 +91,7 @@
         },
         "belt": {
           "title": "Rangabzeichen",
-          "text": "Judogürtel in jeder Farbe"
+          "text": "Gürtel in allen Graduierungsfarben"
         },
         "range": {
           "title": "Drei Gewichte",
@@ -203,27 +203,20 @@
       "titleA": "Eine Fabrik.",
       "titleB": "Alles, was zählt.",
       "allCategories": "Alle Kategorien ansehen",
-      "disciplines": [
-        "Jiu-Jitsu",
-        "Judo",
-        "MMA-Shorts",
-        "Gi-Taschen",
-        "BJJ-Gürtel"
-      ],
-      "facts": [
-        "Pearl, Gold & mehr · 280–550 GSM",
-        "450 · 550 · 750 GSM",
-        "Vollsublimation",
-        "Gi-Taschen & Rucksäcke",
-        "Alle IBJJF-Gürtelfarben"
-      ],
-      "notes": [
-        "BJJ-Gis in Pearl-, Gold-, All-Play- und Honeycomb-Webung, in allen IBJJF-Farben, mit Ripstop-Hosen und den Patches Ihres Vereins.",
-        "Einfach und doppelt gewebte Judo-Anzüge von 450 bis 750 GSM, in Weiß, Blau, Schwarz oder Pink.",
-        "Vollsublimierte MMA- und Grappling-Shorts aus Stretch-Polyester, mit Ihren Designs und Teamfarben.",
-        "Sublimierte Gi-Taschen und Rucksäcke mit dem Branding Ihres Vereins.",
-        "Graduierungsgürtel in allen IBJJF-Farben, mit Rangstreifen und Ihrer Stickerei."
-      ]
+      "facts": {
+        "bjj-gis": "280–550 GSM · alle IBJJF-Farben",
+        "judo-uniforms": "450 · 550 · 750 GSM",
+        "nogi-products": "Rashguards, Shorts, Taschen & mehr",
+        "belts": "BJJ-, Karate- & Meistergürtel",
+        "key-chains": "In allen gängigen Farben"
+      },
+      "notes": {
+        "bjj-gis": "Pearl-, Gold- und Honeycomb-Webart in allen IBJJF-Farben.",
+        "judo-uniforms": "Einfach- und Doppelgewebe, in Weiß, Blau, Schwarz oder Pink.",
+        "nogi-products": "Rashguards, Shorts, Spats, Hoodies und Taschen, voll sublimiert.",
+        "belts": "BJJ-, Karate-, Metallschlaufen- und Meistergürtel in allen Farben.",
+        "key-chains": "Schlüsselanhänger mit Ihrem Logo, in allen gängigen Farben."
+      }
     },
     "custom": {
       "eyebrow": "03 · Ihre Marke",
@@ -259,7 +252,7 @@
       "titleA": "Die ganze",
       "titleB": "Ausrüstung.",
       "also": "Für Details auf ein Produkt tippen · Außerdem:",
-      "alsoList": "Spats · Grappling-Shorts · Patches · Schlüsselanhänger · Leggings"
+      "alsoList": "Rashguards · Spats · Kompressionsshorts · Hoodies · Schlüsselanhänger"
     },
     "belts": {
       "eyebrow": "05 · Gürtel",
@@ -309,7 +302,7 @@
     "eyebrow": "Beginnen Sie mit einem Muster",
     "titleA": "Lassen Sie uns",
     "titleB": "Ihren Anzug machen.",
-    "text": "Sagen Sie uns, was Sie brauchen: Anzüge, Gürtel, Rashguards oder Shorts, mit oder ohne Ihr Design."
+    "text": "Sagen Sie uns, was Sie brauchen: Anzüge, Gürtel, No-Gi-Bekleidung oder Schlüsselanhänger, mit oder ohne Ihr Design."
   },
   "Departments": {
     "design": {
