@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { isValidObjectId } from 'mongoose';
 import { connectDb, dbConfigured } from '@/lib/db/connect';
 import { INQUIRY_STATUSES, InquiryModel, type InquiryStatus } from '@/lib/db/models';
@@ -30,17 +31,24 @@ export const isInquiryStatus = (v: string | undefined): v is InquiryStatus => (I
 /** "quote" = the quote form, "message" = the general message form. */
 export type InquiryKind = 'quote' | 'message';
 
+/**
+ * Every count by form and status in ONE query, shared by everything that renders in the same request
+ * (the sidebar in the admin layout and the page below it ask for these counts several times).
+ */
+const loadCounts = cache(async () => {
+  if (!dbConfigured()) return [];
+  await connectDb();
+  return InquiryModel.aggregate<{ _id: { kind: InquiryKind; status: InquiryStatus }; n: number }>([
+    { $group: { _id: { kind: '$kind', status: '$status' }, n: { $sum: 1 } } },
+  ]);
+});
+
 /** Count per status plus "all", for one form or both. Zeroes without a database. */
 export async function getInquiryCounts(kind?: InquiryKind): Promise<Record<InquiryStatus | 'all', number>> {
   const counts = Object.fromEntries([...INQUIRY_STATUSES, 'all'].map((s) => [s, 0])) as Record<InquiryStatus | 'all', number>;
-  if (!dbConfigured()) return counts;
-  await connectDb();
-  const rows = await InquiryModel.aggregate<{ _id: InquiryStatus; n: number }>([
-    ...(kind ? [{ $match: { kind } }] : []),
-    { $group: { _id: '$status', n: { $sum: 1 } } },
-  ]);
-  for (const r of rows) {
-    counts[r._id] = r.n;
+  for (const r of await loadCounts()) {
+    if (kind && r._id.kind !== kind) continue;
+    counts[r._id.status] = (counts[r._id.status] ?? 0) + r.n;
     counts.all += r.n;
   }
   return counts;
