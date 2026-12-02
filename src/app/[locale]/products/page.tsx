@@ -40,7 +40,7 @@ export default async function ProductsPage({ params }: LocaleParams) {
         }))}
         products={products.map((p) => ({ slug: p.slug, code: p.code, category: p.category, name: text.productName(p), image: p.images[0] }))}
       />
-      <section className="container-page pb-24">
+      <section className="container-page pb-14">
         <ContactActions />
       </section>
     </>

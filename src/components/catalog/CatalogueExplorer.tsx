@@ -98,7 +98,7 @@ export function CatalogueExplorer({
   };
 
   return (
-    <section className="container-page pb-20">
+    <section className="container-page pb-12">
       {/* toolbar: search · category · sort · count */}
       <div className="flex flex-col gap-3 rounded-[22px] border-[1.5px] border-ink/30 bg-white p-3 md:flex-row md:items-center">
         <label className="relative flex-1">

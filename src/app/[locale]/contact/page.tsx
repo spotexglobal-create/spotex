@@ -44,39 +44,39 @@ export default async function ContactPage({ params, searchParams }: Props) {
     <>
       <CatalogHero crumbs={[{ label: nav('home'), href: '/' }, { label: nav('contact') }]} title={`${t('titleA')} ${t('titleB')}`} intro={t('intro')} actions={false} />
 
-      <section className="container-page grid grid-cols-1 gap-8 pb-24 lg:grid-cols-[1.45fr_1fr] lg:items-start">
+      <section className="container-page grid grid-cols-1 gap-6 pb-14 lg:grid-cols-[1.5fr_1fr] lg:items-start lg:gap-8">
         <ContactForms categories={categories.map((c) => text.categoryName(c.slug))} product={product?.slice(0, 60)} sample={sample === '1'} whatsapp={site.whatsapp} />
 
-        <aside className="space-y-3 lg:sticky lg:top-28">
+        <aside className="space-y-3 lg:sticky lg:top-24">
           {cards.map((c) => (
             <a
               key={c.label}
               href={c.href}
               {...(c.external && { target: '_blank', rel: 'noopener noreferrer' })}
-              className="group flex items-center gap-4 rounded-[20px] border-[1.5px] border-ink bg-white p-4 transition-colors hover:bg-soft"
+              className="group flex items-center gap-3 rounded-[18px] border-[1.5px] border-ink bg-white p-3.5 transition-colors hover:bg-soft"
             >
-              <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-brand text-white">
+              <span className="grid h-10 w-10 flex-none place-items-center rounded-full bg-brand text-white">
                 <svg viewBox="0 0 24 24" aria-hidden className="h-5 w-5 fill-none stroke-current stroke-2" strokeLinejoin="round">
                   <path d={c.icon} />
                 </svg>
               </span>
               <span className="min-w-0">
                 <span className="block text-[11px] font-bold tracking-[0.16em] text-ink uppercase">{c.label}</span>
-                <span className="block truncate text-[15px] font-semibold text-ink group-hover:text-brand">{c.value}</span>
+                <span className="block truncate text-[14.5px] font-semibold text-ink group-hover:text-brand">{c.value}</span>
               </span>
             </a>
           ))}
-          <div className="rounded-[20px] border-[1.5px] border-ink bg-soft p-5">
+          <div className="rounded-[18px] border-[1.5px] border-ink bg-soft p-4">
             <p className="text-[11px] font-bold tracking-[0.16em] text-ink uppercase">{t('address')}</p>
-            <p className="mt-1.5 text-[15px] leading-relaxed text-ink">
+            <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink">
               {site.address.street}
               <br />
               {site.address.city} {site.address.postalCode}, {site.address.country}
             </p>
-            <p className="mt-4 border-t border-ink/10 pt-4 text-[13px] leading-relaxed text-ink/85">{t('hours')}</p>
+            <p className="mt-3 border-t border-ink/10 pt-3 text-[13px] leading-relaxed text-ink/85">{t('hours')}</p>
           </div>
           {Object.keys(site.social).length > 0 && (
-            <div className="rounded-[20px] border-[1.5px] border-ink bg-white p-5">
+            <div className="rounded-[18px] border-[1.5px] border-ink bg-white p-4">
               <p className="text-[11px] font-bold tracking-[0.16em] text-ink uppercase">{t('follow')}</p>
               <SocialLinks social={site.social} light className="mt-3" />
             </div>

@@ -24,7 +24,7 @@ export async function CatalogHero({
 }) {
   const [t, site] = await Promise.all([getTranslations('Common'), getSite()]);
   return (
-    <section className="container-page pt-24 pb-8 md:pt-[104px]">
+    <section className="container-page pt-24 pb-6 md:pt-[104px]">
       <nav aria-label="Breadcrumb" className="text-[11px] font-bold tracking-[0.18em] uppercase">
         <ol className="flex flex-wrap items-center gap-2 text-ink/50">
           {crumbs.map((c, i) => (
@@ -43,11 +43,11 @@ export async function CatalogHero({
           ))}
         </ol>
       </nav>
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="display mt-3 text-[clamp(40px,12vw,60px)] break-words text-ink md:text-[clamp(52px,6vw,96px)]">{title}</h1>
-          <span aria-hidden className="mt-3 block h-[3px] w-14 rounded-full bg-brand" />
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed">{intro}</p>
+          <h1 className="display mt-3 text-[clamp(32px,9vw,44px)] leading-[0.95] break-words text-ink md:text-[clamp(40px,4.4vw,64px)]">{title}</h1>
+          <span aria-hidden className="mt-3 block h-[3px] w-12 rounded-full bg-brand" />
+          <p className="mt-3 max-w-xl text-[14.5px] leading-relaxed">{intro}</p>
         </div>
         {actions && (
         <div className="flex flex-none flex-wrap gap-3">

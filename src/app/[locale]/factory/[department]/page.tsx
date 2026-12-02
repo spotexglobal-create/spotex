@@ -39,9 +39,7 @@ export default async function DepartmentPage({ params }: Props) {
   const dept = DEPARTMENTS[index];
   const prev = DEPARTMENTS[index - 1];
   const next = DEPARTMENTS[index + 1];
-  const phases = factory.raw('phases') as { title: string; text: string }[];
   const points = t.raw(`${department}.points`) as string[];
-  const number = String(index + 1).padStart(2, '0');
 
   return (
     <>
@@ -64,23 +62,16 @@ export default async function DepartmentPage({ params }: Props) {
           </ol>
         </nav>
 
-        <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-14">
+        <div className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-start lg:gap-12">
           <div>
-            <p className="text-[11px] font-extrabold tracking-[0.2em] text-brand uppercase">
-              {factory('phase', { n: dept.phase + 1 })} · {phases[dept.phase].title}
-            </p>
-            <div className="mt-3 flex items-end gap-4">
-              <span className="display text-[clamp(72px,8vw,128px)] leading-[0.8] text-brand">{number}</span>
-              <span className="display pb-1 text-2xl text-ink/30">/ 10</span>
-            </div>
-            <h1 className="display mt-4 text-[clamp(48px,5.6vw,88px)] leading-[0.9] text-ink">{t(`${department}.name`)}</h1>
-            <p className="mt-5 max-w-xl text-[16px] leading-relaxed">{t(`${department}.lead`)}</p>
+            <h1 className="display text-[clamp(32px,4vw,56px)] leading-[0.95] text-ink">{t(`${department}.name`)}</h1>
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed">{t(`${department}.lead`)}</p>
 
-            <ul className="mt-7 space-y-2.5">
+            <ul className="mt-5 space-y-2">
               {points.map((pt) => (
-                <li key={pt} className="flex items-start gap-3 rounded-2xl border-[1.5px] border-ink/25 bg-white px-4 py-3 text-[15px] font-semibold text-ink">
-                  <span className="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-brand text-white">
-                    <svg viewBox="0 0 16 16" aria-hidden className="h-3 w-3 fill-none stroke-current stroke-[2.6]">
+                <li key={pt} className="flex items-start gap-2.5 rounded-xl border-[1.5px] border-ink/25 bg-white px-3.5 py-2.5 text-[14px] font-semibold text-ink">
+                  <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full bg-brand text-white">
+                    <svg viewBox="0 0 16 16" aria-hidden className="h-2.5 w-2.5 fill-none stroke-current stroke-[2.6]">
                       <path d="m3 8.5 3 3 7-7" />
                     </svg>
                   </span>
@@ -90,25 +81,21 @@ export default async function DepartmentPage({ params }: Props) {
             </ul>
           </div>
 
-          <div className="space-y-4 lg:sticky lg:top-28">
-            <div className="relative aspect-[5/4] overflow-hidden rounded-[28px] border-[1.5px] border-ink bg-soft">
-              <Image src={dept.image} alt="" fill priority sizes="(min-width: 1024px) 40vw, 92vw" className="photo-multiply object-contain p-6" />
+          <div className="mx-auto w-full max-w-md lg:sticky lg:top-24 lg:max-w-none">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] border-[1.5px] border-ink bg-soft">
+              <Image src={dept.image} alt="" fill priority sizes="(min-width: 1024px) 36vw, 92vw" className="photo-multiply object-contain p-5" />
               <span className="absolute top-4 left-4 rounded-full bg-ink px-3 py-1.5 text-[10.5px] font-extrabold tracking-[0.14em] text-white uppercase">
                 {factory('inHouse')}
               </span>
-            </div>
-            <div className="rounded-[22px] bg-ink p-6 text-white">
-              <p className="text-[11px] font-bold tracking-[0.2em] text-brand uppercase">{factory('forYou')}</p>
-              <p className="mt-2 text-[17px] leading-snug font-semibold">{t(`${department}.benefit`)}</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* where this step sits in production */}
-      <section className="container-page py-16">
+      <section className="container-page py-10 md:py-12">
         <h2 className="text-[11px] font-bold tracking-[0.2em] text-ink uppercase">{factory('allDepartments')}</h2>
-        <ol className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
+        <ol className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {DEPARTMENTS.map((d, i) => {
             const current = d.key === department;
             return (
@@ -116,11 +103,11 @@ export default async function DepartmentPage({ params }: Props) {
                 <Link
                   href={{ pathname: '/factory/[department]', params: { department: d.key } }}
                   aria-current={current ? 'page' : undefined}
-                  className={`flex h-full items-center gap-2.5 rounded-2xl border-[1.5px] px-3.5 py-3 text-[13px] font-bold transition-colors ${
+                  className={`flex h-full items-center gap-2 rounded-xl border-[1.5px] px-3 py-2.5 text-[12.5px] font-bold transition-colors ${
                     current ? 'border-ink bg-ink text-white' : 'border-ink/20 bg-white text-ink hover:border-ink'
                   }`}
                 >
-                  <span className={`display text-xl leading-none ${current ? 'text-brand' : 'text-brand/80'}`}>{String(i + 1).padStart(2, '0')}</span>
+                  <span className={`display text-lg leading-none ${current ? 'text-brand' : 'text-brand/80'}`}>{String(i + 1).padStart(2, '0')}</span>
                   {t(`${d.key}.name`)}
                 </Link>
               </li>
@@ -133,10 +120,10 @@ export default async function DepartmentPage({ params }: Props) {
           {prev ? (
             <Link
               href={{ pathname: '/factory/[department]', params: { department: prev.key } }}
-              className="group rounded-[20px] border-[1.5px] border-ink p-5 transition-colors hover:bg-soft"
+              className="group rounded-[18px] border-[1.5px] border-ink p-4 transition-colors hover:bg-soft"
             >
               <span className="text-[11px] font-bold tracking-[0.16em] text-ink/70 uppercase">← {factory('previous')}</span>
-              <span className="display mt-1 block text-3xl text-ink group-hover:text-brand">{t(`${prev.key}.name`)}</span>
+              <span className="display mt-1 block text-xl text-ink group-hover:text-brand md:text-2xl">{t(`${prev.key}.name`)}</span>
             </Link>
           ) : (
             <span />
@@ -144,19 +131,19 @@ export default async function DepartmentPage({ params }: Props) {
           {next && (
             <Link
               href={{ pathname: '/factory/[department]', params: { department: next.key } }}
-              className="group rounded-[20px] border-[1.5px] border-ink p-5 text-right transition-colors hover:bg-soft"
+              className="group rounded-[18px] border-[1.5px] border-ink p-4 text-right transition-colors hover:bg-soft"
             >
               <span className="text-[11px] font-bold tracking-[0.16em] text-ink/70 uppercase">{factory('next')} →</span>
-              <span className="display mt-1 block text-3xl text-ink group-hover:text-brand">{t(`${next.key}.name`)}</span>
+              <span className="display mt-1 block text-xl text-ink group-hover:text-brand md:text-2xl">{t(`${next.key}.name`)}</span>
             </Link>
           )}
         </div>
       </section>
 
-      <section className="container-page flex flex-col items-start justify-between gap-6 border-t border-ink/10 py-16 md:flex-row md:items-end">
+      <section className="container-page flex flex-col items-start justify-between gap-5 border-t border-ink/10 py-10 md:flex-row md:items-end md:py-12">
         <div>
-          <h2 className="display text-[clamp(40px,5vw,72px)] leading-[0.9] text-ink">{factory('ctaTitle')}</h2>
-          <p className="mt-3 max-w-lg text-[15.5px] leading-relaxed">{factory('ctaText')}</p>
+          <h2 className="display text-[clamp(28px,3.4vw,48px)] leading-[0.95] text-ink">{factory('ctaTitle')}</h2>
+          <p className="mt-3 max-w-lg text-[15px] leading-relaxed">{factory('ctaText')}</p>
         </div>
         <ContactActions />
       </section>

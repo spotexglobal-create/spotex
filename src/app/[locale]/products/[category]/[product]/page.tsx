@@ -83,7 +83,7 @@ export default async function ProductPage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="container-page pt-24 pb-16 md:pt-[104px]">
+      <section className="container-page pt-24 pb-12 md:pt-[104px]">
         {/* breadcrumbs */}
         <nav aria-label="Breadcrumb" className="text-[11px] font-bold tracking-[0.16em] uppercase">
           <ol className="flex flex-wrap items-center gap-2 text-ink/50">
@@ -111,26 +111,26 @@ export default async function ProductPage({ params }: Props) {
           </ol>
         </nav>
 
-        <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
+        <div className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
           {/* photos stay in view while the details scroll */}
-          <div className="lg:sticky lg:top-28 lg:self-start">
+          <div className="mx-auto w-full max-w-md lg:sticky lg:top-24 lg:max-w-none lg:self-start">
             <ProductGallery images={product.images} alt={`${name} ${product.code}`} zoomHint={t('zoomHint')} />
           </div>
 
           <div className="flex flex-col">
-            <h1 className="display text-[clamp(40px,4.6vw,68px)] text-ink">{name}</h1>
+            <h1 className="display text-[clamp(28px,3vw,42px)] leading-[0.95] text-ink">{name}</h1>
             <div className="mt-3 flex flex-wrap gap-2">
-              <span className="rounded-full bg-ink px-3.5 py-1.5 text-[11px] font-extrabold tracking-[0.14em] text-white">{product.code}</span>
-              <span className="rounded-full border-[1.5px] border-brand px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] text-brand uppercase">
+              <span className="rounded-full bg-ink px-3 py-1 text-[10px] font-extrabold tracking-[0.14em] text-white">{product.code}</span>
+              <span className="rounded-full border-[1.5px] border-brand px-3 py-1 text-[10px] font-bold tracking-[0.12em] text-brand uppercase">
                 {t('madeToOrder')}
               </span>
-              <span className="rounded-full border-[1.5px] border-ink/25 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] text-ink uppercase">
+              <span className="rounded-full border-[1.5px] border-ink/25 px-3 py-1 text-[10px] font-bold tracking-[0.12em] text-ink uppercase">
                 {t('sampleAvailable')}
               </span>
             </div>
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed">{text.description(product)}</p>
+            <p className="mt-4 max-w-xl text-[14.5px] leading-relaxed">{text.description(product)}</p>
             {product.highlights?.length ? (
-              <ul className="mt-3 max-w-xl space-y-1.5 text-[14px] leading-snug">
+              <ul className="mt-2.5 max-w-xl space-y-1 text-[13.5px] leading-snug">
                 {text.highlights(product).map((h) => (
                   <li key={h} className="flex gap-2">
                     <span aria-hidden className="font-bold text-brand">
@@ -143,7 +143,7 @@ export default async function ProductPage({ params }: Props) {
             ) : null}
 
             {/* actions: quote first, sample second, WhatsApp as a round icon button */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 [&_.btn]:px-5 [&_.btn]:py-2.5 [&_.btn]:text-[11px]">
               <Link href={{ pathname: '/contact', query: { product: product.code } }} className="btn">
                 {common('requestQuote')}
               </Link>
@@ -162,28 +162,28 @@ export default async function ProductPage({ params }: Props) {
                 {common('whatsapp')}
               </a>
             </div>
-            <p className="mt-3 flex items-center gap-2 text-[12.5px] text-ink/85">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
+            <p className="mt-3 flex items-start gap-2 text-[12px] leading-relaxed text-ink/85">
+              <span aria-hidden className="mt-[7px] h-1.5 w-1.5 flex-none rounded-full bg-brand" />
               {t('moq')}
             </p>
 
             {/* product details: one clean bordered sheet */}
-            <div className="mt-8 overflow-hidden rounded-[22px] border-[1.5px] border-ink/20">
-              <p className="flex items-center justify-between border-b border-ink/10 bg-soft px-5 py-3">
+            <div className="mt-6 overflow-hidden rounded-[18px] border-[1.5px] border-ink/20">
+              <p className="flex items-center justify-between border-b border-ink/10 bg-soft px-4 py-2.5">
                 <span className="text-[11px] font-bold tracking-[0.2em] text-ink uppercase">{t('specs')}</span>
                 <span className="text-[11px] font-extrabold tracking-[0.14em] text-brand">{product.code}</span>
               </p>
-              <dl className="divide-y divide-ink/10 px-5">
+              <dl className="divide-y divide-ink/10 px-4">
                 {product.specs.map((spec) => (
-                  <div key={spec.label} className="grid grid-cols-[minmax(0,104px)_minmax(0,1fr)] gap-3 py-3 sm:grid-cols-[130px_minmax(0,1fr)] sm:gap-4 text-sm">
+                  <div key={spec.label} className="grid grid-cols-[minmax(0,104px)_minmax(0,1fr)] gap-3 py-2.5 text-[13.5px] sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-4">
                     <dt className="font-medium text-ink/80">{text.specLabel(spec)}</dt>
                     <dd className="font-semibold text-ink">{text.specValue(spec)}</dd>
                   </div>
                 ))}
-                <div className="grid grid-cols-[minmax(0,104px)_minmax(0,1fr)] gap-3 py-3 sm:grid-cols-[130px_minmax(0,1fr)] sm:gap-4 text-sm">
+                <div className="grid grid-cols-[minmax(0,104px)_minmax(0,1fr)] gap-3 py-2.5 text-[13.5px] sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-4">
                   <dt className="font-medium text-ink/80">{t('custom')}</dt>
                   <dd>
-                    <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                    <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                       {customList.map((item) => (
                         <li key={item} className="flex items-center gap-2 font-semibold text-ink">
                           <svg viewBox="0 0 16 16" aria-hidden className="h-3.5 w-3.5 flex-none fill-none stroke-brand stroke-[2.2]">
@@ -199,8 +199,8 @@ export default async function ProductPage({ params }: Props) {
               {/* why order from us */}
               <ul className="grid grid-cols-1 border-t border-ink/10 bg-soft sm:grid-cols-3">
                 {highlights.map((h, i) => (
-                  <li key={h.title} className={`flex items-start gap-3 px-5 py-4 ${i > 0 ? 'border-t border-ink/10 sm:border-t-0 sm:border-l' : ''}`}>
-                    <span aria-hidden className="grid h-8 w-8 flex-none place-items-center rounded-full bg-white text-brand ring-1 ring-ink/10">
+                  <li key={h.title} className={`flex items-start gap-2.5 px-4 py-3 ${i > 0 ? 'border-t border-ink/10 sm:border-t-0 sm:border-l' : ''}`}>
+                    <span aria-hidden className="grid h-7 w-7 flex-none place-items-center rounded-full bg-white text-brand ring-1 ring-ink/10">
                       <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current stroke-2" strokeLinecap="round" strokeLinejoin="round">
                         {i === 0 && <path d="M3 21V10l6 3V10l6 3V6l6 3v12H3Zm4-4h2m4 0h2" />}
                         {i === 1 && <path d="M12 3l2.6 5.3 5.9.9-4.3 4.2 1 5.8L12 16.5 6.8 19.2l1-5.8L3.5 9.2l5.9-.9L12 3Z" />}
@@ -208,8 +208,8 @@ export default async function ProductPage({ params }: Props) {
                       </svg>
                     </span>
                     <span>
-                      <span className="block text-[13px] font-bold text-ink">{h.title}</span>
-                      <span className="mt-0.5 block text-[12px] leading-snug text-ink/80">{h.text}</span>
+                      <span className="block text-[12.5px] font-bold text-ink">{h.title}</span>
+                      <span className="mt-0.5 block text-[11.5px] leading-snug text-ink/80">{h.text}</span>
                     </span>
                   </li>
                 ))}
@@ -217,15 +217,15 @@ export default async function ProductPage({ params }: Props) {
             </div>
 
             {/* ordering steps: a light timeline instead of heavy blocks */}
-            <h2 className={`mt-8 ${LABEL}`}>{t('orderTitle')}</h2>
-            <ol className="relative mt-4 grid grid-cols-2 gap-y-5 sm:grid-cols-4">
-              <span aria-hidden className="absolute top-[13px] right-[12%] left-[12%] hidden h-[2px] bg-brand sm:block" />
+            <h2 className={`mt-6 ${LABEL}`}>{t('orderTitle')}</h2>
+            <ol className="relative mt-3 grid grid-cols-2 gap-y-4 sm:grid-cols-4">
+              <span aria-hidden className="absolute top-[11px] right-[12%] left-[12%] hidden h-[2px] bg-brand sm:block" />
               {steps.map((step, i) => (
                 <li key={step} className="relative flex flex-col items-center px-2 text-center">
-                  <span className="grid h-7 w-7 place-items-center rounded-full border-2 border-brand bg-white font-[family-name:var(--font-display)] text-[15px] text-brand">
+                  <span className="grid h-6 w-6 place-items-center rounded-full border-2 border-brand bg-white font-[family-name:var(--font-display)] text-[13px] text-brand">
                     {i + 1}
                   </span>
-                  <span className="mt-2 text-[12.5px] font-semibold leading-snug text-ink">{step}</span>
+                  <span className="mt-1.5 text-[12px] font-semibold leading-snug text-ink">{step}</span>
                 </li>
               ))}
             </ol>
@@ -234,14 +234,14 @@ export default async function ProductPage({ params }: Props) {
       </section>
 
       {related.length > 0 && (
-        <section className="container-page pb-24">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-            <h2 className="display text-4xl text-ink">{t('related')}</h2>
+        <section className="container-page pb-14">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <h2 className="display text-2xl text-ink md:text-3xl">{t('related')}</h2>
             <Link href={{ pathname: '/products/[category]', params: { category: product.category } }} className="text-xs font-bold tracking-[0.14em] text-brand uppercase hover:underline">
               {t('viewRange', { name: categoryName })} →
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {related.map((p) => (
               <ProductCard key={p.slug} product={p} text={text} />
             ))}

@@ -35,13 +35,13 @@ export function ContactForms({
 
   if (state.status === 'sent') {
     return (
-      <div className="rounded-[24px] border-[1.5px] border-ink bg-white p-8 text-center">
+      <div className="rounded-[20px] border-[1.5px] border-ink bg-white p-6 text-center">
         <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand text-white">
           <svg viewBox="0 0 16 16" aria-hidden className="h-6 w-6 fill-none stroke-current stroke-[2.4]">
             <path d="m3 8.5 3 3 7-7" />
           </svg>
         </span>
-        <h2 className="display mt-4 text-4xl text-ink">{t('sentTitle')}</h2>
+        <h2 className="display mt-4 text-3xl text-ink">{t('sentTitle')}</h2>
         <p className="mt-2 text-sm">{t('sentText')}</p>
       </div>
     );
@@ -74,7 +74,7 @@ export function ContactForms({
           const data = new FormData(e.currentTarget);
           startSend(() => action(data));
         }}
-        className="space-y-4 p-4 sm:p-6 md:p-7"
+        className="space-y-4 p-4 sm:p-5 md:p-6"
         noValidate
       >
         <input type="hidden" name="kind" value={tab} />

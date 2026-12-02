@@ -62,7 +62,7 @@ export default async function CategoryPage({ params }: Props) {
         }))}
         categories={categories.map((c) => ({ slug: c.slug, name: text.categoryName(c.slug), count: c.count }))}
       />
-      <section className="container-page pb-24">
+      <section className="container-page pb-14">
         <ContactActions />
       </section>
     </>

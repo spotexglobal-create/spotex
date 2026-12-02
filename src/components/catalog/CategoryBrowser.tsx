@@ -56,7 +56,7 @@ export function CategoryBrowser({
     sort === 'most' ? [...filtered].sort((a, b) => b.count - a.count) : sort === 'name' ? [...filtered].sort((a, b) => a.name.localeCompare(b.name)) : filtered;
 
   return (
-    <section className="container-page pt-6 pb-20">
+    <section className="container-page pt-4 pb-12">
       {/* toolbar */}
       <div className="flex flex-col gap-3 rounded-[22px] border-[1.5px] border-ink/30 bg-white p-3 md:flex-row md:items-center">
         <label className="relative w-full md:flex-1">
@@ -129,20 +129,17 @@ export function CategoryBrowser({
       )}
 
       {/* categories */}
-      <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
         {shown.map((c) => (
           <Link
             key={c.slug}
             href={{ pathname: '/products/[category]', params: { category: c.slug } }}
-            className="group grid min-h-[190px] grid-cols-[minmax(0,1fr)_36%] overflow-hidden sm:min-h-[210px] sm:grid-cols-[minmax(0,1fr)_42%] rounded-[22px] border-[1.5px] border-ink bg-white transition-[border-color,box-shadow] duration-300 hover:border-brand hover:shadow-[0_18px_40px_rgba(0,0,0,.08)]"
+            className="group grid min-h-[150px] grid-cols-[minmax(0,1fr)_36%] overflow-hidden sm:min-h-[170px] sm:grid-cols-[minmax(0,1fr)_40%] rounded-[20px] border-[1.5px] border-ink bg-white transition-[border-color,box-shadow] duration-300 hover:border-brand hover:shadow-[0_18px_40px_rgba(0,0,0,.08)]"
           >
-            <span className="flex min-w-0 flex-col justify-between gap-4 p-4 sm:p-5 md:p-6">
+            <span className="flex min-w-0 flex-col justify-between gap-3 p-4 sm:p-5">
               <span>
-                <span className="text-[11px] font-extrabold tracking-[0.18em] text-brand">
-                  {String(categories.indexOf(c) + 1).padStart(2, '0')} / {String(categories.length).padStart(2, '0')}
-                </span>
-                <span className="display mt-2 block text-[clamp(24px,7.5vw,34px)] leading-[0.95] break-words text-ink lg:text-[clamp(28px,2.6vw,40px)]">{c.name}</span>
-                <span className="mt-2.5 line-clamp-2 block text-[13px] leading-relaxed text-ink/85">{c.intro}</span>
+                <span className="display block text-[clamp(22px,6.5vw,28px)] leading-[0.95] break-words text-ink lg:text-[clamp(24px,2.2vw,32px)]">{c.name}</span>
+                <span className="mt-2 line-clamp-2 block text-[13px] leading-relaxed text-ink/85">{c.intro}</span>
               </span>
               <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                 <span className="rounded-full border-[1.5px] border-ink/30 px-3 py-1 text-[10.5px] font-bold tracking-[0.12em] text-ink uppercase">

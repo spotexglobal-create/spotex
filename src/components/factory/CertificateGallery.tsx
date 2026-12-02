@@ -50,48 +50,54 @@ export function CertificateGallery({ items, labels }: Props) {
 
   return (
     <>
-      {(['quality', 'sport'] as const).map((group) => (
-        <div key={group} className="mt-12 first:mt-10">
-          <h3 className="flex items-center gap-3 text-[11px] font-extrabold tracking-[0.18em] text-ink uppercase">
-            <span className="h-[2px] w-8 bg-brand" aria-hidden />
-            {labels[group]}
-          </h3>
-          <ul className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-            {items.map((c, i) =>
-              c.group !== group ? null : (
-                <li key={c.src}>
-                  <button
-                    type="button"
-                    onClick={() => open(i)}
-                    aria-label={`${labels.view}: ${c.title}, ${c.issuer}`}
-                    className="group flex h-full w-full flex-col overflow-hidden rounded-[20px] border-[1.5px] border-ink bg-white text-left transition-colors hover:border-brand"
-                  >
-                    <span className="relative block aspect-[3/4] bg-soft">
-                      <Image
-                        src={c.src}
-                        alt=""
-                        fill
-                        sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 45vw"
-                        className="object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                      <span className="absolute right-3 bottom-3 grid h-9 w-9 place-items-center rounded-full bg-ink text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                        <svg viewBox="0 0 16 16" aria-hidden className="h-4 w-4 fill-none stroke-current stroke-2">
-                          <path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" />
-                        </svg>
+      {(['quality', 'sport'] as const).map((group) => {
+        const count = items.filter((c) => c.group === group).length;
+        // one row per group on desktop, filled edge to edge (4 quality certificates, 3 sport ones)
+        const cols = count >= 4 ? 'lg:grid-cols-4' : count === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2';
+        return (
+          <div key={group} className="mt-8 first:mt-7">
+            <h3 className="flex items-center gap-3 text-[11px] font-extrabold tracking-[0.18em] text-ink uppercase">
+              <span className="h-[2px] w-8 bg-brand" aria-hidden />
+              {labels[group]}
+            </h3>
+            <ul className={`mt-4 grid grid-cols-2 gap-3 lg:gap-4 ${cols}`}>
+              {items.map((c, i) =>
+                c.group !== group ? null : (
+                  <li key={c.src}>
+                    <button
+                      type="button"
+                      onClick={() => open(i)}
+                      aria-label={`${labels.view}: ${c.title}, ${c.issuer}`}
+                      className="group flex h-full w-full flex-col overflow-hidden rounded-[16px] border-[1.5px] border-ink bg-white text-left transition-colors hover:border-brand"
+                    >
+                      {/* same photo height in both rows, so the wider sport cards don't grow taller */}
+                      <span className="relative block h-52 bg-soft sm:h-64 lg:h-[280px]">
+                        <Image
+                          src={c.src}
+                          alt=""
+                          fill
+                          sizes="(min-width: 1024px) 30vw, 45vw"
+                          className="object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                        <span className="absolute right-3 bottom-3 grid h-9 w-9 place-items-center rounded-full bg-ink text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                          <svg viewBox="0 0 16 16" aria-hidden className="h-4 w-4 fill-none stroke-current stroke-2">
+                            <path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" />
+                          </svg>
+                        </span>
                       </span>
-                    </span>
-                    <span className="flex flex-1 flex-col border-t border-ink/10 p-4">
-                      <span className="display text-2xl leading-none text-ink group-hover:text-brand">{c.title}</span>
-                      <span className="mt-1.5 text-[12px] font-bold text-ink">{c.issuer}</span>
-                      <span className="mt-1 text-[12px] leading-relaxed text-ink/75">{c.note}</span>
-                    </span>
-                  </button>
-                </li>
-              ),
-            )}
-          </ul>
-        </div>
-      ))}
+                      <span className="flex flex-1 flex-col border-t border-ink/10 p-4">
+                        <span className="display text-xl leading-none text-ink group-hover:text-brand">{c.title}</span>
+                        <span className="mt-1.5 text-[12px] font-bold text-ink">{c.issuer}</span>
+                        <span className="mt-1 text-[12px] leading-relaxed text-ink/80">{c.note}</span>
+                      </span>
+                    </button>
+                  </li>
+                ),
+              )}
+            </ul>
+          </div>
+        );
+      })}
 
       <dialog
         ref={dialogRef}

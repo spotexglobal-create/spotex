@@ -56,16 +56,16 @@ export default async function AboutPage({ params }: LocaleParams) {
             <li className="text-ink">{nav('about')}</li>
           </ol>
         </nav>
-        <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-14">
+        <div className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-start lg:gap-12">
           <div>
             <p className="eyebrow">{t('eyebrow')}</p>
-            <h1 className="display mt-3 text-[clamp(52px,6.4vw,104px)] leading-[0.88] text-ink">
+            <h1 className="display mt-3 text-[clamp(34px,4.4vw,64px)] leading-[0.92] text-ink">
               {t('titleA')}
               <br />
               <span className="text-brand">{t('titleB')}</span>
             </h1>
-            <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-text">{t('intro')}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-text">{t('intro')}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/contact" className="btn">
                 {common('requestQuote')}
               </Link>
@@ -73,7 +73,7 @@ export default async function AboutPage({ params }: LocaleParams) {
                 {t('seeFactory')} →
               </Link>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 border-t border-ink/10 pt-6">
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-ink/10 pt-5">
               {(t.raw('trust') as string[]).map((item) => (
                 <li key={item} className="flex items-center gap-2 text-[13px] font-bold text-ink">
                   <span aria-hidden className="h-2 w-2 rotate-45 bg-brand" />
@@ -84,7 +84,7 @@ export default async function AboutPage({ params }: LocaleParams) {
           </div>
 
           {/* photo collage: one large product, two small ones and the years in business */}
-          <div className="grid aspect-[1/1] grid-cols-2 grid-rows-2 gap-3 sm:aspect-[6/5]">
+          <div className="mx-auto grid aspect-[1/1] w-full max-w-md grid-cols-2 grid-rows-2 gap-3 sm:aspect-[6/5] lg:max-w-none">
             <div className="relative row-span-2 overflow-hidden rounded-[24px] border-[1.5px] border-ink bg-soft">
               <Image src={HERO_IMAGES[0]} alt="" fill priority sizes="(min-width: 1024px) 22vw, 46vw" className="photo-multiply object-contain p-5" />
               <span className="absolute bottom-3 left-3 rounded-xl bg-ink px-3 py-2 text-white">
@@ -100,7 +100,7 @@ export default async function AboutPage({ params }: LocaleParams) {
                 <Image src={HERO_IMAGES[2]} alt="" fill sizes="(min-width: 1024px) 10vw, 23vw" className="photo-multiply object-contain p-2" />
               </div>
               <div className="flex flex-col justify-end rounded-[20px] bg-brand p-3 text-white">
-                <span className="display text-[clamp(34px,3.6vw,52px)] leading-none">{years}+</span>
+                <span className="display text-[clamp(28px,2.8vw,40px)] leading-none">{years}+</span>
                 <span className="mt-1 text-[10px] leading-tight font-bold tracking-[0.12em] uppercase">{t('yearsLabel')}</span>
               </div>
             </div>
@@ -109,49 +109,48 @@ export default async function AboutPage({ params }: LocaleParams) {
       </section>
 
       {/* key figures */}
-      <section className="container-page py-14">
+      <section className="container-page py-10">
         <h2 className="sr-only">{t('factsTitle')}</h2>
         <dl className="grid grid-cols-2 overflow-hidden rounded-[22px] border-[1.5px] border-ink lg:grid-cols-4">
           {facts.map((f, i) => (
-            <div key={f.label} className={`flex min-w-0 flex-col-reverse p-4 sm:p-6 ${i > 0 ? 'border-l border-ink/10' : ''} ${i > 1 ? 'border-t border-ink/10 lg:border-t-0' : ''}`}>
+            <div key={f.label} className={`flex min-w-0 flex-col-reverse p-4 sm:p-5 ${i > 0 ? 'border-l border-ink/10' : ''} ${i > 1 ? 'border-t border-ink/10 lg:border-t-0' : ''}`}>
               <dt className="mt-1 text-[11px] font-bold tracking-[0.16em] text-ink/80 uppercase">{f.label}</dt>
-              <dd className="display text-[clamp(36px,5vw,72px)] leading-none text-ink">{f.value}</dd>
+              <dd className="display text-[clamp(30px,3.4vw,48px)] leading-none text-ink">{f.value}</dd>
             </div>
           ))}
         </dl>
       </section>
 
       {/* story */}
-      <section className="container-page py-10">
+      <section className="container-page py-8">
         <p className="eyebrow">{t('storyEyebrow')}</p>
-        <h2 className="display mt-3 text-[clamp(40px,5vw,72px)] text-ink">{t('storyTitle')}</h2>
-        <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6">
+        <h2 className="display mt-3 text-[clamp(28px,3.4vw,46px)] text-ink">{t('storyTitle')}</h2>
+        <ol className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
           {story.map((s, i) => (
             <li key={s.title} className="relative">
               {i < story.length - 1 && (
-                <span aria-hidden className="absolute top-[21px] right-[-24px] left-[56px] hidden h-[2px] bg-brand/70 md:block" />
+                <span aria-hidden className="absolute top-[17px] right-[-24px] left-[48px] hidden h-[2px] bg-brand/70 md:block" />
               )}
-              <span className="relative grid h-11 w-11 place-items-center rounded-full border-2 border-brand bg-white font-[family-name:var(--font-display)] text-xl text-brand">
+              <span className="relative grid h-9 w-9 place-items-center rounded-full border-2 border-brand bg-white font-[family-name:var(--font-display)] text-lg text-brand">
                 {i + 1}
               </span>
-              <h3 className="display mt-4 text-3xl leading-none text-ink">{s.title}</h3>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-text">{s.text}</p>
+              <h3 className="display mt-3 text-2xl leading-none text-ink">{s.title}</h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-text">{s.text}</p>
             </li>
           ))}
         </ol>
       </section>
 
       {/* values */}
-      <section className="mt-16 bg-ink py-20 text-white">
+      <section className="mt-10 bg-ink py-12 text-white md:py-14">
         <div className="container-page">
           <p className="eyebrow">{t('valuesEyebrow')}</p>
-          <h2 className="display mt-3 text-[clamp(40px,5vw,72px)]">{t('valuesTitle')}</h2>
-          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {values.map((v, i) => (
-              <div key={v.title} className="rounded-[22px] border-[1.5px] border-white/25 p-7">
-                <span className="display text-5xl text-brand">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="display mt-3 text-3xl">{v.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/90">{v.text}</p>
+          <h2 className="display mt-3 text-[clamp(28px,3.4vw,46px)]">{t('valuesTitle')}</h2>
+          <div className="mt-7 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+            {values.map((v) => (
+              <div key={v.title} className="rounded-[20px] border-[1.5px] border-white/25 p-5">
+                <h3 className="display text-2xl">{v.title}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-white/90">{v.text}</p>
               </div>
             ))}
           </div>
@@ -159,38 +158,38 @@ export default async function AboutPage({ params }: LocaleParams) {
       </section>
 
       {/* customers and markets */}
-      <section className="container-page grid grid-cols-1 gap-12 py-20 lg:grid-cols-[1.3fr_1fr]">
+      <section className="container-page grid grid-cols-1 gap-8 py-12 md:py-14 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
         <div>
           <p className="eyebrow">{t('partnersEyebrow')}</p>
-          <h2 className="display mt-3 text-[clamp(36px,4.4vw,60px)] text-ink">{t('partnersTitle')}</h2>
-          <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <h2 className="display mt-3 text-[clamp(28px,3.2vw,44px)] text-ink">{t('partnersTitle')}</h2>
+          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {partners.map((p) => (
-              <li key={p.title} className="rounded-[20px] border-[1.5px] border-ink bg-white p-5">
+              <li key={p.title} className="rounded-[18px] border-[1.5px] border-ink bg-white p-4">
                 <p className="text-sm font-bold text-ink">{p.title}</p>
                 <p className="mt-1 text-[13.5px] leading-relaxed text-text">{p.text}</p>
               </li>
             ))}
           </ul>
         </div>
-        <div className="rounded-[24px] border-[1.5px] border-ink bg-soft p-7">
+        <div className="rounded-[22px] border-[1.5px] border-ink bg-soft p-5 md:p-6">
           <p className="eyebrow">{t('marketsEyebrow')}</p>
-          <h2 className="display mt-3 text-4xl text-ink">{t('marketsTitle')}</h2>
-          <ul className="mt-6 flex flex-wrap gap-2">
+          <h2 className="display mt-3 text-2xl text-ink md:text-3xl">{t('marketsTitle')}</h2>
+          <ul className="mt-5 flex flex-wrap gap-2">
             {markets.map((m) => (
-              <li key={m} className="rounded-full border-[1.5px] border-ink bg-white px-4 py-2 text-xs font-bold tracking-[0.1em] text-ink uppercase">
+              <li key={m} className="rounded-full border-[1.5px] border-ink bg-white px-3.5 py-1.5 text-[11px] font-bold tracking-[0.1em] text-ink uppercase">
                 {film(`export.countries.${m}`)}
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm leading-relaxed text-text">{t('marketsText')}</p>
+          <p className="mt-5 text-[13.5px] leading-relaxed text-text">{t('marketsText')}</p>
         </div>
       </section>
 
       {/* next step */}
-      <section className="container-page flex flex-col items-start justify-between gap-6 border-t border-ink/10 py-16 md:flex-row md:items-end">
+      <section className="container-page flex flex-col items-start justify-between gap-5 border-t border-ink/10 py-10 md:flex-row md:items-end md:py-12">
         <div>
-          <h2 className="display text-[clamp(40px,5vw,72px)] leading-[0.9] text-ink">{t('ctaTitle')}</h2>
-          <p className="mt-3 max-w-lg text-[15.5px] leading-relaxed text-text">{t('ctaText')}</p>
+          <h2 className="display text-[clamp(28px,3.4vw,48px)] leading-[0.95] text-ink">{t('ctaTitle')}</h2>
+          <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-text">{t('ctaText')}</p>
         </div>
         <ContactActions />
       </section>

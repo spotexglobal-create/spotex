@@ -40,6 +40,16 @@
 - [x] Master plan: pages, product page, admin portal, stack, database, API, SEO, creative pages, roadmap, launch checklist (`docs/website-plan.html`)
 - [x] Languages final (4), stack final (Next.js-only on Vercel)
 
+### Factory department pages
+- [x] 10 department pages se kala "What it means for your order" box hata diya (2026-12-02)
+- [x] Department pages se "Phase · 01 / 10" hata diya; department, Custom Uniforms aur product pages (list, category, detail) ke headings/spacing chhote — mobile + desktop (2026-12-02)
+- [x] About page bhi isi tarah chhota/compact; values cards se 01/02/03 hata diye (2026-12-02)
+- [x] Factory page poora compact; "Phase 1–4" label, department 01–10 aur Responsibility 01–03 number hata diye; certificates 5 per row (2026-12-02)
+- [x] Factory: phases cards — halka grey header (kala header/progress bar user ko pasand nahi aaya), departments list rows + → button, text gehra; certificates pehle jaise groups mein, har line poori bharti hai (Quality 4, Sport 3), photo height barabar (2026-12-02)
+- [x] Factory phases: grey header + laal lakeer, department naam laal, tafseel poori kaali; Blog (list + article) aur Contact page bhi compact (2026-12-02)
+- [x] Product detail page compact (photo, labels, buttons, specs). Blog article refine: title + photo ek saath, headings par laal nishaan, sidebar mein "In this article" list (5 languages) (2026-12-02)
+- [ ] SI-JJU-1003 ki photo "More from this range" mein nahi khul rahi — admin/DB mein photo link check karna
+
 ---
 
 ## ⏳ Pending — company se chahiye (client)
