@@ -60,6 +60,23 @@ function parseImages(raw: string): string[] | null {
   return images.every((src) => src.length < 600 && IMAGE.test(src)) ? images : null;
 }
 
+/** Colour options: [{ name, hex, images }]. Null when something is wrong. Max 12 colours. */
+function parseColours(raw: string): { name: string; hex: string; images: string[] }[] | null {
+  const list = parseJson(raw);
+  if (!Array.isArray(list) || list.length > 12) return null;
+  const out: { name: string; hex: string; images: string[] }[] = [];
+  for (const item of list) {
+    if (!item || typeof item !== 'object') return null;
+    const c = item as Record<string, unknown>;
+    const name = String(c.name ?? '').trim().replace(/\s+/g, ' ').slice(0, 40);
+    const hex = String(c.hex ?? '').trim().toLowerCase();
+    const images = parseImages(JSON.stringify(Array.isArray(c.images) ? c.images : []));
+    if (!name || !/^#[0-9a-f]{6}$/.test(hex) || !images) return null;
+    out.push({ name, hex, images });
+  }
+  return out;
+}
+
 function noDatabase(): ProductFormState {
   return { error: 'Saving is not available right now, so the changes were not saved.' };
 }
@@ -86,8 +103,10 @@ export async function saveProduct(_: ProductFormState, form: FormData): Promise<
   // ticked description sentences; unknown keys are dropped, order follows HIGHLIGHTS
   const ticked = new Set(form.getAll('highlights').map(String));
   const highlights = HIGHLIGHTS.filter((h) => ticked.has(h));
+  const colours = parseColours(String(form.get('colours') ?? '[]'));
 
   const fields: string[] = [];
+  if (!colours) fields.push('colours');
   if (!code || !SLUG.test(slug)) fields.push('code');
   if (!(await getCategoryRecords()).some((c) => c.slug === category)) fields.push('category');
   if (!specs) fields.push('specs');
@@ -111,6 +130,7 @@ export async function saveProduct(_: ProductFormState, form: FormData): Promise<
     ...(name ? { name } : {}),
     ...(line ? { line } : {}),
     ...(highlights.length ? { highlights } : {}),
+    ...(colours!.length ? { colours: colours! } : {}),
     specs: specs!,
     images: images!,
     featured: form.get('featured') === 'on',
@@ -119,7 +139,7 @@ export async function saveProduct(_: ProductFormState, form: FormData): Promise<
 
   if (originalSlug) {
     // fields left empty in the form are removed from the record
-    const unset = { ...(name ? {} : { name: 1 }), ...(line ? {} : { line: 1 }), ...(highlights.length ? {} : { highlights: 1 }) };
+    const unset = { ...(name ? {} : { name: 1 }), ...(line ? {} : { line: 1 }), ...(highlights.length ? {} : { highlights: 1 }), ...(colours!.length ? {} : { colours: 1 }) };
     const res = await ProductModel.updateOne({ slug: originalSlug }, { $set: data, ...(Object.keys(unset).length ? { $unset: unset } : {}) });
     if (!res.matchedCount) return { error: 'This product no longer exists. It may have been deleted.' };
   } else {

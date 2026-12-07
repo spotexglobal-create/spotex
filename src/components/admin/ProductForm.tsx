@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { type FormEvent, useActionState, useState, useTransition } from 'react';
 import { deleteProduct, saveProduct, type ProductFormState } from '@/app/admin/products-actions';
-import { TYPES_BY_CATEGORY, type Product, type Spec } from '@/lib/catalog/types';
+import { TYPES_BY_CATEGORY, type Product, type ProductColour, type Spec } from '@/lib/catalog/types';
 import { ImageUpload } from './ImageUpload';
 import { Card, CardTitle, Icon, btnDark, btnLight, field, fieldLabel } from './ui';
 
@@ -61,6 +61,8 @@ export function ProductForm({
   const [specs, setSpecs] = useState<SpecRow[]>(product?.specs.map(toRow) ?? [{ label: 'weight', value: '', amount: '', unit: 'gsm' }]);
   const [images, setImages] = useState<string[]>(product?.images ?? []);
   const [newImage, setNewImage] = useState('');
+  const [colours, setColours] = useState<ProductColour[]>(product?.colours ?? []);
+  const setColour = (i: number, patch: Partial<ProductColour>) => setColours((list) => list.map((c, j) => (j === i ? { ...c, ...patch } : c)));
   const [deleting, startDelete] = useTransition();
   const disabled = !dbReady || saving;
   // name suggestions follow the category (its own translated names; categories added in the admin get all)
@@ -127,6 +129,8 @@ export function ProductForm({
       <input type="hidden" name="originalSlug" value={product?.slug ?? ''} />
       <input type="hidden" name="specs" value={JSON.stringify(specs.map(toSpec))} />
       <input type="hidden" name="images" value={JSON.stringify(images)} />
+      {/* empty rows (no name) are left out, so an unused "Add colour" does not block saving */}
+      <input type="hidden" name="colours" value={JSON.stringify(colours.filter((c) => c.name.trim()))} />
 
       <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
         <div className="space-y-6">
@@ -334,6 +338,83 @@ export function ProductForm({
                 </button>
               </div>
               {imageError && <p className="mt-2 text-xs font-semibold text-brand">{imageError}</p>}
+            </div>
+          </Card>
+
+          <Card>
+            <CardTitle title="Colours" />
+            <div className={`space-y-3 p-5 ${invalid(state, 'colours') ? 'ring-1 ring-brand ring-inset' : ''}`}>
+              <p className="text-sm text-ink/75">
+                Visitors pick a colour on the product page and see its photos. Add the colour of the main photos first and leave its photos
+                empty. Every colour needs a name.
+              </p>
+              {colours.map((c, i) => (
+                <div key={i} className="rounded-xl border border-ink/15 p-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <input
+                      type="color"
+                      value={c.hex}
+                      onChange={(e) => setColour(i, { hex: e.target.value })}
+                      className="h-10 w-12 flex-none cursor-pointer rounded-lg border border-ink/20 bg-white p-1"
+                      aria-label="Swatch colour"
+                      disabled={disabled}
+                    />
+                    <input
+                      className={`${field} mt-0 min-w-0 flex-1`}
+                      value={c.name}
+                      onChange={(e) => setColour(i, { name: e.target.value })}
+                      placeholder="Colour name, e.g. Royal blue"
+                      maxLength={40}
+                      aria-label="Colour name"
+                      disabled={disabled}
+                    />
+                    <button
+                      type="button"
+                      className={btnLight}
+                      onClick={() => setColours((list) => list.filter((_, j) => j !== i))}
+                      disabled={disabled}
+                      title="Remove colour"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    {c.images.map((src) => (
+                      <span key={src} className="group relative h-16 w-16 overflow-hidden rounded-lg border border-ink/30 bg-[#f3f3f3]">
+                        <Image src={src} alt="" fill sizes="64px" className="object-cover mix-blend-multiply" />
+                        {!disabled && (
+                          <button
+                            type="button"
+                            title="Remove photo"
+                            onClick={() => setColour(i, { images: c.images.filter((x) => x !== src) })}
+                            className="absolute top-1 right-1 rounded-md bg-white px-1 text-[10px] font-bold text-brand shadow"
+                          >
+                            ✕
+                          </button>
+                        )}
+                      </span>
+                    ))}
+                    {!c.images.length && <span className="text-xs text-ink/65">No photos: uses the main photos above.</span>}
+                  </div>
+                  <div className="mt-2">
+                    <ImageUpload
+                      folder="products"
+                      multiple
+                      label="Upload photos of this colour"
+                      disabled={disabled || c.images.length >= 12}
+                      onUploaded={(urls) => setColour(i, { images: [...c.images, ...urls.filter((u) => !c.images.includes(u))].slice(0, 12) })}
+                    />
+                  </div>
+                </div>
+              ))}
+              <button
+                type="button"
+                className={btnLight}
+                onClick={() => setColours((list) => [...list, { name: '', hex: '#1d3fb8', images: [] }])}
+                disabled={disabled || colours.length >= 12}
+              >
+                + Add colour
+              </button>
             </div>
           </Card>
         </div>

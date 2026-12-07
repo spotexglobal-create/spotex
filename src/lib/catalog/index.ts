@@ -42,6 +42,7 @@ export function toProduct(doc: Record<string, unknown>): Product {
     featured: Boolean(d.featured),
     visible: d.visible !== false,
     ...(d.highlights?.length ? { highlights: [...d.highlights] } : {}),
+    ...(d.colours?.length ? { colours: d.colours.map((c) => ({ name: c.name, hex: c.hex, images: [...(c.images ?? [])] })) } : {}),
   };
 }
 
@@ -51,7 +52,7 @@ const loadFromDb = unstable_cache(
     const docs = await ProductModel.find().sort({ order: 1, code: 1 }).lean();
     return docs.map((d) => toProduct(d));
   },
-  ['catalog-products-v3'],
+  ['catalog-products-v4'],
   { tags: [CATALOG_TAG], revalidate: 3600 },
 );
 
@@ -93,7 +94,7 @@ const loadCategoriesFromDb = unstable_cache(
     const docs = await CategoryModel.find().lean();
     return docs.map((d) => toCategoryRecord(d));
   },
-  ['catalog-categories-v3'],
+  ['catalog-categories-v4'],
   { tags: [CATALOG_TAG], revalidate: 3600 },
 );
 

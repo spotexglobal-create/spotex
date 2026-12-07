@@ -39,7 +39,7 @@ export async function GET() {
     '',
     '## Key facts',
     '',
-    `- Own factory since ${site.foundedYear} in ${site.address.city}, ${site.address.country}, with ${site.stats.departments} in-house departments (design, pattern making, fabric weaving, knitting, dyeing, cutting, printing, stitching, inspection, packing) and ${site.stats.staff}+ staff.`,
+    `- Own factory since ${site.foundedYear} in ${site.address.city}, ${site.address.country}, with ${site.stats.departments} in-house departments (design, pattern making, fabric weaving, dyeing, cutting, artwork (printing & embroidery), stitching, inspection, packing) and ${site.stats.staff}+ staff.`,
     '- Capacity: 12,000 to 15,000 uniforms a month, more for large orders. 30 looms; 56 single-needle machines plus three-needle, bartack, overlock and Kansai waistband machines.',
     '- Minimum order: 30 pieces. Samples are usually ready in 7 to 10 days; bulk lead time depends on product and quantity.',
     '- BJJ gis from 280 to 550 GSM in all IBJJF-approved colours; judo gis in 450, 550 and 750 GSM (white, blue, black, pink).',

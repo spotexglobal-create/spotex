@@ -1,5 +1,6 @@
 /**
- * Products shown in the Spotlight hero, in order.
+ * Products shown in the Spotlight hero, in order: one per main category, so the thumbnails under
+ * the product name double as category links (BJJ gis, judo uniforms, nogi, belts, key chains).
  * Each callout points at a real spot on the photo: x, y are fractions of the square product
  * photo (0,0 = top-left), measured on the 1500×1500 originals. `side` is where the label sits.
  * Callout texts live in messages → Hero.callouts.<slug>.<key>.
@@ -7,10 +8,15 @@
 export type CalloutSide = 'L' | 'R';
 
 export interface HeroItem {
-  slug: 'si-jju-1001' | 'si-ju-1005' | 'si-jju-1002' | 'si-ms-1001' | 'si-gbp-1001';
+  slug: 'si-jju-1001' | 'si-ju-1005' | 'si-ms-1001' | 'jjb-101-sti-01' | 'si-kc-1001';
   callouts: { key: string; side: CalloutSide; x: number; y: number }[];
   /** Gap between the photo edge and the product, as a share of the photo width (default 0.24). Wide products need less. */
   inner?: number;
+  /**
+   * Hero-only photo on a pure white square (public/hero), for products whose own photo has a
+   * background or is not square. Made from the product photo with the background removed.
+   */
+  image?: string;
 }
 
 export const HERO_ITEMS: HeroItem[] = [
@@ -35,16 +41,6 @@ export const HERO_ITEMS: HeroItem[] = [
     ],
   },
   {
-    slug: 'si-jju-1002',
-    callouts: [
-      { key: 'stitch', side: 'R', x: 0.53, y: 0.12 }, // contrast stitching on the lapel
-      { key: 'patch', side: 'L', x: 0.32, y: 0.14 }, // shoulder patch
-      { key: 'logo', side: 'R', x: 0.6, y: 0.45 }, // chest embroidery
-      { key: 'made', side: 'R', x: 0.56, y: 0.7 }, // pants
-      { key: 'belt', side: 'L', x: 0.44, y: 0.37 }, // belt (left side of the knot)
-    ],
-  },
-  {
     slug: 'si-ms-1001',
     inner: 0.06, // the shorts fill almost the whole photo width
     callouts: [
@@ -55,12 +51,25 @@ export const HERO_ITEMS: HeroItem[] = [
     ],
   },
   {
-    slug: 'si-gbp-1001',
+    slug: 'jjb-101-sti-01',
+    image: '/hero/hero-belts-v2.webp', // ten belt colours side by side (studio photo, white background)
+    inner: 0.04, // the belts fill almost the whole photo width
     callouts: [
-      { key: 'handle', side: 'R', x: 0.5, y: 0.04 }, // top grab handle
-      { key: 'kit', side: 'R', x: 0.64, y: 0.3 }, // main compartment
-      { key: 'pocket', side: 'L', x: 0.27, y: 0.45 }, // side pocket
-      { key: 'brand', side: 'R', x: 0.56, y: 0.5 }, // printed logo on the front
+      { key: 'colours', side: 'L', x: 0.045, y: 0.39 }, // top of the black belt
+      { key: 'label', side: 'L', x: 0.266, y: 0.774 }, // woven SPOTEX label
+      { key: 'stitch', side: 'R', x: 0.649, y: 0.508 }, // stitched rows on the blue belt
+      { key: 'sizes', side: 'R', x: 0.955, y: 0.817 }, // size tag on the green belt
+    ],
+  },
+  {
+    slug: 'si-kc-1001',
+    image: '/hero/hero-key-chains.webp', // ten key chains (studio photo, white background)
+    inner: 0.04,
+    callouts: [
+      { key: 'ring', side: 'L', x: 0.085, y: 0.23 }, // split ring, first key chain
+      { key: 'patch', side: 'L', x: 0.155, y: 0.4 }, // woven logo patch
+      { key: 'colours', side: 'R', x: 0.8, y: 0.35 }, // orange key chain
+      { key: 'gift', side: 'R', x: 0.87, y: 0.69 }, // yellow key chain
     ],
   },
 ];

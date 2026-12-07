@@ -159,6 +159,42 @@
           "title": "Din merking",
           "text": "Klubblogo foran"
         }
+      },
+      "jjb-101-sti-01": {
+        "label": {
+          "title": "Vevd etikett",
+          "text": "Ditt merke på hvert belte"
+        },
+        "colours": {
+          "title": "Alle beltefarger",
+          "text": "Hvit til svart, også barnefarger"
+        },
+        "stitch": {
+          "title": "Sydde rader",
+          "text": "Fast belte som holder knuten"
+        },
+        "sizes": {
+          "title": "Alle størrelser",
+          "text": "Barn til voksen, A0 til A5"
+        }
+      },
+      "si-kc-1001": {
+        "ring": {
+          "title": "Nøkkelring i stål",
+          "text": "Sterk ring for nøkler og bager"
+        },
+        "patch": {
+          "title": "Vevd logo",
+          "text": "Logoen til klubben eller merket ditt"
+        },
+        "colours": {
+          "title": "10 farger",
+          "text": "Bland farger i én bestilling"
+        },
+        "gift": {
+          "title": "Klubbgave",
+          "text": "Merch til elever og arrangementer"
+        }
       }
     }
   },
@@ -176,7 +212,7 @@
       "eyebrow": "01 · Stoff",
       "titleA": "Vevd",
       "titleB": "av oss.",
-      "text": "Egne avdelinger for veving, strikking og farging betyr at vi kontrollerer stoffet fra første tråd.",
+      "text": "Egne avdelinger for veving og farging betyr at vi kontrollerer stoffet fra første tråd.",
       "academy": "Judo · Academy",
       "challenger": "Judo · Challenger",
       "winner": "Judo · Winner",
@@ -271,7 +307,7 @@
     "factory": {
       "eyebrow": "06 · Fabrikk",
       "titleA": "Ett tak.",
-      "titleB": "Ti avdelinger.",
+      "titleB": "Ni avdelinger.",
       "text": "Hvert steg skjer i egen fabrikk i Gujranwala, Pakistan.",
       "staff": "Fagarbeidere",
       "clients": "Faste kunder",
@@ -328,7 +364,7 @@
       "benefit": "Nye bestillinger passer akkurat som den første."
     },
     "fabric": {
-      "name": "Veving",
+      "name": "Stoffveving",
       "text": "Pearl, gold, honeycomb og flere vev, laget på våre 30 vevstoler.",
       "lead": "På våre 30 vevstoler vever vi stoffene til gi-ene våre: pearl, pearl plus, gold, all-play, honeycomb, diamond, chess, hemp og bambus-bomull. Vi kontrollerer vekt og tetthet fra første tråd.",
       "points": [
@@ -338,17 +374,6 @@
         "Hver rull kontrollert for vekt og krymping"
       ],
       "benefit": "Stoffet i prøven er stoffet i storordren din."
-    },
-    "knitting": {
-      "name": "Strikking",
-      "text": "Strikkede stoffer til rashguards og MMA-shorts.",
-      "lead": "Stretch- og strikkestoffer til rashguards og MMA-shorts lages i huset på våre strikkemaskiner.",
-      "points": [
-        "Stretchstoff til rash guards og leggings",
-        "Fleece og treningsstoffer",
-        "Pustende mesh og fôr"
-      ],
-      "benefit": "Rashguards, shorts og gier fra én leverandør, i matchende farger."
     },
     "dyeing": {
       "name": "Farging",
@@ -373,7 +398,7 @@
       "benefit": "Like størrelser i hele bestillingen."
     },
     "printing": {
-      "name": "Trykk",
+      "name": "Artwork",
       "text": "Brodering, silketrykk, DTF- og digitaltrykk og full sublimering.",
       "lead": "Logoer og trykk legges på i eget hus: brodering, vevde merker, silketrykk, DTF-trykk, digitaltrykk og full sublimering.",
       "points": [
@@ -556,6 +581,9 @@
     "metaDescription": "{name} laget på bestilling av Spotex International i Pakistan, i dine farger og med din merking."
   },
   "ProductPage": {
+    "colour": "Farge",
+    "colourOriginal": "Original",
+    "colourPreview": "Fargeforhåndsvisning: den ekte nyansen kan avvike litt.",
     "specs": "Spesifikasjoner",
     "custom": "Tilpass",
     "customList": [
@@ -587,7 +615,8 @@
         "title": "Klar for eksport",
         "text": "Sendes til USA og hele Europa."
       }
-    ]
+    ],
+    "allColours": "Tilgjengelig i alle farger"
   },
   "PrivateLabel": {
     "metaTitle": "Kampsportdrakter under egen merkevare",
@@ -641,10 +670,10 @@
   },
   "FactoryPage": {
     "metaTitle": "Vår fabrikk i Gujranwala",
-    "metaDescription": "Ti egne avdelinger, fra veving og farging til søm og pakking. Se hvordan Spotex lager kampsportdrakter.",
+    "metaDescription": "Ni egne avdelinger, fra veving og farging til søm og pakking. Se hvordan Spotex lager kampsportdrakter.",
     "eyebrow": "Vår fabrikk",
     "titleA": "Ett tak.",
-    "titleB": "Ti avdelinger.",
+    "titleB": "Ni avdelinger.",
     "intro": "Mange leverandører kjøper inn stoff og setter bort syingen. Vi gjør hvert steg selv i Gujranwala, Pakistan, og kontrollerer dermed kvalitet, farge og leveringstid. Med 30 vevstoler og over 60 symaskiner lager vi 12 000 til 15 000 drakter i måneden, og mer ved store ordrer.",
     "qualityTitle": "Kvalitet og testing",
     "quality": "Vårt FoU- og tekstiltestlaboratorium kontrollerer materialer og ferdige produkter før forsendelse. Spotex er sertifisert etter ISO 9001:2015.",
@@ -670,7 +699,7 @@
       },
       {
         "title": "Lage stoffet",
-        "text": "Vi vever, strikker og farger selv, så farge og vekt er under kontroll."
+        "text": "Vi vever og farger selv, så farge og vekt er under kontroll."
       },
       {
         "title": "Produsere",
@@ -741,7 +770,7 @@
     "ctaText": "Start med én enkelt prøve, laget i denne fabrikken med din merkevare.",
     "inHouse": "I eget hus",
     "forYou": "Hva det betyr for bestillingen din",
-    "allDepartments": "Alle ti avdelingene",
+    "allDepartments": "Alle ni avdelingene",
     "previous": "Forrige steg",
     "next": "Neste steg",
     "overview": "Oversikt over fabrikken"
@@ -822,7 +851,7 @@
     "seeFactory": "Se fabrikken vår",
     "trust": [
       "ISO 9001:2015-sertifisert",
-      "10 egne avdelinger",
+      "9 egne avdelinger",
       "Eksport til USA og Europa"
     ],
     "yearsLabel": "År med uniformer"

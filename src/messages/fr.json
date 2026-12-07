@@ -159,6 +159,42 @@
           "title": "Votre marque",
           "text": "Logo du club sur le devant"
         }
+      },
+      "jjb-101-sti-01": {
+        "label": {
+          "title": "Étiquette tissée",
+          "text": "Votre marque sur chaque ceinture"
+        },
+        "colours": {
+          "title": "Toutes les couleurs",
+          "text": "Du blanc au noir, aussi enfants"
+        },
+        "stitch": {
+          "title": "Rangs piqués",
+          "text": "Ceinture ferme qui tient le nœud"
+        },
+        "sizes": {
+          "title": "Toutes les tailles",
+          "text": "Enfant à adulte, A0 à A5"
+        }
+      },
+      "si-kc-1001": {
+        "ring": {
+          "title": "Anneau en acier",
+          "text": "Solide pour clés et sacs"
+        },
+        "patch": {
+          "title": "Logo tissé",
+          "text": "Le logo de votre club ou marque"
+        },
+        "colours": {
+          "title": "10 couleurs",
+          "text": "Couleurs mixées dans une commande"
+        },
+        "gift": {
+          "title": "Cadeau de club",
+          "text": "Goodies pour élèves et événements"
+        }
       }
     }
   },
@@ -176,7 +212,7 @@
       "eyebrow": "01 · Tissu",
       "titleA": "Tissé",
       "titleB": "chez nous.",
-      "text": "Nos propres ateliers de tissage, de tricotage et de teinture nous permettent de maîtriser le tissage dès le premier fil.",
+      "text": "Nos propres ateliers de tissage et de teinture nous permettent de maîtriser le tissage dès le premier fil.",
       "academy": "Judo · Academy",
       "challenger": "Judo · Challenger",
       "winner": "Judo · Winner",
@@ -271,7 +307,7 @@
     "factory": {
       "eyebrow": "06 · Usine",
       "titleA": "Un seul toit.",
-      "titleB": "Dix ateliers.",
+      "titleB": "Neuf ateliers.",
       "text": "Chaque étape se fait chez nous, à Gujranwala, au Pakistan.",
       "staff": "Employés qualifiés",
       "clients": "Clients fidèles",
@@ -339,17 +375,6 @@
       ],
       "benefit": "Le tissu de votre échantillon est celui de votre commande en série."
     },
-    "knitting": {
-      "name": "Tricotage",
-      "text": "Tissus tricotés pour rashguards et shorts de MMA.",
-      "lead": "Les tissus extensibles et tricotés pour rashguards et shorts de MMA sont produits chez nous sur nos machines à tricoter.",
-      "points": [
-        "Tissus extensibles pour rashguards et leggings",
-        "Molleton et tissus d’entraînement",
-        "Mesh et doublures respirants"
-      ],
-      "benefit": "Rashguards, shorts et kimonos chez un seul fournisseur, aux couleurs assorties."
-    },
     "dyeing": {
       "name": "Teinture",
       "text": "Couleurs assorties à votre marque et teintes chez nous.",
@@ -373,7 +398,7 @@
       "benefit": "Des tailles constantes sur toute la commande."
     },
     "printing": {
-      "name": "Impression",
+      "name": "Artwork",
       "text": "Broderie, sérigraphie, impression DTF et numérique, et sublimation intégrale.",
       "lead": "Logos et visuels sont appliqués en interne : broderie, écussons tissés, sérigraphie, impression DTF, impression numérique et sublimation intégrale.",
       "points": [
@@ -556,6 +581,9 @@
     "metaDescription": "{name} fabriqués sur commande par Spotex International au Pakistan, à vos couleurs et à votre image."
   },
   "ProductPage": {
+    "colour": "Couleur",
+    "colourOriginal": "Original",
+    "colourPreview": "Aperçu couleur : la teinte réelle peut légèrement varier.",
     "specs": "Caractéristiques",
     "custom": "Personnalisation",
     "customList": [
@@ -587,7 +615,8 @@
         "title": "Prêt pour l'export",
         "text": "Expédié aux États-Unis et dans toute l'Europe."
       }
-    ]
+    ],
+    "allColours": "Disponible dans toutes les couleurs"
   },
   "PrivateLabel": {
     "metaTitle": "Uniformes d'arts martiaux en marque blanche",
@@ -641,10 +670,10 @@
   },
   "FactoryPage": {
     "metaTitle": "Notre usine à Gujranwala",
-    "metaDescription": "Dix ateliers intégrés, du tissage et de la teinture à la couture et à l'emballage. Découvrez comment Spotex fabrique ses uniformes d'arts martiaux.",
+    "metaDescription": "Neuf ateliers intégrés, du tissage et de la teinture à la couture et à l'emballage. Découvrez comment Spotex fabrique ses uniformes d'arts martiaux.",
     "eyebrow": "Notre usine",
     "titleA": "Un seul toit.",
-    "titleB": "Dix ateliers.",
+    "titleB": "Neuf ateliers.",
     "intro": "La plupart des fournisseurs d'uniformes achètent leur tissu et sous-traitent la couture. Nous réalisons chaque étape nous-mêmes à Gujranwala, au Pakistan, pour maîtriser la qualité, la couleur et les délais. Avec 30 métiers à tisser et plus de 60 machines à coudre, nous fabriquons 12 000 à 15 000 tenues par mois, et davantage pour les grosses commandes.",
     "qualityTitle": "Qualité et tests",
     "quality": "Notre laboratoire de R&D et de tests textiles contrôle les matières et les produits finis avant expédition. Spotex est certifié ISO 9001:2015.",
@@ -670,7 +699,7 @@
       },
       {
         "title": "Fabriquer le tissu",
-        "text": "Nous tissons, tricotons et teignons nous-mêmes, pour maîtriser la couleur et le grammage."
+        "text": "Nous tissons et teignons nous-mêmes, pour maîtriser la couleur et le grammage."
       },
       {
         "title": "Produire",
@@ -741,7 +770,7 @@
     "ctaText": "Commencez par un seul échantillon, fabriqué dans cette usine à votre image.",
     "inHouse": "Chez nous",
     "forYou": "Ce que cela change pour votre commande",
-    "allDepartments": "Les dix ateliers",
+    "allDepartments": "Les neuf ateliers",
     "previous": "Étape précédente",
     "next": "Étape suivante",
     "overview": "Vue d’ensemble de l’usine"
@@ -822,7 +851,7 @@
     "seeFactory": "Voir notre usine",
     "trust": [
       "Certifié ISO 9001:2015",
-      "10 ateliers intégrés",
+      "9 ateliers intégrés",
       "Export vers les USA et l’Europe"
     ],
     "yearsLabel": "Ans d’uniformes"

@@ -159,6 +159,42 @@
           "title": "Il tuo marchio",
           "text": "Logo della palestra sul fronte"
         }
+      },
+      "jjb-101-sti-01": {
+        "label": {
+          "title": "Etichetta tessuta",
+          "text": "Il tuo marchio su ogni cintura"
+        },
+        "colours": {
+          "title": "Tutti i colori",
+          "text": "Dal bianco al nero, anche bambini"
+        },
+        "stitch": {
+          "title": "Cuciture a righe",
+          "text": "Cintura rigida che tiene il nodo"
+        },
+        "sizes": {
+          "title": "Ogni taglia",
+          "text": "Da bambino ad adulto, A0–A5"
+        }
+      },
+      "si-kc-1001": {
+        "ring": {
+          "title": "Anello in acciaio",
+          "text": "Robusto per chiavi e borse"
+        },
+        "patch": {
+          "title": "Logo tessuto",
+          "text": "Il logo della tua palestra o marca"
+        },
+        "colours": {
+          "title": "10 colori",
+          "text": "Colori misti in un solo ordine"
+        },
+        "gift": {
+          "title": "Regalo per la palestra",
+          "text": "Merch per allievi ed eventi"
+        }
       }
     }
   },
@@ -176,7 +212,7 @@
       "eyebrow": "01 · Tessuto",
       "titleA": "Tessuto",
       "titleB": "da noi.",
-      "text": "Reparti interni di tessitura, maglieria e tintoria: controlliamo il tessuto dal primo filo.",
+      "text": "Reparti interni di tessitura e tintoria: controlliamo il tessuto dal primo filo.",
       "academy": "Judo · Academy",
       "challenger": "Judo · Challenger",
       "winner": "Judo · Winner",
@@ -271,7 +307,7 @@
     "factory": {
       "eyebrow": "06 · Fabbrica",
       "titleA": "Un solo tetto.",
-      "titleB": "Dieci reparti.",
+      "titleB": "Nove reparti.",
       "text": "Ogni fase avviene all'interno della nostra fabbrica a Gujranwala, in Pakistan.",
       "staff": "Personale qualificato",
       "clients": "Clienti fedeli",
@@ -339,17 +375,6 @@
       ],
       "benefit": "Il tessuto del campione è il tessuto del tuo ordine in serie."
     },
-    "knitting": {
-      "name": "Maglieria",
-      "text": "Tessuti a maglia per rash guard e pantaloncini MMA.",
-      "lead": "Tessuti elasticizzati e a maglia per rash guard e pantaloncini MMA sono prodotti in casa sulle nostre macchine.",
-      "points": [
-        "Tessuti elastici per rash guard e leggings",
-        "Felpa e tessuti da allenamento",
-        "Mesh e fodere traspiranti"
-      ],
-      "benefit": "Rash guard, pantaloncini e gi da un solo fornitore, in colori coordinati."
-    },
     "dyeing": {
       "name": "Tintoria",
       "text": "Colori abbinati al tuo marchio, tinti in casa.",
@@ -373,7 +398,7 @@
       "benefit": "Taglie coerenti in tutto l’ordine."
     },
     "printing": {
-      "name": "Stampa",
+      "name": "Artwork",
       "text": "Ricamo, serigrafia, stampa DTF e digitale e sublimazione totale.",
       "lead": "Loghi e grafiche vengono applicati internamente: ricamo, toppe tessute, serigrafia, stampa DTF, stampa digitale e sublimazione totale.",
       "points": [
@@ -556,6 +581,9 @@
     "metaDescription": "{name} su ordinazione da Spotex International in Pakistan, nei tuoi colori e con il tuo marchio."
   },
   "ProductPage": {
+    "colour": "Colore",
+    "colourOriginal": "Originale",
+    "colourPreview": "Anteprima colore: la tonalità reale può variare leggermente.",
     "specs": "Specifiche",
     "custom": "Personalizzalo",
     "customList": [
@@ -587,7 +615,8 @@
         "title": "Pronti per l’export",
         "text": "Spedizioni negli USA e in tutta Europa."
       }
-    ]
+    ],
+    "allColours": "Disponibile in tutti i colori"
   },
   "PrivateLabel": {
     "metaTitle": "Divise per arti marziali a marchio privato",
@@ -641,10 +670,10 @@
   },
   "FactoryPage": {
     "metaTitle": "La nostra fabbrica a Gujranwala",
-    "metaDescription": "Dieci reparti interni, dalla tessitura e tintura alla cucitura e all'imballaggio. Scopri come Spotex produce divise per arti marziali.",
+    "metaDescription": "Nove reparti interni, dalla tessitura e tintura alla cucitura e all'imballaggio. Scopri come Spotex produce divise per arti marziali.",
     "eyebrow": "La nostra fabbrica",
     "titleA": "Un solo tetto.",
-    "titleB": "Dieci reparti.",
+    "titleB": "Nove reparti.",
     "intro": "Molti fornitori comprano il tessuto e affidano la cucitura all'esterno. Noi facciamo ogni fase in casa a Gujranwala, in Pakistan, e così controlliamo qualità, colore e tempi di consegna. Con 30 telai e oltre 60 macchine da cucire produciamo da 12.000 a 15.000 uniformi al mese, e di più per ordini grandi.",
     "qualityTitle": "Qualità e test",
     "quality": "Il nostro laboratorio di ricerca e test tessili controlla materiali e prodotti finiti prima della spedizione. Spotex è certificata ISO 9001:2015.",
@@ -670,7 +699,7 @@
       },
       {
         "title": "Fare il tessuto",
-        "text": "Tessiamo, lavoriamo a maglia e tingiamo noi stessi, così colore e peso restano sotto controllo."
+        "text": "Tessiamo e tingiamo noi stessi, così colore e peso restano sotto controllo."
       },
       {
         "title": "Produrre",
@@ -741,7 +770,7 @@
     "ctaText": "Inizia con un solo campione, prodotto in questa fabbrica con il tuo marchio.",
     "inHouse": "In casa",
     "forYou": "Cosa significa per il tuo ordine",
-    "allDepartments": "Tutti i dieci reparti",
+    "allDepartments": "Tutti i nove reparti",
     "previous": "Passo precedente",
     "next": "Passo successivo",
     "overview": "Panoramica della fabbrica"
@@ -822,7 +851,7 @@
     "seeFactory": "La nostra fabbrica",
     "trust": [
       "Certificati ISO 9001:2015",
-      "10 reparti interni",
+      "9 reparti interni",
       "Export negli USA e in Europa"
     ],
     "yearsLabel": "Anni di uniformi"

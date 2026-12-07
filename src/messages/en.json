@@ -159,6 +159,42 @@
           "title": "Your branding",
           "text": "Academy logo on the front"
         }
+      },
+      "jjb-101-sti-01": {
+        "label": {
+          "title": "Woven label",
+          "text": "Your brand on every belt"
+        },
+        "colours": {
+          "title": "All rank colours",
+          "text": "White to black, kids colours too"
+        },
+        "stitch": {
+          "title": "Stitched rows",
+          "text": "Firm belt that keeps its knot"
+        },
+        "sizes": {
+          "title": "Every size",
+          "text": "Kids to adult, A0 to A5"
+        }
+      },
+      "si-kc-1001": {
+        "ring": {
+          "title": "Steel split ring",
+          "text": "Strong ring for keys and bags"
+        },
+        "patch": {
+          "title": "Woven logo",
+          "text": "Your academy or brand logo"
+        },
+        "colours": {
+          "title": "10 colours",
+          "text": "Mix colours in one order"
+        },
+        "gift": {
+          "title": "Academy gift",
+          "text": "Merch for students & events"
+        }
       }
     }
   },
@@ -176,7 +212,7 @@
       "eyebrow": "01 · Fabric",
       "titleA": "Woven",
       "titleB": "in-house.",
-      "text": "Our own fabric making, knitting and dyeing departments mean we control the weave from the very first thread.",
+      "text": "Our own fabric weaving and dyeing departments mean we control the weave from the very first thread.",
       "academy": "Judo · Academy",
       "challenger": "Judo · Challenger",
       "winner": "Judo · Winner",
@@ -271,7 +307,7 @@
     "factory": {
       "eyebrow": "06 · Factory",
       "titleA": "One roof.",
-      "titleB": "Ten departments.",
+      "titleB": "Nine departments.",
       "text": "Every step happens in-house in Gujranwala, Pakistan.",
       "staff": "Qualified staff",
       "clients": "Loyal clients",
@@ -328,7 +364,7 @@
       "benefit": "Re-orders fit exactly like your first batch."
     },
     "fabric": {
-      "name": "Fabric Making",
+      "name": "Fabric Weave",
       "text": "Pearl, gold, honeycomb and more weaves, made on our 30 looms.",
       "lead": "On our 30 looms we weave the fabrics that go into our gis: pearl, pearl plus, gold, all-play, honeycomb, diamond, chess, hemp and bamboo-cotton weaves, controlling weight and density from the very first thread.",
       "points": [
@@ -338,17 +374,6 @@
         "Every roll checked for weight and shrinkage"
       ],
       "benefit": "The fabric in your sample is the fabric in your bulk order."
-    },
-    "knitting": {
-      "name": "Knitting",
-      "text": "Knitted fabrics for rash guards and MMA shorts.",
-      "lead": "Stretch and knitted fabrics for rash guards and MMA shorts are made in-house on our knitting machines.",
-      "points": [
-        "Stretch fabrics for rash guards and leggings",
-        "Fleece and training fabrics",
-        "Breathable mesh and linings"
-      ],
-      "benefit": "Rash guards, shorts and gis from one supplier, in matching colours."
     },
     "dyeing": {
       "name": "Fabric Dyeing",
@@ -373,7 +398,7 @@
       "benefit": "Consistent sizing across the whole order."
     },
     "printing": {
-      "name": "Printing",
+      "name": "Art Work",
       "text": "Embroidery, screen, DTF and digital print, and full sublimation.",
       "lead": "Logos and artwork are applied in-house: embroidery, woven patches, screen printing, DTF printing, digital printing and full sublimation.",
       "points": [
@@ -556,6 +581,9 @@
     "metaDescription": "{name} made to order by Spotex International in Pakistan, with your colours and branding."
   },
   "ProductPage": {
+    "colour": "Colour",
+    "colourOriginal": "Original",
+    "colourPreview": "Colour preview: the real shade may vary slightly.",
     "specs": "Specifications",
     "custom": "Customise it",
     "customList": [
@@ -587,7 +615,8 @@
         "title": "Export ready",
         "text": "Shipped to the USA and across Europe."
       }
-    ]
+    ],
+    "allColours": "Available in all colours"
   },
   "PrivateLabel": {
     "metaTitle": "Private Label Martial Arts Uniforms",
@@ -641,10 +670,10 @@
   },
   "FactoryPage": {
     "metaTitle": "Our Factory in Gujranwala",
-    "metaDescription": "Ten in-house departments, from fabric making and dyeing to stitching and packing. See how Spotex makes martial arts uniforms.",
+    "metaDescription": "Nine in-house departments, from fabric weaving and dyeing to stitching and packing. See how Spotex makes martial arts uniforms.",
     "eyebrow": "Our factory",
     "titleA": "One roof.",
-    "titleB": "Ten departments.",
+    "titleB": "Nine departments.",
     "intro": "Most uniform suppliers buy fabric and outsource stitching. We do every step ourselves in Gujranwala, Pakistan, so we control quality, colour and delivery time. With 30 looms and more than 60 sewing machines we make 12,000 to 15,000 uniforms a month, and more for large orders.",
     "qualityTitle": "Quality and testing",
     "quality": "Our R&D and apparel testing lab checks materials and finished products before they ship. Spotex is ISO 9001:2015 certified.",
@@ -670,7 +699,7 @@
       },
       {
         "title": "Make the fabric",
-        "text": "We weave, knit and dye the fabric ourselves, so colour and weight stay under control."
+        "text": "We weave and dye the fabric ourselves, so colour and weight stay under control."
       },
       {
         "title": "Produce",
@@ -741,7 +770,7 @@
     "ctaText": "Start with a single sample, made in this factory with your branding.",
     "inHouse": "In-house",
     "forYou": "What it means for your order",
-    "allDepartments": "All ten departments",
+    "allDepartments": "All nine departments",
     "previous": "Previous step",
     "next": "Next step",
     "overview": "Factory overview"
@@ -822,7 +851,7 @@
     "seeFactory": "See our factory",
     "trust": [
       "ISO 9001:2015 certified",
-      "10 in-house departments",
+      "9 in-house departments",
       "Exporting to USA & Europe"
     ],
     "yearsLabel": "Years making uniforms"

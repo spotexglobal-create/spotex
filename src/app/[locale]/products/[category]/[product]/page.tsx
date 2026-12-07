@@ -114,7 +114,23 @@ export default async function ProductPage({ params }: Props) {
         <div className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
           {/* photos stay in view while the details scroll */}
           <div className="mx-auto w-full max-w-md lg:sticky lg:top-24 lg:max-w-none lg:self-start">
-            <ProductGallery images={product.images} alt={`${name} ${product.code}`} zoomHint={t('zoomHint')} />
+            <ProductGallery
+              images={product.images}
+              alt={`${name} ${product.code}`}
+              zoomHint={t('zoomHint')}
+              colours={product.colours}
+              colourLabel={t('colour')}
+              originalLabel={t('colourOriginal')}
+              previewNote={t('colourPreview')}
+              // automatic colour preview only for garments; on belts and key chains it does not look right
+              autoColours={['bjj-gis', 'judo-uniforms', 'nogi-products'].includes(product.category)}
+            />
+            {['belts', 'key-chains'].includes(product.category) && !product.colours?.length && (
+              <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-4 py-2 text-[11px] font-bold tracking-[0.14em] text-ink uppercase">
+                <span className="h-2 w-2 rounded-full bg-brand" aria-hidden />
+                {t('allColours')}
+              </p>
+            )}
           </div>
 
           <div className="flex flex-col">

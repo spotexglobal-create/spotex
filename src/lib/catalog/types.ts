@@ -136,6 +136,19 @@ export interface Product {
   visible?: boolean;
   /** Ready-made sentences picked in the admin, shown under the auto description (Catalog.highlights). */
   highlights?: Highlight[];
+  /** Colour options shown as swatches on the product page; picking one shows its photos. */
+  colours?: ProductColour[];
+}
+
+/**
+ * One colour of a product. `images` empty = this is the colour of the main photos (product.images).
+ * The name is shown as typed in every language.
+ */
+export interface ProductColour {
+  name: string;
+  /** Swatch colour, e.g. "#1d3fb8". */
+  hex: string;
+  images: string[];
 }
 
 /**

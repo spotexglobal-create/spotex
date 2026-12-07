@@ -25,6 +25,16 @@ const SpecSchema = new Schema(
   { _id: false },
 );
 
+/** A colour option of a product: swatch + its own photos (none = the main photos). */
+const ColourSchema = new Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    hex: { type: String, required: true, match: /^#[0-9a-f]{6}$/i },
+    images: { type: [String], default: [] },
+  },
+  { _id: false },
+);
+
 const ProductSchema = new Schema(
   {
     slug: {
@@ -50,6 +60,8 @@ const ProductSchema = new Schema(
     images: { type: [String], default: [] },
     /** Ready-made description sentences (Catalog.highlights). */
     highlights: { type: [{ type: String, enum: HIGHLIGHTS }], default: undefined },
+    /** Colour swatches on the product page. */
+    colours: { type: [ColourSchema], default: undefined },
     featured: { type: Boolean, default: false },
     visible: { type: Boolean, default: true },
     /** Position in lists; lower comes first. */

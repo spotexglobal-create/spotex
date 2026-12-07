@@ -14,7 +14,7 @@ export const SITE = {
   whatsapp: '923009648142',
   email: 'inquiry@spotexinternational.com',
   foundedYear: 1989,
-  stats: { staff: 50, clients: 100, departments: 10 },
+  stats: { staff: 50, clients: 100, departments: 9 },
   // official profiles (2026-11-27); used until social links are saved in admin → Settings
   social: {
     facebook: 'https://www.facebook.com/spotexInternational/',

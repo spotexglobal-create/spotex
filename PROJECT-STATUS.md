@@ -48,6 +48,12 @@
 - [x] Factory: phases cards — halka grey header (kala header/progress bar user ko pasand nahi aaya), departments list rows + → button, text gehra; certificates pehle jaise groups mein, har line poori bharti hai (Quality 4, Sport 3), photo height barabar (2026-12-02)
 - [x] Factory phases: grey header + laal lakeer, department naam laal, tafseel poori kaali; Blog (list + article) aur Contact page bhi compact (2026-12-02)
 - [x] Product detail page compact (photo, labels, buttons, specs). Blog article refine: title + photo ek saath, headings par laal nishaan, sidebar mein "In this article" list (5 languages) (2026-12-02)
+- [x] Homepage hero: 5 products ab 5 main categories (BJJ gi, Judo, Nogi shorts, Belt, Key chains); neeche ki 5 thumbnails category page kholti hain. Belts aur key chains ke liye client ki studio photos (DSC_3958, DSC_3963) — 1600px WebP (~270 KB) `public/hero/` mein, asal JPG `photo-originals/` mein (git se bahar); beech wale product par click → us ki category; callout texts 5 languages (2026-12-07)
+- [x] Factory ab **9 departments**: Knitting page aur point hataya; "Fabric Making" → "Fabric Weave", "Printing" → "Art Work"; har jagah ten/10 → nine/9 (5 languages, site stats, menu, homepage film, llms.txt) (2026-12-07)
+- [x] Rangeen products par khud rang badalne ke 18 buttons (browser mein photo ka kapra repaint, `src/components/catalog/recolor.ts`) (2026-12-07)
+- [x] Rang ke buttons sirf BJJ, Judo aur NoGi products par (belts aur key chains par nahi; safed uniform par bhi nahi). Background (safed ya gehra) kinaron se pehchana jata hai, saaye bhi rang lete hain, 1500px aur 95% quality (2026-12-07)
+- [x] Product colours: admin product form mein "Colours" hissa (naam + rang + us rang ki photos); product page par rang ke gol buttons, click par us rang ki photos (2026-12-07)
+- [ ] Har product ke rang aur un ki photos admin mein daalni hain (client/Hassan se photos)
 - [ ] SI-JJU-1003 ki photo "More from this range" mein nahi khul rahi — admin/DB mein photo link check karna
 
 ---

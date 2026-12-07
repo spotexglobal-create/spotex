@@ -9,10 +9,10 @@ import { getCatalogText } from '@/lib/catalog/text';
 import { localeAlternates } from '@/lib/seo';
 import { getSite } from '@/lib/site';
 
-/** The ten departments grouped into the four phases of production. */
+/** The nine departments grouped into the four phases of production. */
 const PHASES = [
   ['design', 'pattern'],
-  ['fabric', 'knitting', 'dyeing'],
+  ['fabric', 'dyeing'],
   ['cutting', 'printing', 'stitching'],
   ['inspection', 'packing'],
 ] as const;

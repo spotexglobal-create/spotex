@@ -30,7 +30,7 @@ export interface FilmData {
   stats: { staff: number; clients: number; since: number };
 }
 
-const DEPARTMENTS_ROW_1 = ['design', 'pattern', 'fabric', 'knitting', 'dyeing'] as const;
+const DEPARTMENTS_ROW_1 = ['design', 'pattern', 'fabric', 'dyeing'] as const;
 const DEPARTMENTS_ROW_2 = ['printing', 'cutting', 'stitching', 'inspection', 'packing'] as const;
 const STRIPES = ['w', 'b', 'p', 'br', 'k'] as const;
 

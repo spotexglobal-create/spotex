@@ -65,7 +65,7 @@ const load = unstable_cache(
       updatedAt: d.updatedAt ? new Date(d.updatedAt).toISOString() : undefined,
     };
   },
-  ['site-settings'],
+  ['site-settings-v2'], // v2: departments 10 → 9
   { tags: [SETTINGS_TAG], revalidate: 3600 },
 );
 

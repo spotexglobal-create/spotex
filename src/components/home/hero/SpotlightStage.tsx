@@ -5,7 +5,6 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import { type CSSProperties, useRef, useState } from 'react';
-import { scrollToY, useLenis } from '@/components/motion/SmoothScroll';
 import { Link } from '@/i18n/navigation';
 import type { CategorySlug } from '@/lib/catalog/types';
 import type { CalloutSide } from './hero-items';
@@ -18,6 +17,8 @@ export interface HeroSlide {
   code: string;
   name: string;
   category: CategorySlug;
+  /** Category name, for the thumbnail link to the category page. */
+  categoryName: string;
   image: string;
   /** One-line spec summary, e.g. "Pearl weave · Poly-cotton · 280 GSM". */
   spec: string;
@@ -68,7 +69,6 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
   const triggerRef = useRef<ScrollTrigger | null>(null);
   const [active, setActive] = useState(0);
   const activeRef = useRef(0);
-  const lenis = useLenis();
   const total = slides.length;
 
   useGSAP(
@@ -259,15 +259,6 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
     { scope: root, dependencies: [slides] },
   );
 
-  /** Scrolls to the moment the chosen product has landed. */
-  const goTo = (i: number) => {
-    const st = triggerRef.current;
-    const tl = st?.animation;
-    if (!st || !tl) return;
-    const t = START + i * STEP + 0.6;
-    scrollToY(lenis, st.start + (st.end - st.start) * (t / tl.duration()));
-  };
-
   const current = slides[active];
 
   return (
@@ -312,6 +303,13 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
               <Image key={s.slug} src={s.image} alt={`${s.name} ${s.code}`} fill sizes="(max-width: 800px) 60vw, 440px" priority={i === 0} />
             ))}
           </div>
+          {/* clicking the product on the stage opens all products of its category */}
+          <Link
+            href={{ pathname: '/products/[category]', params: { category: current.category } }}
+            className="sl-prod-link"
+            aria-label={current.categoryName}
+            title={current.categoryName}
+          />
         </div>
 
         <div aria-hidden>
@@ -367,11 +365,18 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
             {current.name}
           </Link>
           <p className="spec">{current.spec}</p>
+          {/* one thumbnail per main category: opens that category's products */}
           <div className="sl-thumbs">
             {slides.map((s, i) => (
-              <button key={s.slug} type="button" aria-label={s.name} aria-current={i === active} onClick={() => goTo(i)}>
+              <Link
+                key={s.slug}
+                href={{ pathname: '/products/[category]', params: { category: s.category } }}
+                aria-label={s.categoryName}
+                title={s.categoryName}
+                aria-current={i === active}
+              >
                 <Image src={s.image} alt="" fill sizes="50px" />
-              </button>
+              </Link>
             ))}
           </div>
           <div className="sl-track">

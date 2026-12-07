@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# full-size studio photos (website uses the smaller copies in public/)
+/photo-originals/

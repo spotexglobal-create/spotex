@@ -159,6 +159,42 @@
           "title": "Ihr Branding",
           "text": "Vereinslogo auf der Front"
         }
+      },
+      "jjb-101-sti-01": {
+        "label": {
+          "title": "Gewebtes Etikett",
+          "text": "Ihre Marke auf jedem Gürtel"
+        },
+        "colours": {
+          "title": "Alle Gürtelfarben",
+          "text": "Weiß bis Schwarz, auch Kinderfarben"
+        },
+        "stitch": {
+          "title": "Gesteppte Reihen",
+          "text": "Fester Gürtel, der den Knoten hält"
+        },
+        "sizes": {
+          "title": "Jede Größe",
+          "text": "Kinder bis Erwachsene, A0 bis A5"
+        }
+      },
+      "si-kc-1001": {
+        "ring": {
+          "title": "Stahl-Schlüsselring",
+          "text": "Stabil für Schlüssel und Taschen"
+        },
+        "patch": {
+          "title": "Gewebtes Logo",
+          "text": "Logo Ihres Vereins oder Ihrer Marke"
+        },
+        "colours": {
+          "title": "10 Farben",
+          "text": "Farben in einer Bestellung mischen"
+        },
+        "gift": {
+          "title": "Vereinsgeschenk",
+          "text": "Merch für Schüler & Events"
+        }
       }
     }
   },
@@ -176,7 +212,7 @@
       "eyebrow": "01 · Stoff",
       "titleA": "Selbst",
       "titleB": "gewebt.",
-      "text": "Eigene Abteilungen für Weberei, Strickerei und Färberei: Wir kontrollieren den Stoff vom ersten Faden an.",
+      "text": "Eigene Abteilungen für Weberei und Färberei: Wir kontrollieren den Stoff vom ersten Faden an.",
       "academy": "Judo · Academy",
       "challenger": "Judo · Challenger",
       "winner": "Judo · Winner",
@@ -271,7 +307,7 @@
     "factory": {
       "eyebrow": "06 · Fabrik",
       "titleA": "Ein Dach.",
-      "titleB": "Zehn Abteilungen.",
+      "titleB": "Neun Abteilungen.",
       "text": "Jeder Schritt findet im eigenen Haus in Gujranwala, Pakistan, statt.",
       "staff": "Fachkräfte",
       "clients": "Treue Kunden",
@@ -328,7 +364,7 @@
       "benefit": "Nachbestellungen passen genau wie die erste Lieferung."
     },
     "fabric": {
-      "name": "Weberei",
+      "name": "Stoffweberei",
       "text": "Pearl, Gold, Honeycomb und mehr, gewebt auf unseren 30 Webstühlen.",
       "lead": "Auf unseren 30 Webstühlen weben wir die Stoffe für unsere Gis: Pearl, Pearl Plus, Gold, All-Play, Honeycomb, Diamond, Chess, Hemp und Bambus-Baumwolle. Gewicht und Dichte kontrollieren wir ab dem ersten Faden.",
       "points": [
@@ -338,17 +374,6 @@
         "Jede Rolle auf Gewicht und Einlaufen geprüft"
       ],
       "benefit": "Der Stoff Ihres Musters ist der Stoff Ihrer Serienbestellung."
-    },
-    "knitting": {
-      "name": "Strickerei",
-      "text": "Strickstoffe für Rashguards und MMA-Shorts.",
-      "lead": "Stretch- und Strickstoffe für Rashguards und MMA-Shorts entstehen im Haus auf unseren Strickmaschinen.",
-      "points": [
-        "Stretchstoffe für Rash Guards und Leggings",
-        "Fleece und Trainingsstoffe",
-        "Atmungsaktives Mesh und Futter"
-      ],
-      "benefit": "Rashguards, Shorts und Gis von einem Lieferanten, in passenden Farben."
     },
     "dyeing": {
       "name": "Färberei",
@@ -373,7 +398,7 @@
       "benefit": "Einheitliche Größen in der ganzen Bestellung."
     },
     "printing": {
-      "name": "Druck",
+      "name": "Artwork",
       "text": "Stickerei, Sieb-, DTF- und Digitaldruck sowie Vollsublimation.",
       "lead": "Logos und Motive bringen wir im Haus auf: Stickerei, gewebte Patches, Siebdruck, DTF-Druck, Digitaldruck und Vollsublimation.",
       "points": [
@@ -556,6 +581,9 @@
     "metaDescription": "{name} auf Bestellung von Spotex International aus Pakistan, in Ihren Farben und mit Ihrem Branding."
   },
   "ProductPage": {
+    "colour": "Farbe",
+    "colourOriginal": "Original",
+    "colourPreview": "Farbvorschau: der echte Farbton kann leicht abweichen.",
     "specs": "Technische Daten",
     "custom": "Individuell anpassen",
     "customList": [
@@ -587,7 +615,8 @@
         "title": "Exportbereit",
         "text": "Versand in die USA und ganz Europa."
       }
-    ]
+    ],
+    "allColours": "In allen Farben erhältlich"
   },
   "PrivateLabel": {
     "metaTitle": "Kampfsportanzüge als Eigenmarke",
@@ -641,10 +670,10 @@
   },
   "FactoryPage": {
     "metaTitle": "Unsere Fabrik in Gujranwala",
-    "metaDescription": "Zehn eigene Abteilungen, von Weberei und Färberei bis Näherei und Verpackung. So fertigt Spotex Kampfsportanzüge.",
+    "metaDescription": "Neun eigene Abteilungen, von Weberei und Färberei bis Näherei und Verpackung. So fertigt Spotex Kampfsportanzüge.",
     "eyebrow": "Unsere Fabrik",
     "titleA": "Ein Dach.",
-    "titleB": "Zehn Abteilungen.",
+    "titleB": "Neun Abteilungen.",
     "intro": "Viele Anbieter kaufen Stoff zu und lassen extern nähen. Wir erledigen jeden Schritt selbst in Gujranwala, Pakistan, und kontrollieren so Qualität, Farbe und Lieferzeit. Mit 30 Webstühlen und über 60 Nähmaschinen fertigen wir 12.000 bis 15.000 Uniformen pro Monat, bei großen Aufträgen auch mehr.",
     "qualityTitle": "Qualität und Prüfung",
     "quality": "Unser F&E- und Textilprüflabor prüft Materialien und fertige Produkte vor dem Versand. Spotex ist nach ISO 9001:2015 zertifiziert.",
@@ -670,7 +699,7 @@
       },
       {
         "title": "Stoff herstellen",
-        "text": "Wir weben, stricken und färben selbst, damit Farbe und Gewicht stimmen."
+        "text": "Wir weben und färben selbst, damit Farbe und Gewicht stimmen."
       },
       {
         "title": "Produzieren",
@@ -741,7 +770,7 @@
     "ctaText": "Starten Sie mit einem einzigen Muster, gefertigt in dieser Fabrik mit Ihrem Branding.",
     "inHouse": "Im eigenen Haus",
     "forYou": "Was das für Ihre Bestellung bedeutet",
-    "allDepartments": "Alle zehn Abteilungen",
+    "allDepartments": "Alle neun Abteilungen",
     "previous": "Vorheriger Schritt",
     "next": "Nächster Schritt",
     "overview": "Zur Fabrik-Übersicht"
@@ -822,7 +851,7 @@
     "seeFactory": "Unsere Fabrik",
     "trust": [
       "ISO 9001:2015 zertifiziert",
-      "10 eigene Abteilungen",
+      "9 eigene Abteilungen",
       "Export in die USA & nach Europa"
     ],
     "yearsLabel": "Jahre Uniformen"

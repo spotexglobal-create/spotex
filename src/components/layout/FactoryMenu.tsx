@@ -6,7 +6,7 @@ import { DEPARTMENTS } from '@/data/departments';
 import { Link, usePathname } from '@/i18n/navigation';
 
 /**
- * "Factory" item of the main menu with a dropdown: the ten departments in four production phases,
+ * "Factory" item of the main menu with a dropdown: the nine departments in four production phases,
  * plus a card linking to the factory overview. Same open / close behaviour as the products menu.
  */
 export function FactoryMenu({ label, active }: { label: string; active: boolean }) {

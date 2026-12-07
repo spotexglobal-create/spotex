@@ -67,6 +67,9 @@
 
 .sl-prod { position: absolute; z-index: 1; left: 50%; bottom: 15vh; height: min(66vh, 660px); aspect-ratio: 1; mix-blend-mode: multiply; transform: translateX(-50%); }
 .sl-prod img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+/* click area over the product (the middle of the photo, where the product is) → its category page */
+.sl-prod-link { position: absolute; inset: 8% 14% 4%; z-index: 2; cursor: pointer; border-radius: 24px; }
+.sl-prod-link:focus-visible { outline-offset: 0; }
 .sl-turn { position: absolute; inset: 0; transform-origin: 50% 100%; animation: sl-turn 7s ease-in-out infinite; }
 @keyframes sl-turn {
   0%, 100% { transform: perspective(1400px) rotateY(-16deg); }
@@ -98,9 +101,10 @@
 .sl-meta .spec { font-size: 12px; font-weight: 600; margin-bottom: 12px; }
 .sl-meta .name:hover { color: var(--color-brand); }
 .sl-thumbs { display: flex; gap: 8px; justify-content: flex-end; }
-.sl-thumbs button { position: relative; width: 50px; height: 62px; border-radius: 10px; border: 1.5px solid var(--color-line); background: #f6f6f6; overflow: hidden; cursor: pointer; padding: 0; transition: border-color .2s, transform .2s; }
-.sl-thumbs button img { mix-blend-mode: multiply; object-fit: cover; }
-.sl-thumbs button[aria-current="true"] { border-color: var(--color-brand); transform: translateY(-4px); }
+.sl-thumbs a { position: relative; width: 50px; height: 62px; border-radius: 10px; border: 1.5px solid var(--color-line); background: #f6f6f6; overflow: hidden; cursor: pointer; padding: 0; transition: border-color .2s, transform .2s; }
+.sl-thumbs a img { mix-blend-mode: multiply; object-fit: cover; }
+.sl-thumbs a[aria-current="true"] { border-color: var(--color-brand); transform: translateY(-4px); }
+.sl-thumbs a:hover { border-color: var(--color-ink); transform: translateY(-4px); }
 .sl-track { height: 2px; background: var(--color-line); margin-top: 12px; position: relative; }
 .sl-track i { position: absolute; inset: 0; background: var(--color-brand); transform-origin: left; transform: scaleX(0); }
 
@@ -113,7 +117,7 @@
   .sl-copy .btn { padding: 10px 16px; font-size: 11px; }
   .sl-meta { left: var(--pad); right: var(--pad); bottom: 2vh; text-align: center; }
   .sl-thumbs { justify-content: center; }
-  .sl-thumbs button { width: 42px; height: 52px; }
+  .sl-thumbs a { width: 42px; height: 52px; }
   .sl-meta .name { font-size: 30px; margin-bottom: 8px; }
   .sl-prod { height: 38vh; bottom: calc(18vh + 76px); }
   .sl-meta .spec { display: none; }
