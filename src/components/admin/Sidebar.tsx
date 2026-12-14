@@ -28,7 +28,7 @@ export function Sidebar({ email, counts }: { email: string; counts: Record<strin
     <>
       {/* phone top bar */}
       <div className="sticky top-0 z-30 flex items-center justify-between bg-ink px-4 py-3 lg:hidden">
-        <Image src={SITE.logo} alt={SITE.name} width={110} height={30} className="h-7 w-auto rounded" />
+        <Image src={SITE.logoLight} alt={SITE.name} width={116} height={32} className="h-8 w-auto" />
         <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu" className="rounded-lg p-2 text-white">
           <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current stroke-2">
             <path d={open ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} />
@@ -42,7 +42,7 @@ export function Sidebar({ email, counts }: { email: string; counts: Record<strin
         }`}
       >
         <div className="px-6 pt-6 pb-8">
-          <Image src={SITE.logo} alt={SITE.name} width={140} height={38} className="h-9 w-auto rounded-md" />
+          <Image src={SITE.logoLight} alt={SITE.name} width={160} height={44} className="h-11 w-auto" />
           <p className="mt-3 text-[10px] font-bold tracking-[0.24em] text-white/65 uppercase">Admin portal</p>
         </div>
 

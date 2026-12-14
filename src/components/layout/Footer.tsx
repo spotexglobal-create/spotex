@@ -37,7 +37,7 @@ export async function Footer() {
       <div className="container-page pt-12 pb-6">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[1.35fr_0.9fr_1.4fr_1.45fr] md:gap-x-10">
           <div className="col-span-2 md:col-span-1">
-            <Image src={SITE.logo} alt={SITE.name} width={150} height={48} className="h-10 w-auto rounded-md" />
+            <Image src={SITE.logoLight} alt={SITE.name} width={180} height={50} className="h-12 w-auto" />
             <p className="mt-4 max-w-xs leading-6 text-white/70">{t('Footer.tagline')}</p>
             <SocialLinks social={site.social} className="mt-5" />
           </div>

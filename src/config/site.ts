@@ -3,7 +3,9 @@
  */
 export const SITE = {
   name: 'Spotex International',
-  logo: '/brand/logo.webp',
+  logo: '/brand/logo-v3.png',
+  /** White-lettered logo for dark backgrounds (footer, admin). */
+  logoLight: '/brand/logo-light-v2.webp',
   address: {
     street: 'Sialkot Road, Sialkot Bypass, Sardar Town',
     city: 'Gujranwala',
@@ -20,6 +22,7 @@ export const SITE = {
     facebook: 'https://www.facebook.com/spotexInternational/',
     instagram: 'https://www.instagram.com/spotexinternational/',
     linkedin: 'https://pk.linkedin.com/company/spotex-international/',
+    tiktok: 'https://www.tiktok.com/@spotex_international',
   },
 } as const;
 

@@ -52,8 +52,8 @@ export function Header({ categories }: { categories: MenuCategory[] }) {
         {t('Nav.skip')}
       </a>
       <div className="container-page flex h-[72px] items-center justify-between gap-4">
-        <Link href="/" className="inline-flex shrink-0 rounded-[10px] bg-ink px-2.5 py-1.5 min-[380px]:px-3" aria-label={SITE.name}>
-          <Image src={SITE.logo} alt={SITE.name} width={110} height={30} className="h-[26px] w-auto min-[380px]:h-[30px]" priority />
+        <Link href="/" className="inline-flex shrink-0" aria-label={SITE.name}>
+          <Image src={SITE.logo} alt={SITE.name} width={180} height={50} unoptimized className="h-[38px] w-auto min-[380px]:h-[42px] lg:h-[50px]" priority />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
