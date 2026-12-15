@@ -5,23 +5,29 @@
  * photo (0,0 = top-left), measured on the 1500×1500 originals. `side` is where the label sits.
  * Callout texts live in messages → Hero.callouts.<slug>.<key>.
  */
+import type { CategorySlug } from '@/lib/catalog/types';
+
 export type CalloutSide = 'L' | 'R';
 
 export interface HeroItem {
   slug: 'si-jju-1001' | 'si-ju-1005' | 'si-ms-1001' | 'jjb-101-sti-01' | 'si-kc-1001';
+  /** The slide's category: the thumbnail and the product open it. */
+  category: CategorySlug;
   callouts: { key: string; side: CalloutSide; x: number; y: number }[];
   /** Gap between the photo edge and the product, as a share of the photo width (default 0.24). Wide products need less. */
   inner?: number;
   /**
-   * Hero-only photo on a pure white square (public/hero), for products whose own photo has a
-   * background or is not square. Made from the product photo with the background removed.
+   * Hero photo on a pure white square, kept in public/hero so the slide never depends on the
+   * database: all five slides stay on the homepage even when their products are deleted in admin.
    */
-  image?: string;
+  image: string;
 }
 
 export const HERO_ITEMS: HeroItem[] = [
   {
     slug: 'si-jju-1001',
+    category: 'bjj-gis',
+    image: '/hero/hero-bjj.webp',
     callouts: [
       { key: 'label', side: 'R', x: 0.51, y: 0.05 }, // woven label at the back of the collar
       { key: 'weave', side: 'L', x: 0.31, y: 0.34 }, // sleeve fabric
@@ -32,6 +38,8 @@ export const HERO_ITEMS: HeroItem[] = [
   },
   {
     slug: 'si-ju-1005',
+    category: 'judo-uniforms',
+    image: '/hero/hero-judo.webp',
     callouts: [
       { key: 'dye', side: 'R', x: 0.55, y: 0.2 }, // lapel / jacket colour
       { key: 'weight', side: 'L', x: 0.3, y: 0.31 }, // wide judo sleeve
@@ -42,6 +50,8 @@ export const HERO_ITEMS: HeroItem[] = [
   },
   {
     slug: 'si-ms-1001',
+    category: 'nogi-products',
+    image: '/hero/hero-nogi.webp',
     inner: 0.06, // the shorts fill almost the whole photo width
     callouts: [
       { key: 'waist', side: 'R', x: 0.49, y: 0.15 }, // logo on the waistband
@@ -52,24 +62,26 @@ export const HERO_ITEMS: HeroItem[] = [
   },
   {
     slug: 'jjb-101-sti-01',
-    image: '/hero/hero-belts-v2.webp', // ten belt colours side by side (studio photo, white background)
-    inner: 0.04, // the belts fill almost the whole photo width
+    category: 'belts',
+    image: '/hero/hero-belts-v5.webp', // ten belt colours side by side (client studio photo)
+    inner: 0, // the belts fill the whole photo width
     callouts: [
-      { key: 'colours', side: 'L', x: 0.045, y: 0.39 }, // top of the black belt
-      { key: 'label', side: 'L', x: 0.266, y: 0.774 }, // woven SPOTEX label
-      { key: 'stitch', side: 'R', x: 0.649, y: 0.508 }, // stitched rows on the blue belt
-      { key: 'sizes', side: 'R', x: 0.955, y: 0.817 }, // size tag on the green belt
+      { key: 'colours', side: 'L', x: 0.06, y: 0.28 }, // top of the black belt
+      { key: 'label', side: 'L', x: 0.24, y: 0.57 }, // woven SPOTEX label on the purple belt
+      { key: 'stitch', side: 'R', x: 0.77, y: 0.36 }, // stitched rows on the orange belt
+      { key: 'sizes', side: 'R', x: 0.955, y: 0.66 }, // A2 size on the brown belt
     ],
   },
   {
     slug: 'si-kc-1001',
-    image: '/hero/hero-key-chains.webp', // ten key chains (studio photo, white background)
-    inner: 0.04,
+    category: 'key-chains',
+    image: '/hero/hero-key-chains-v3.webp', // ten key chains (client studio photo)
+    inner: 0, // the key chains fill the whole photo width
     callouts: [
-      { key: 'ring', side: 'L', x: 0.085, y: 0.23 }, // split ring, first key chain
-      { key: 'patch', side: 'L', x: 0.155, y: 0.4 }, // woven logo patch
-      { key: 'colours', side: 'R', x: 0.8, y: 0.35 }, // orange key chain
-      { key: 'gift', side: 'R', x: 0.87, y: 0.69 }, // yellow key chain
+      { key: 'ring', side: 'L', x: 0.159, y: 0.214 }, // split ring, first key chain
+      { key: 'patch', side: 'L', x: 0.193, y: 0.398 }, // woven logo patch on the purple one
+      { key: 'colours', side: 'R', x: 0.813, y: 0.319 }, // orange key chain
+      { key: 'gift', side: 'R', x: 0.813, y: 0.739 }, // yellow key chain
     ],
   },
 ];

@@ -578,12 +578,12 @@
     "sortName": "Nom A–Z"
   },
   "CategoryPage": {
-    "metaDescription": "{name} fabriqués sur commande par Spotex International au Pakistan, à vos couleurs et à votre image."
+    "metaDescription": "{name} fabriqués sur commande par Spotex International au Pakistan, à vos couleurs et à votre image.",
+    "emptyTitle": "Bientôt disponible",
+    "emptyText": "De nouveaux produits sont en cours d’ajout dans cette gamme. Demandez-nous un devis : nous le fabriquons dans vos couleurs, tailles et avec votre marque."
   },
   "ProductPage": {
     "colour": "Couleur",
-    "colourOriginal": "Original",
-    "colourPreview": "Aperçu couleur : la teinte réelle peut légèrement varier.",
     "specs": "Caractéristiques",
     "custom": "Personnalisation",
     "customList": [

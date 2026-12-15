@@ -578,12 +578,12 @@
     "sortName": "Name A–Z"
   },
   "CategoryPage": {
-    "metaDescription": "{name} auf Bestellung von Spotex International aus Pakistan, in Ihren Farben und mit Ihrem Branding."
+    "metaDescription": "{name} auf Bestellung von Spotex International aus Pakistan, in Ihren Farben und mit Ihrem Branding.",
+    "emptyTitle": "Demnächst",
+    "emptyText": "Neue Produkte für dieses Sortiment werden gerade hinzugefügt. Fragen Sie ein Angebot an: Wir fertigen in Ihren Farben, Größen und mit Ihrem Branding."
   },
   "ProductPage": {
     "colour": "Farbe",
-    "colourOriginal": "Original",
-    "colourPreview": "Farbvorschau: der echte Farbton kann leicht abweichen.",
     "specs": "Technische Daten",
     "custom": "Individuell anpassen",
     "customList": [

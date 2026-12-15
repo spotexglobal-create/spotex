@@ -84,7 +84,7 @@ export function CategoryForm({
 
       {created && !state.error && !state.saved && (
         <p className="rounded-2xl border border-emerald-600/25 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">
-          Category created. Add products to it (Products → Add product); it shows on the website once it has a live product.
+          Category created. Add products to it (Products → Add product); it already shows on the website (as Coming soon until it has a live product).
         </p>
       )}
       {state.error && (

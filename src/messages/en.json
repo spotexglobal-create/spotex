@@ -578,12 +578,12 @@
     "sortName": "Name A–Z"
   },
   "CategoryPage": {
-    "metaDescription": "{name} made to order by Spotex International in Pakistan, with your colours and branding."
+    "metaDescription": "{name} made to order by Spotex International in Pakistan, with your colours and branding.",
+    "emptyTitle": "Coming soon",
+    "emptyText": "New products for this range are being added. Ask us for a quote: we make it in your colours, sizes and branding."
   },
   "ProductPage": {
     "colour": "Colour",
-    "colourOriginal": "Original",
-    "colourPreview": "Colour preview: the real shade may vary slightly.",
     "specs": "Specifications",
     "custom": "Customise it",
     "customList": [

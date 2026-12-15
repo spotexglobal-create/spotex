@@ -11,6 +11,8 @@ export interface MenuCategory {
   slug: CategorySlug;
   name: string;
   count: number;
+  /** Shown while the category has no products. */
+  cover: string;
   products: { slug: string; code: string; name: string; image: string }[];
 }
 
@@ -21,6 +23,7 @@ export interface MenuCategory {
  */
 export function ProductsMenu({ label, active, categories }: { label: string; active: boolean; categories: MenuCategory[] }) {
   const t = useTranslations('Nav');
+  const empty = useTranslations('CategoryPage');
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState(0);
@@ -101,6 +104,20 @@ export function ProductsMenu({ label, active, categories }: { label: string; act
                     {t('viewAll', { count: cat.count })} →
                   </Link>
                 </div>
+                {cat.products.length === 0 && (
+                  <Link
+                    href={{ pathname: '/products/[category]', params: { category: cat.slug } }}
+                    className="mt-4 grid grid-cols-[180px_1fr] items-center gap-5 rounded-2xl border-[1.5px] border-ink/20 bg-soft p-3 transition-colors hover:border-ink"
+                  >
+                    <span className="relative block aspect-square overflow-hidden rounded-xl bg-white">
+                      {cat.cover && <Image src={cat.cover} alt={cat.name} fill sizes="180px" className="photo-multiply object-contain p-2" />}
+                    </span>
+                    <span>
+                      <span className="display block text-2xl leading-none text-ink">{empty('emptyTitle')}</span>
+                      <span className="mt-2 block text-[13px] leading-relaxed text-ink/80">{empty('emptyText')}</span>
+                    </span>
+                  </Link>
+                )}
                 <div className="mt-4 grid grid-cols-4 gap-3">
                   {cat.products.map((p) => (
                     <Link

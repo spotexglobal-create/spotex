@@ -43,6 +43,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
     slug: c.slug,
     name: text.categoryName(c.slug),
     count: c.count,
+    cover: c.cover,
     products: products
       .filter((p) => p.category === c.slug)
       .slice(0, 4)

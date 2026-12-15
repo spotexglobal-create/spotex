@@ -23,7 +23,7 @@
 
 /* the travelling dress */
 .film .actor { position: absolute; left: 50%; top: 50%; height: calc((100vh - var(--top) - var(--bot)) * .92); aspect-ratio: .72; z-index: 5; pointer-events: none; opacity: 0; visibility: hidden; mix-blend-mode: multiply; }
-.film .actor img { object-fit: cover; }
+.film .actor img { object-fit: contain; } /* the whole gi, never cut at the top or bottom */
 
 /* fabric */
 .film .s2 .copy { left: var(--pad); max-width: 560px; }
@@ -72,7 +72,7 @@
 .film .uni-in { position: relative; display: flex; flex-direction: column; height: 100%; transform-origin: 50% 100%; }
 .film .lineup .ph { display: block; position: relative; height: 72%; width: 100%; border-radius: 18px; overflow: hidden; background: #f3f3f3;
   box-shadow: 0 0 0 1.5px rgba(11,11,11,.08) inset; }
-.film .lineup .ph img { object-fit: cover; mix-blend-mode: multiply; }
+.film .lineup .ph img { object-fit: contain; padding: 5%; mix-blend-mode: multiply; } /* whole product, centred in its card */
 .film .lineup .ph-empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 14%; text-align: center; font-family: var(--font-display); font-size: clamp(22px, min(2.2vw, 4.4vh), 38px); line-height: 1; text-transform: uppercase; color: #111; background: #f3f3f3; border: 2px dashed rgba(17,17,17,.18); border-radius: inherit; }
 .film .lineup .lab { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; margin-top: 10px; }
 .film .lineup .lab b { font-family: var(--font-display); font-weight: 400; font-size: clamp(20px, min(1.9vw, 4vh), 30px); line-height: 1; text-transform: uppercase; }
@@ -117,7 +117,7 @@
 .film .ring { position: relative; width: var(--cw); height: calc(var(--cw) * 1.38); transform-style: preserve-3d; --cw: 200px; --r: 420px; }
 .film .ring .card { position: absolute; inset: 0; background: #fff; border: 2px solid var(--black); border-radius: 18px; overflow: hidden; backface-visibility: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.08); display: block; }
 .film .ring .card .im { position: relative; height: 74%; background: var(--soft); overflow: hidden; border-bottom: 2px solid var(--black); }
-.film .ring .card .im img { object-fit: cover; mix-blend-mode: multiply; }
+.film .ring .card .im img { object-fit: contain; padding: 4%; mix-blend-mode: multiply; }
 .film .ring .card .m { padding: 9px 14px; }
 .film .ring .card .code { font-size: 9.5px; font-weight: 800; letter-spacing: .16em; color: var(--red); }
 .film .ring .card h3 { font-size: clamp(17px, 1.6vw, 24px); margin-top: 3px; }

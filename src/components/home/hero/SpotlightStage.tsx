@@ -22,6 +22,8 @@ export interface HeroSlide {
   image: string;
   /** One-line spec summary, e.g. "Pearl weave · Poly-cotton · 280 GSM". */
   spec: string;
+  /** The product is on the website (its page exists); otherwise its name opens the category. */
+  live: boolean;
   callouts: { key: string; side: CalloutSide; x: number; y: number; title: string; text: string }[];
   /** Per-product override of INNER for wide products. */
   inner?: number;
@@ -52,7 +54,19 @@ const FEET = 0.965;
 const BASE_W = 0.62;
 const TILT_H = 0.276;
 const HEADER_BOTTOM = 80;
-const LETTERS = ['S', 'P', 'O', 'T', 'E', 'X'];
+/**
+ * The logo word "SPOTEX INTERNATIONAL" (from the company logo), cut into its letters so they can fly
+ * apart on scroll. l, t, w, h are each piece's box in % of the whole word (public/brand/word).
+ */
+const WORD = [
+  { src: '/brand/word/s.png', l: 2.438, t: 0.605, w: 19.668, h: 67.322 },
+  { src: '/brand/word/p.png', l: 18.758, t: 0.756, w: 18.075, h: 67.171 },
+  { src: '/brand/word/o.png', l: 35.208, t: 0.454, w: 17.555, h: 67.625 },
+  { src: '/brand/word/t.png', l: 53.511, t: 0.454, w: 14.889, h: 67.625 },
+  { src: '/brand/word/e.png', l: 64.857, t: 0.303, w: 16.32, h: 68.381 },
+  { src: '/brand/word/x.png', l: 77.438, t: 0.0, w: 22.562, h: 68.533 },
+  { src: '/brand/word/intl.png', l: 0.0, t: 81.392, w: 96.489, h: 18.608 },
+];
 
 const isNarrow = () => window.innerWidth < 800;
 
@@ -278,9 +292,11 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
         </div>
         <div className="sl-word" aria-hidden>
           <div className="sl-word-in">
-            {LETTERS.map((l, i) => (
-              <span key={l} className={i === LETTERS.length - 1 ? 'x' : undefined}>
-                <i style={{ '--i': i } as CSSProperties}>{l}</i>
+            {WORD.map((p, i) => (
+              <span key={p.src} style={{ left: `${p.l}%`, top: `${p.t}%`, width: `${p.w}%`, height: `${p.h}%` }}>
+                <i style={{ '--i': i } as CSSProperties}>
+                  <Image src={p.src} alt="" fill unoptimized priority />
+                </i>
               </span>
             ))}
           </div>
@@ -359,7 +375,11 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
           </p>
           <p className="code">{current.code}</p>
           <Link
-            href={{ pathname: '/products/[category]/[product]', params: { category: current.category, product: current.slug } }}
+            href={
+              current.live
+                ? { pathname: '/products/[category]/[product]', params: { category: current.category, product: current.slug } }
+                : { pathname: '/products/[category]', params: { category: current.category } }
+            }
             className="name"
           >
             {current.name}

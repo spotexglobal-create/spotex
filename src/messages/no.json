@@ -578,12 +578,12 @@
     "sortName": "Navn A–Å"
   },
   "CategoryPage": {
-    "metaDescription": "{name} laget på bestilling av Spotex International i Pakistan, i dine farger og med din merking."
+    "metaDescription": "{name} laget på bestilling av Spotex International i Pakistan, i dine farger og med din merking.",
+    "emptyTitle": "Kommer snart",
+    "emptyText": "Nye produkter i dette utvalget legges til nå. Be oss om et tilbud: vi lager det i dine farger, størrelser og med din merkevare."
   },
   "ProductPage": {
     "colour": "Farge",
-    "colourOriginal": "Original",
-    "colourPreview": "Fargeforhåndsvisning: den ekte nyansen kan avvike litt.",
     "specs": "Spesifikasjoner",
     "custom": "Tilpass",
     "customList": [

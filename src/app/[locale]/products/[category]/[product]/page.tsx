@@ -120,10 +120,6 @@ export default async function ProductPage({ params }: Props) {
               zoomHint={t('zoomHint')}
               colours={product.colours}
               colourLabel={t('colour')}
-              originalLabel={t('colourOriginal')}
-              previewNote={t('colourPreview')}
-              // automatic colour preview only for garments; on belts and key chains it does not look right
-              autoColours={['bjj-gis', 'judo-uniforms', 'nogi-products'].includes(product.category)}
             />
             {['belts', 'key-chains'].includes(product.category) && !product.colours?.length && (
               <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-4 py-2 text-[11px] font-bold tracking-[0.14em] text-ink uppercase">

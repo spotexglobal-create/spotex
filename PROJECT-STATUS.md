@@ -154,3 +154,5 @@
 - Project root = `Spotex/` folder (pehle `web/` subfolder tha, 2026-11-23 ko root pe le aaye). Chalane ke liye: Spotex folder mein `npm run dev` → http://localhost:3000
 - Database: `.env.local` mein `MONGODB_URI` daal kar `npm run db:seed` (70 products database mein)
 - Har kaam ke baad is file mein `[ ]` ko `[x]` karein aur "Last updated" badlein.
+- [x] Script wale 27 products database se wapas hata diye (2026-12-15). Ab sirf admin ke 8 BJJ products (JJ-1xx). Hero: product na mile to usi category ka pehla product, khaali category ki slide nahi.
+- [x] Hero ke 5 slides aur 5 categories hamesha dikhti hain, products delete hon tab bhi (photos public/hero mein; khaali category par "Coming soon"). Belts aur key chains ki nayi client photos hero mein (2026-12-15).

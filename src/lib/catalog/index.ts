@@ -121,11 +121,23 @@ export function isCategorySlug(value: string): value is CategorySlug {
   return CATEGORY_SLUG_RE.test(value);
 }
 
-/** Cover photo: the uploaded one, else the first featured (or first) product photo. */
-const coverOf = (record: CategoryRecord, items: Product[]) =>
-  record.cover || ((items.find((p) => p.featured) ?? items[0])?.images[0] ?? '');
+/** Photo for a main category with no uploaded cover and no products (the homepage hero photo). */
+const FALLBACK_COVERS: Record<string, string> = {
+  'bjj-gis': '/hero/hero-bjj.webp',
+  'judo-uniforms': '/hero/hero-judo.webp',
+  'nogi-products': '/hero/hero-nogi.webp',
+  belts: '/hero/cover-belts.webp',
+  'key-chains': '/hero/cover-key-chains.webp',
+};
 
-/** Categories on the website: not hidden and with at least one product, in menu order. */
+/** Cover photo: the uploaded one, else the first featured (or first) product photo, else the built-in one. */
+const coverOf = (record: CategoryRecord, items: Product[]) =>
+  record.cover || ((items.find((p) => p.featured) ?? items[0])?.images[0] ?? FALLBACK_COVERS[record.slug] ?? '');
+
+/**
+ * Categories on the website: every one that is switched on, in menu order, also while it has no
+ * products (its page then invites a quote), so the five main categories never disappear.
+ */
 export async function getCategories(): Promise<(Category & { count: number })[]> {
   const [products, records] = await Promise.all([live(), getCategoryRecords()]);
   return records
@@ -133,8 +145,7 @@ export async function getCategories(): Promise<(Category & { count: number })[]>
     .map((r) => {
       const items = products.filter((p) => p.category === r.slug);
       return { slug: r.slug, cover: coverOf(r, items), count: items.length };
-    })
-    .filter((c) => c.count > 0);
+    });
 }
 
 /** Every category for the admin: stored details, product counts (all products) and the cover in use. */

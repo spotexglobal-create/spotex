@@ -84,7 +84,9 @@ export async function HomeFilm() {
   // switched-on categories in menu order (a new one appears at once); the main gi's category goes in the middle
   const mainCategory = mainProduct?.category;
   const shown = records.filter((r) => r.visible);
-  const others = shown.filter((r) => r.slug !== mainCategory).slice(0, mainCategory ? LINEUP_MAX - 1 : LINEUP_MAX).map((r) => card(r.slug, r.cover));
+  // cover with the built-in photo as last resort, so a category without products still has a picture
+  const coverOf = (slug: string, own: string) => categories.find((c) => c.slug === slug)?.cover ?? own;
+  const others = shown.filter((r) => r.slug !== mainCategory).slice(0, mainCategory ? LINEUP_MAX - 1 : LINEUP_MAX).map((r) => card(r.slug, coverOf(r.slug, r.cover)));
   const half = Math.ceil(others.length / 2);
   const mainRecord = shown.find((r) => r.slug === mainCategory);
   const lineup = mainRecord ? [...others.slice(0, half), card(mainRecord.slug, mainRecord.cover, true), ...others.slice(half)] : others;

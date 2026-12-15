@@ -20,7 +20,7 @@ export default async function AdminCategoriesPage({ searchParams }: { searchPara
       <PageHeader
         eyebrow="Catalogue"
         title="Categories"
-        text="Add a new category, edit each one's name, description and cover photo in all five languages, hide it, change its position, or delete an empty one. A category shows on the website when it is switched on and has a live product."
+        text="Add a new category, edit each one's name, description and cover photo in all five languages, hide it, change its position, or delete an empty one. A category shows on the website whenever it is switched on; without products its page says Coming soon."
       >
         <Link href="/admin/products/new" className={btnLight}>
           <Icon name="plus" className="h-4 w-4" /> Add product
