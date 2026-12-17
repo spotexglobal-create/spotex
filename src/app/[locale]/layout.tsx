@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { bebas, montserrat } from '@/app/fonts';
+import { MetaPixel } from '@/components/analytics/MetaPixel';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
@@ -61,6 +62,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
           </SmoothScroll>
         </NextIntlClientProvider>
         <Analytics />
+        <MetaPixel />
       </body>
     </html>
   );
