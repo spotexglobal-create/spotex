@@ -7,12 +7,14 @@ import { bebas, montserrat } from '@/app/fonts';
 import { MetaPixel } from '@/components/analytics/MetaPixel';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { WhatsAppHelper } from '@/components/layout/WhatsAppHelper';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { routing } from '@/i18n/routing';
 import { initLocale, type LocaleParams } from '@/i18n/server';
 import { getCategories, getProducts } from '@/lib/catalog';
 import { getCatalogText } from '@/lib/catalog/text';
 import { SITE_URL } from '@/lib/seo';
+import { getSite } from '@/lib/site';
 
 
 export function generateStaticParams() {
@@ -39,7 +41,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 export default async function LocaleLayout({ children, params }: LocaleParams & { children: ReactNode }) {
   const locale = initLocale((await params).locale);
   // products mega menu: every category with a count and its first four products
-  const [categories, products, text] = await Promise.all([getCategories(), getProducts(), getCatalogText()]);
+  const [categories, products, text, site] = await Promise.all([getCategories(), getProducts(), getCatalogText(), getSite()]);
   const menu = categories.map((c) => ({
     slug: c.slug,
     name: text.categoryName(c.slug),
@@ -60,6 +62,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
             <main id="main">{children}</main>
             <Footer />
           </SmoothScroll>
+          <WhatsAppHelper number={site.whatsapp} />
         </NextIntlClientProvider>
         <Analytics />
         <MetaPixel />

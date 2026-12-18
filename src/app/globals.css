@@ -78,3 +78,19 @@ body {
   h1, h2, h3, .display { overflow-wrap: break-word; hyphens: auto; }
   .btn { white-space: normal; text-align: center; }
 }
+
+/* WhatsApp helper (bottom-right): the cartoon waves, bobs gently and blinks; the note slides in */
+.wa-arm { transform-box: view-box; transform-origin: 90px 66px; animation: wa-wave 2.4s ease-in-out infinite; }
+@keyframes wa-wave {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(-22deg); }
+  20%, 40% { transform: rotate(14deg); }
+}
+.wa-body { transform-box: view-box; transform-origin: 58px 100px; animation: wa-bob 2.4s ease-in-out infinite; }
+@keyframes wa-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.wa-eyes { transform-box: view-box; transform-origin: 58px 55px; animation: wa-blink 4.8s infinite; }
+@keyframes wa-blink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.1); } }
+.wa-note { animation: wa-note-in .45s cubic-bezier(.2, .8, .2, 1) .6s both; }
+@keyframes wa-note-in { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .wa-arm, .wa-body, .wa-eyes, .wa-note { animation: none; } }
+@media print { .wa-helper { display: none; } }

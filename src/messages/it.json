@@ -939,5 +939,13 @@
     "offlineButton": "Invia su WhatsApp",
     "sentTitle": "Grazie!",
     "sentText": "La tua richiesta è arrivata al nostro team commerciale. Di solito rispondiamo entro un giorno lavorativo."
+  },
+  "WhatsApp": {
+    "label": "Scrivici su WhatsApp",
+    "greeting": "Ciao! Serve aiuto?",
+    "text": "Domande su prodotti, prezzi o divise personalizzate? Scrivici su WhatsApp.",
+    "cta": "Inizia la chat",
+    "close": "Chiudi",
+    "prefill": "Ciao Spotex, vorrei un aiuto per "
   }
 }

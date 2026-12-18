@@ -939,5 +939,13 @@
     "offlineButton": "Send på WhatsApp",
     "sentTitle": "Takk!",
     "sentText": "Forespørselen din har kommet fram til salgsteamet vårt. Vi svarer vanligvis innen én arbeidsdag."
+  },
+  "WhatsApp": {
+    "label": "Chat med oss på WhatsApp",
+    "greeting": "Hei! Trenger du hjelp?",
+    "text": "Spørsmål om produkter, priser eller egne uniformer? Chat med oss på WhatsApp.",
+    "cta": "Start chat",
+    "close": "Lukk",
+    "prefill": "Hei Spotex, jeg vil gjerne ha hjelp med "
   }
 }
