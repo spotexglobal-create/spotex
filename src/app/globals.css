@@ -150,16 +150,3 @@ body {
   html[data-header='dark'] .site-logo img { opacity: 0; }
   html[data-header='dark'] .site-logo img + img { opacity: 1; }
 }
-
-/* ===== phones, home page: one swipe = one scene (phone-stops.ts). --stop: scroll between two scenes;
-   --bar: what the browser's address bar can cover of a 100vh screen ===== */
-.snap-stop { display: none; }
-@media (max-width: 800px) {
-  :root { --stop: 42vh; --bar: 0px; }
-  @supports (height: 100lvh) { :root { --bar: calc(100lvh - 100svh); } }
-  .snap-stop { display: block; position: absolute; left: 0; top: calc(var(--i) * var(--stop)); width: 1px; height: 100vh; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
-}
-/* touch only: a mouse wheel is smoothed by Lenis, which must not fight the snapping */
-@media (max-width: 800px) and (pointer: coarse) {
-  html:has(.spotlight) { scroll-snap-type: y mandatory; }
-}

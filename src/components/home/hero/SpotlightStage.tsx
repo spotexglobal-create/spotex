@@ -6,7 +6,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import { type CSSProperties, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
-import { onWidthChange, reducedMotion, watchStops } from '@/lib/phone-stops';
 import { usePhoneLayout } from '@/lib/use-phone-layout';
 import type { CategorySlug } from '@/lib/catalog/types';
 import type { CalloutSide } from './hero-items';
@@ -70,8 +69,6 @@ const WORD = [
   { src: '/brand/word/intl.png', l: 0.0, t: 81.392, w: 96.489, h: 18.608 },
 ];
 
-/** Phones: seconds each product stays before the next one drops in. */
-const HOLD = 2.6;
 
 /** Rect of `el` relative to `stage`, so it is right even while the pinned stage is off-screen. */
 function relRect(el: Element, stage: Element) {
@@ -92,7 +89,8 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
 
   useGSAP(
     () => {
-      if (phone === null) return;
+      // phones: two ordinary screens laid out in CSS (spotlight.css); a tap on a thumbnail picks the product
+      if (phone !== false) return;
       const el = root.current!;
       const q = gsap.utils.selector(el);
       const stage = el.querySelector('.sl-stage')!;
@@ -110,7 +108,6 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
         const shadow = el.querySelector<HTMLElement>('.sl-shadow')!;
         shadow.style.top = `${feet}px`;
         shadow.style.width = `${prod.width * 0.42}px`;
-        if (phone) return;
 
         const pad = (node: Element) => {
           const r = relRect(node, stage);
@@ -171,8 +168,7 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
       gsap.set(q('.sl-copy, .sl-meta, .sl-plat, .sl-mdet, .sl-shadow'), { autoAlpha: 0 });
       // the logo builds itself on load in CSS (spotlight.css → sl-letter), so it shows before this script runs
 
-      // a blur that changes while scrolling is redrawn every frame: too heavy for phones
-      const blur = (px: number) => (phone ? {} : { filter: `blur(${px}px)` });
+      const blur = (px: number) => ({ filter: `blur(${px}px)` });
 
       // scroll film: letters fly apart, the set appears, then one product per step
       const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
@@ -182,7 +178,7 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
           q('.sl-word span'),
           { x: 0, y: 0, rotate: 0, scale: 1, autoAlpha: 1 },
           {
-            x: (i) => (i - 2.5) * (phone ? 70 : 190),
+            x: (i) => (i - 2.5) * 190,
             y: (i) => (i % 2 ? -1 : 1) * window.innerHeight * 0.12,
             rotate: (i) => (i - 2.5) * 12,
             scale: 1.15,
@@ -252,51 +248,15 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
         }
       };
 
-      // phones: two stops, the logo and the products (one swipe each). The products take turns by themselves.
-      const undo: (() => void)[] = [];
-      if (phone) {
-        tl.pause();
-        tl.eventCallback('onUpdate', () => sync(tl.progress()));
-        /** The moment product i stands on the turntable. */
-        const standing = (i: number) => START + i * STEP + 0.5;
-        const calm = reducedMotion();
-        let move: gsap.core.Tween | undefined;
-        const show = gsap.timeline({ repeat: -1, paused: true });
-        slides.forEach((_, i) => {
-          const next = (i + 1) % slides.length;
-          if (next) show.fromTo(tl, { time: standing(i) }, { time: standing(next), duration: 1.1, ease: 'none', immediateRender: false }, `+=${HOLD}`);
-          else {
-            // after the last one the first drops in again
-            show.to(q('.sl-turn'), { opacity: 0, duration: 0.35 }, `+=${HOLD}`)
-              .set(q('.sl-turn'), { opacity: 1 })
-              .fromTo(tl, { time: START - 0.15 }, { time: standing(0), duration: 0.7, ease: 'none', immediateRender: false });
-          }
-        });
-        const goTo = (stop: number) => {
-          move?.kill();
-          show.pause();
-          gsap.set(q('.sl-turn'), { opacity: 1 });
-          if (stop > 1) return;
-          const at = stop === 1 ? standing(0) : 0;
-          if (calm) tl.time(at);
-          else if (stop === 1 && tl.time() > at) show.play();
-          else move = gsap.to(tl, { time: at, duration: 1.3, ease: 'sine.inOut', onComplete: () => void (stop === 1 && show.restart()) });
-        };
-        undo.push(watchStops(el, stage as HTMLElement, 2, goTo), onWidthChange(layoutCallouts), () => {
-          move?.kill();
-          show.kill();
-        });
-      } else {
-        triggerRef.current = ScrollTrigger.create({
-          trigger: el,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.8,
-          animation: tl,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => sync(self.progress),
-        });
-      }
+      triggerRef.current = ScrollTrigger.create({
+        trigger: el,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.8,
+        animation: tl,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => sync(self.progress),
+      });
 
       // after a refresh, sweep end → start → current so every "from" state is re-applied
       const onRefresh = () => {
@@ -314,7 +274,6 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
       return () => {
         ScrollTrigger.removeEventListener('refresh', onRefresh);
         window.removeEventListener('pointermove', onPointer);
-        undo.forEach((fn) => fn());
       };
     },
     { scope: root, dependencies: [slides, phone], revertOnUpdate: true },
@@ -324,8 +283,6 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
 
   return (
     <section ref={root} className="spotlight" style={{ '--steps': 1.4 + total * STEP } as CSSProperties} aria-label={text.eyebrow}>
-      <i className="snap-stop" style={{ '--i': 0 } as CSSProperties} aria-hidden />
-      <i className="snap-stop" style={{ '--i': 1 } as CSSProperties} aria-hidden />
       <div className="sl-stage">
         <div className="sl-intro-in">
           <p className="sl-intro sl-intro-top">{text.introTop}</p>
@@ -365,7 +322,7 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
           {/* turns slowly to and fro on the turntable (CSS only; GSAP moves the images inside) */}
           <div className="sl-turn">
             {slides.map((s, i) => (
-              <Image key={s.slug} src={s.image} alt={`${s.name} ${s.code}`} fill sizes="(max-width: 800px) 60vw, 440px" priority={i === 0} />
+              <Image key={s.slug} src={s.image} alt={`${s.name} ${s.code}`} fill sizes="(max-width: 800px) 60vw, 440px" priority={i === 0} data-on={i === active || undefined} />
             ))}
           </div>
           {/* clicking the product on the stage opens all products of its category */}
@@ -443,6 +400,11 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
                 aria-label={s.categoryName}
                 title={s.categoryName}
                 aria-current={i === active}
+                onClick={(e) => {
+                  if (!phone || i === active) return; // phones: first tap shows the product, the next one opens it
+                  e.preventDefault();
+                  setActive(i);
+                }}
               >
                 <Image src={s.image} alt="" fill sizes="50px" />
               </Link>

@@ -140,12 +140,12 @@
   color: transparent; -webkit-text-stroke: 1.5px rgba(11,11,11,.06); opacity: 0; pointer-events: none; user-select: none;
 }
 
-/* scroll length: one screen per step; phones: two stops, the products take turns by themselves */
+/* scroll length: one screen per step. Phones: one ordinary screen, the products take turns by themselves */
 .spotlight { height: calc(100vh * var(--steps, 7)); }
 @media (max-width: 800px) {
-  .spotlight { height: calc(100vh + var(--stop)); } /* two stops: logo, products */
+  .spotlight { height: auto; }
+  .sl-stage { position: relative; height: 100vh; height: 100svh; min-height: 540px; }
   .sl-turn { animation: none; }
-  .sl-mdet { display: none !important; } /* small detail lines: too much on a phone, and they crossed the product */
 }
 
 /* phones: the opening screen fills more of the phone (bigger logo, clearer lines, facts as pills) */
@@ -164,7 +164,7 @@
   .sl-copy .row { flex-wrap: wrap; }
   .sl-mdet { top: 214px; }
   /* 500px = header + copy + details above the product, info and turntable below it */
-  .sl-prod { height: clamp(140px, calc(100vh - 500px), 40vh); bottom: calc(2vh + 172px); }
+  .sl-prod { height: clamp(140px, calc(100svh - 500px), 40vh); bottom: calc(2vh + 172px); }
 }
 @media (max-width: 380px) {
   .sl-copy .btn { padding: 10px 12px; letter-spacing: .06em; }
@@ -179,21 +179,39 @@
   .sl-copy .btn { min-width: 0; padding: 11px 8px; letter-spacing: .05em; }
   .sl-mdet { top: 222px; }
   .sl-mdet span:nth-child(n + 3) { display: none; }
-  .sl-meta { bottom: calc(74px + var(--bar)); }
+  .sl-meta { bottom: 74px; }
   .sl-meta .count, .sl-meta .code { display: inline-block; margin: 0 5px; }
   .sl-meta .name { margin: 2px 0 8px; }
   .sl-track { margin-top: 8px; }
-  .sl-prod { height: clamp(130px, calc(100vh - var(--bar) - 484px), 44vh); bottom: calc(262px + var(--bar)); }
+  .sl-prod { height: clamp(130px, calc(100svh - 500px), 44vh); bottom: 234px; }
 }
 @media (max-width: 800px) and (max-height: 700px) {
   .sl-copy h1 { font-size: 34px; }
   .sl-mdet { display: none; }
-  .sl-prod { height: clamp(130px, calc(100vh - var(--bar) - 458px), 42vh); }
+  .sl-prod { height: clamp(130px, calc(100svh - 430px), 44vh); }
 }
 @media (max-width: 800px) and (max-height: 700px) { .sl-cue { display: none; } }
-/* short phones: the product stays clear of the buttons, also when their words take two lines */
-@media (max-width: 800px) and (max-height: 700px) { .sl-prod { height: clamp(110px, calc(100vh - var(--bar) - 480px), 42vh); } }
-@media (max-width: 800px) and (max-height: 620px) {
-  .sl-thumbs { display: none; }
-  .sl-prod { height: clamp(110px, calc(100vh - var(--bar) - 432px), 42vh); bottom: calc(208px + var(--bar)); }
+
+/* ===== phones: the hero is two ordinary screens, the logo and under it the products. Nothing is pinned or plays by
+   itself; everything is placed here in CSS (SpotlightStage only switches the product on a tap) ===== */
+@media (max-width: 800px) {
+  .sl-stage { --s: max(540px, 100vh); height: calc(2 * var(--s)); min-height: 0; background: #fff; overflow: clip; --h: clamp(130px, calc(var(--s) - 484px), 44vh); --b: 262px; }
+  @supports (height: 100svh) { .sl-stage { --s: max(540px, 100svh); } }
+  .sl-word { top: calc(var(--s) * .48); }
+  .sl-intro-top { top: calc(var(--s) * .48 - var(--word) * .32 - 74px); }
+  .sl-intro-bot { top: calc(var(--s) * .48 + var(--word) * .32 + 34px); }
+  .sl-cue { bottom: calc(var(--s) + 84px); }
+  .sl-cue i, .sl-plat i { animation: none !important; }
+  .sl-mdet, .sl-track { display: none; }
+  .sl-copy, .sl-meta, .sl-plat, .sl-shadow, .sl-ghost { opacity: 1; visibility: visible; }
+  .sl-ghost { top: calc(var(--s) * 1.46); }
+  .sl-copy { top: calc(var(--s) + 68px); }
+  .sl-meta { bottom: 82px; }
+  .sl-prod { height: var(--h); bottom: var(--b); }
+  .sl-prod img { transition: opacity .25s; }
+  .sl-prod img[data-on] { opacity: 1; }
+  .sl-shadow { width: calc(var(--h) * .42); bottom: calc(var(--b) + var(--h) * .03 - 8px); transform: translateX(-50%); }
+  .sl-plat { top: auto; bottom: calc(var(--b) - var(--h) * .057 - 6px); width: calc(var(--h) * .62); transform: translate(-50%, 50%) perspective(1200px) rotateX(74deg); }
 }
+@media (max-width: 800px) and (max-height: 700px) { .sl-stage { --h: clamp(110px, calc(var(--s) - 480px), 42vh); } }
+@media (max-width: 800px) and (max-height: 620px) { .sl-stage { --h: clamp(110px, calc(var(--s) - 456px), 42vh); --b: 236px; } .sl-thumbs a { width: 36px; height: 42px; } }

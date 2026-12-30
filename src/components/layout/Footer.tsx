@@ -95,7 +95,7 @@ export async function Footer() {
                 {icon('M3 6h18v12H3zM3 6l9 7 9-7')}
                 <div className="min-w-0">
                   <dt className="sr-only">{t('Footer.email')}</dt>
-                  <dd className="truncate">
+                  <dd className="min-w-0 [overflow-wrap:anywhere] md:truncate">
                     <a href={`mailto:${site.email}`} className={LINK}>
                       {site.email}
                     </a>

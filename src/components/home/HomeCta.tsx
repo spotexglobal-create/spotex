@@ -19,7 +19,7 @@ function ContactButton({ href, external, label, value, icon }: { href: string; e
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[9.5px] font-bold tracking-[0.16em] whitespace-nowrap text-white/80 uppercase">{label}</span>
-        <span className="block truncate text-[13px] font-semibold" title={value}>
+        <span className="block text-[13px] font-semibold max-md:leading-snug max-md:[overflow-wrap:anywhere] md:truncate" title={value}>
           {value}
         </span>
       </span>
