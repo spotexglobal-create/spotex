@@ -9,6 +9,7 @@ import { Link } from '@/i18n/navigation';
 import type { CategorySlug } from '@/lib/catalog/types';
 import { MAP_H, MAP_W, type ExportMapData } from './export-map';
 import { FabricInspector } from './FabricInspector';
+import { LogoSpots } from './LogoSpots';
 import { FABRIC_DETAILS } from './fabric-details';
 import { usePhoneLayout } from '@/lib/use-phone-layout';
 import { usePhoneFilm } from './usePhoneFilm';
@@ -247,25 +248,8 @@ export function FilmStage({ data }: { data: FilmData }) {
               <em>{t('custom.titleB')}</em>
             </h2>
             <p className="lead mt-3.5">{t('custom.text')}</p>
-            {/* phones only: the gi with numbered logo spots, and their names beside it */}
-            <div className="c-panel" aria-hidden>
-              <div className="c-gi">
-                <Image src={data.actorImage} alt="" fill sizes="(max-width: 800px) 70vw, 1px" />
-                {LOGO_PLACES.map((p, n) => (
-                  <b key={p.key} style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }}>
-                    {String(n + 1).padStart(2, '0')}
-                  </b>
-                ))}
-              </div>
-              <ol>
-                {LOGO_PLACES.map((p, n) => (
-                  <li key={p.key}>
-                    <b>{String(n + 1).padStart(2, '0')}</b>
-                    {t(`custom.places.${p.key}`)}
-                  </li>
-                ))}
-              </ol>
-            </div>
+            {/* phones only: a tap on a place zooms the gi in on it */}
+            <LogoSpots image={data.actorImage} alt={t('custom.titleA')} spots={LOGO_PLACES.map((p) => ({ key: p.key, name: t(`custom.places.${p.key}`), x: p.x, y: p.y }))} />
             <div className="c-block">
               <p className="c-title">{t('custom.methodsTitle')}</p>
               <ul className="c-methods">

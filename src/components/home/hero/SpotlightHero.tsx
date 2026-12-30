@@ -31,6 +31,7 @@ export async function SpotlightHero() {
         name: catalog.productName(product),
         category: item.category,
         image: item.image,
+        model: item.model,
         categoryName: catalog.categoryName(item.category),
         spec: catalog.summary(product),
         live: Boolean(live),

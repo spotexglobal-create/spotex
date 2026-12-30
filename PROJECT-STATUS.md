@@ -163,3 +163,4 @@
 - [x] Desktop header: Home ke kaale scenes par logo safed ho jata hai (2026-12-30).
 - [x] Product photos har jagah poori (object-contain): Products menu, cards, category tiles, thumbnails, Factory, blog (2026-12-30).
 - [x] Mobile home: aam scroll wali page. Koi pin, snap ya auto-play nahi (client ne ek-swipe-ek-scene 4e716af aur auto movement dono hatwaye); hero ke products aur Collection ki line scroll se chalti hain (src/lib/phone-scroll.ts) (2026-12-30).
+- [x] Mobile: hero product sirf saamne se thora daayen/baayen ghoomta hai, ungli se bhi (hero/turntable.ts, photos public/hero/turn); poora 360 owner ko pasand nahi aya, dobara na lagayein. Your Brand: naam dabane par zoom (film/LogoSpots.tsx) (2026-12-30).

@@ -4,8 +4,10 @@ import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
-import { type CSSProperties, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
+import dynamic from 'next/dynamic';
+import type { TurnModel } from './turntable';
 import { watchProgress } from '@/lib/phone-scroll';
 import { usePhoneLayout } from '@/lib/use-phone-layout';
 import type { CategorySlug } from '@/lib/catalog/types';
@@ -15,6 +17,8 @@ import './spotlight.css';
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export interface HeroSlide {
+  /** Phones: photos for the turning product. */
+  model: TurnModel;
   slug: string;
   code: string;
   name: string;
@@ -78,6 +82,9 @@ function relRect(el: Element, stage: Element) {
   return { left: r.left - s.left, right: r.right - s.left, top: r.top - s.top, bottom: r.bottom - s.top, width: r.width, height: r.height };
 }
 
+// only phones load it
+const ProductTurn = dynamic(() => import('./ProductTurn').then((m) => m.ProductTurn), { ssr: false });
+
 export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: HeroText }) {
   const root = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLElement>(null);
@@ -87,6 +94,7 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
   const total = slides.length;
 
   const phone = usePhoneLayout();
+  const models = useMemo(() => slides.map((s) => s.model), [slides]);
 
   useGSAP(
     () => {
@@ -345,6 +353,7 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
               <Image key={s.slug} src={s.image} alt={`${s.name} ${s.code}`} fill sizes="(max-width: 800px) 60vw, 440px" priority={i === 0} data-on={i === active || undefined} />
             ))}
           </div>
+          {phone && <ProductTurn models={models} active={active} />}
           {/* clicking the product on the stage opens all products of its category */}
           <Link
             href={{ pathname: '/products/[category]', params: { category: current.category } }}
