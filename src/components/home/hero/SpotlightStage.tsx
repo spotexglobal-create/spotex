@@ -4,8 +4,9 @@ import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
-import { type CSSProperties, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
+import { watchProgress } from '@/lib/phone-scroll';
 import { usePhoneLayout } from '@/lib/use-phone-layout';
 import type { CategorySlug } from '@/lib/catalog/types';
 import type { CalloutSide } from './hero-items';
@@ -89,7 +90,7 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
 
   useGSAP(
     () => {
-      // phones: two ordinary screens laid out in CSS (spotlight.css); a tap on a thumbnail picks the product
+      // phones: laid out in CSS (spotlight.css), the scroll position picks the product (below)
       if (phone !== false) return;
       const el = root.current!;
       const q = gsap.utils.selector(el);
@@ -279,10 +280,29 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
     { scope: root, dependencies: [slides, phone], revertOnUpdate: true },
   );
 
+  // phones: the product screen stays in view for a short stretch, scrolling through it goes from product to product
+  useEffect(() => {
+    const el = root.current;
+    const stage = el?.querySelector<HTMLElement>('.sl-stage');
+    if (!phone || !el || !stage) return;
+    return watchProgress(el, stage, (progress) => {
+      setActive(Math.min(total - 1, Math.floor(progress * total)));
+      if (trackRef.current) trackRef.current.style.transform = `scaleX(${progress})`;
+    });
+  }, [phone, total]);
+
+  /** Phones: scrolls to the place where product i shows. */
+  const showProduct = (i: number) => {
+    const el = root.current!;
+    const room = el.offsetHeight - el.querySelector<HTMLElement>('.sl-stage')!.offsetHeight;
+    const start = el.offsetTop + el.querySelector<HTMLElement>('.sl-stage')!.offsetHeight / 2;
+    window.scrollTo({ top: start + (room * (i + 0.5)) / total, behavior: 'smooth' });
+  };
+
   const current = slides[active];
 
   return (
-    <section ref={root} className="spotlight" style={{ '--steps': 1.4 + total * STEP } as CSSProperties} aria-label={text.eyebrow}>
+    <section ref={root} className="spotlight" style={{ '--steps': 1.4 + total * STEP, '--n': total } as CSSProperties} aria-label={text.eyebrow}>
       <div className="sl-stage">
         <div className="sl-intro-in">
           <p className="sl-intro sl-intro-top">{text.introTop}</p>
@@ -403,7 +423,7 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
                 onClick={(e) => {
                   if (!phone || i === active) return; // phones: first tap shows the product, the next one opens it
                   e.preventDefault();
-                  setActive(i);
+                  showProduct(i);
                 }}
               >
                 <Image src={s.image} alt="" fill sizes="50px" />

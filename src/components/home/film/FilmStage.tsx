@@ -292,6 +292,8 @@ export function FilmStage({ data }: { data: FilmData }) {
         </div>
 
         {/* 04 collection */}
+        {/* phones: gives the scene the scroll length that moves the products; elsewhere it is not a box at all */}
+        <div className="s5-track" style={{ ['--n' as string]: data.ring.length }}>
         <div className="scene flow s5">
           <div className="in head">
             <p className="eyebrow">{t('collection.eyebrow')}</p>
@@ -340,6 +342,7 @@ export function FilmStage({ data }: { data: FilmData }) {
               {common('viewAllProducts')} →
             </Link>
           </div>
+        </div>
         </div>
 
         {/* 05 belts */}

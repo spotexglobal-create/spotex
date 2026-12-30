@@ -162,4 +162,4 @@
 - [x] Mobile home smooth: ungli ka scroll browser khud chalata hai (Lenis sirf mouse wheel), phone par hero blur band, scene badalne par poora film re-render nahi hota (src/lib/live-value.tsx) (2026-12-30).
 - [x] Desktop header: Home ke kaale scenes par logo safed ho jata hai (2026-12-30).
 - [x] Product photos har jagah poori (object-contain): Products menu, cards, category tiles, thumbnails, Factory, blog (2026-12-30).
-- [x] Mobile home: aam scroll wali page. Koi pin, snap ya auto-play nahi (client ne ek-swipe-ek-scene 4e716af aur auto movement dono hatwaye); product tap se badalta hai (2026-12-30).
+- [x] Mobile home: aam scroll wali page. Koi pin, snap ya auto-play nahi (client ne ek-swipe-ek-scene 4e716af aur auto movement dono hatwaye); hero ke products aur Collection ki line scroll se chalti hain (src/lib/phone-scroll.ts) (2026-12-30).

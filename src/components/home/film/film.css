@@ -476,3 +476,14 @@
   .film .s6 .belt-head h2 { overflow-wrap: anywhere; }
   .film .routes ol::before, .film .r-origin i, .film .routes li { animation: none !important; }
 }
+
+/* collection: on phones it stays in view for a short stretch while scrolling moves the products (usePhoneFilm) */
+.film .s5-track { display: contents; }
+@media (max-width: 800px) {
+  .film .s5-track { display: block; }
+  .film .s5-track::after { content: ""; display: block; height: calc(var(--n, 8) * 16vh); }
+  .film .scene.s5 { position: sticky; top: 60px; padding-block: 14px; background: #fff; }
+  .film .ring { scroll-snap-type: none; }
+  .film .ring .card { flex-basis: min(64vw, 36vh); }
+}
+@media (max-width: 800px) and (max-height: 620px) { .film .ring .card { flex-basis: 31vh; } .film .scene.s5 { padding-block: 8px; } }

@@ -192,17 +192,18 @@
 }
 @media (max-width: 800px) and (max-height: 700px) { .sl-cue { display: none; } }
 
-/* ===== phones: the hero is two ordinary screens, the logo and under it the products. Nothing is pinned or plays by
-   itself; everything is placed here in CSS (SpotlightStage only switches the product on a tap) ===== */
+/* ===== phones: the logo screen scrolls away like any page; the product screen under it then stays in view for a short
+   stretch (sticky) while scrolling goes through the products. Nothing plays by itself (SpotlightStage: watchProgress) ===== */
 @media (max-width: 800px) {
-  .sl-stage { --s: max(540px, 100vh); height: calc(2 * var(--s)); min-height: 0; background: #fff; overflow: clip; --h: clamp(130px, calc(var(--s) - 484px), 44vh); --b: 262px; }
-  @supports (height: 100svh) { .sl-stage { --s: max(540px, 100svh); } }
+  .spotlight { --s: max(540px, 100vh); height: calc(2 * var(--s) + var(--n, 5) * .42 * var(--s)); }
+  .sl-stage { position: sticky; top: calc(-1 * var(--s)); height: calc(2 * var(--s)); min-height: 0; background: #fff; overflow: clip; --h: clamp(130px, calc(var(--s) - 484px), 44vh); --b: 262px; }
+  @supports (height: 100svh) { .spotlight { --s: max(540px, 100svh); } }
   .sl-word { top: calc(var(--s) * .48); }
   .sl-intro-top { top: calc(var(--s) * .48 - var(--word) * .32 - 74px); }
   .sl-intro-bot { top: calc(var(--s) * .48 + var(--word) * .32 + 34px); }
   .sl-cue { bottom: calc(var(--s) + 84px); }
   .sl-cue i, .sl-plat i { animation: none !important; }
-  .sl-mdet, .sl-track { display: none; }
+  .sl-mdet { display: none; }
   .sl-copy, .sl-meta, .sl-plat, .sl-shadow, .sl-ghost { opacity: 1; visibility: visible; }
   .sl-ghost { top: calc(var(--s) * 1.46); }
   .sl-copy { top: calc(var(--s) + 68px); }
