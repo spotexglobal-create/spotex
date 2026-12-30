@@ -1,4 +1,5 @@
-/* ===== Home film: one pinned stage, scenes play on a scroll-scrubbed timeline ===== */
+/* ===== Home film. Tablets + desktop: one pinned stage, scenes play on a scroll-scrubbed timeline (useFilmTimeline).
+   Phones (≤ 800px): the same scenes as ordinary sections, see "phones: an ordinary page" at the end (usePhoneFilm) ===== */
 .film {
   --red: var(--color-brand); --red2: var(--color-brand-bright); --black: var(--color-ink);
   --line: var(--color-line); --soft: var(--color-soft);
@@ -44,7 +45,7 @@
 /* fabric inspector: big close-up with a magnifying lens + thumbnail strip */
 .film .dgrid { opacity: 0; visibility: hidden; display: grid; align-items: center; pointer-events: auto; }
 .film .fi { display: grid; grid-template-columns: 1fr 104px; gap: 12px; height: 100%; }
-.film .fi-view { position: relative; border-radius: 22px; overflow: hidden; background: var(--soft); border: 2px solid var(--black); cursor: zoom-in; touch-action: none; }
+.film .fi-view { position: relative; border-radius: 22px; overflow: hidden; background: var(--soft); border: 2px solid var(--black); cursor: zoom-in; }
 .film .fi-view img, .film .fi-thumb img { object-fit: cover; }
 /* cut-out tiles are made for a square: keep it square and let it cover the box */
 .film .fi-view, .film .fi-lens-in, .film .fi-thumb { container-type: size; }
@@ -60,7 +61,7 @@
 .film .fi-hint { position: absolute; top: 12px; right: 12px; z-index: 2; display: flex; align-items: center; gap: 6px; padding: 6px 12px 6px 9px; border-radius: 999px;
   background: rgba(11,11,11,.78); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .film .fi-hint svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-/* phones and tablets have no hover: touching the photo zooms, so the "hover" hint is hidden there */
+/* the magnifying lens is for the mouse; on touch screens the finger scrolls the page */
 @media (hover: none) { .film .fi-hint { display: none; } }
 .film .fi-thumbs { display: grid; grid-template-rows: repeat(3, 1fr); gap: 12px; }
 .film .fi-thumb { position: relative; overflow: hidden; border-radius: 12px; background: var(--soft); border: 2px solid rgba(11,11,11,.15); cursor: pointer; transition: border-color .2s, opacity .2s; opacity: .6; }
@@ -117,7 +118,7 @@
 /* collection: 3D ring */
 .film .ringwrap { flex: 1; min-height: 0; perspective: 1600px; display: grid; place-items: center; }
 .film .ringpos { transform-style: preserve-3d; transform: translateZ(calc(var(--r) * -1)); }
-.film .ring { position: relative; width: var(--cw); height: calc(var(--cw) * 1.38); transform-style: preserve-3d; --cw: 200px; --r: 420px; }
+.film .ring { position: relative; width: var(--cw); height: calc(var(--cw) * 1.38); transform-style: preserve-3d; box-shadow: none; /* "ring" is also a Tailwind outline class */ --cw: 200px; --r: 420px; }
 .film .ring .card { position: absolute; inset: 0; background: #fff; border: 2px solid var(--black); border-radius: 18px; overflow: hidden; backface-visibility: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.08); display: block; }
 .film .ring .card .im { position: relative; height: 74%; background: var(--soft); overflow: hidden; border-bottom: 2px solid var(--black); }
 .film .ring .card .im img { object-fit: contain; padding: 4%; mix-blend-mode: multiply; }
@@ -212,11 +213,8 @@
   }
 
 @media (max-width: 800px) {
-  .film .place { --lead: 8px !important; }
   .film .u-note { min-height: 54px; }
   .film .u-note span { font-size: 12px; padding: 7px 14px 7px 7px; border-radius: 16px; text-align: left; }
-  .film .place em { font-size: 4.6px; padding: 2px 5px 2px 2.5px; gap: 3px; } /* the gi is scaled up a lot on phones: short leader lines keep labels on screen */
-  .film .actor { height: calc((100vh - var(--top) - var(--bot)) * .62); }
   .film .s2 .copy { top: var(--top); transform: none; right: var(--pad); }
   .film .s2 .copy .lead { display: none; }
   .film .gsm div { min-width: 0; flex: 1; padding: 12px; }
@@ -264,11 +262,6 @@
   .film-hud .track { width: 60px; }
   .film .stripe .rk { display: none; }
 }
-
-/* phones: the same film in less than half the finger travel (every scene still plays in full) */
-@media (max-width: 800px) { .film { height: calc(var(--phone-h) * 1vh); } /* phoneFilmHeight in useFilmTimeline */
-  .film .beltwrap.empty { display: none; }
-  .film .s7 { z-index: 1; } } /* the black factory scene lifts off the export list, which waits under it */
 
 /* phones: factory + export fill the whole screen (heading, middle, bottom spread out) instead of a small block in the middle */
 @media (max-width: 800px) {
@@ -326,9 +319,6 @@
   .film .s4 .c-methods { gap: 7px; }
   .film .s4 .c-methods li { padding: 7px 13px; font-size: 12.5px; border-color: rgba(11, 11, 11, .28); }
   .film .s4 .c-cta { display: flex; width: 100%; padding: 14px 18px; font-size: 12px; }
-  .film .place em { font-size: 5.4px; padding: 2.5px 6px 2.5px 3px; }
-  .film .place em small { height: 9px; font-size: 5px; }
-  .film .place i { width: 9px; height: 9px; left: -4.5px; top: -4.5px; }
 }
 
 /* ===== phones: every scene sizes itself to the real screen height (short iPhone SE … tall Pro Max) ===== */
@@ -362,19 +352,7 @@
   .film .routes li { padding: 8px 12px; margin-top: 6px; }
 }
 
-/* your brand on phones: the gi shows only numbered dots (no crowded labels); the names sit in a
-   small two-column list under the text */
-.film .c-places { display: none; }
-@media (max-width: 800px) {
-  .film .s4 .c-places { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; list-style: none; margin: 12px 0 0; padding: 0; }
-  .film .c-places li { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .film .c-places b { flex: none; display: grid; place-items: center; min-width: 22px; height: 17px; border-radius: 4px; background: var(--red); color: #fff; font-size: 10px; letter-spacing: .02em; }
-  .film .place b { display: none; }
-  .film .place em { font-size: 0; gap: 0; padding: 0; border: 0; background: none; box-shadow: 0 2px 6px rgba(0,0,0,.18); top: -4.5px; }
-  .film .place.r em { left: 6px; }
-  .film .place.l em { right: 6px; }
-  .film .place em small { height: 9px; padding: 0 2px; font-size: 5.2px; border-radius: 2px; }
-}
+.film .c-panel { display: none; } /* phones only */
 
 /* very short phones: the line-up and its button stay above the bottom bar, also with two-line headings */
 @media (max-width: 800px) and (max-height: 700px) {
@@ -420,31 +398,79 @@
   .film .fi-thumb { height: 42px; }
 }
 
-/* ===== phones: your brand. A panel with the big gi on the left (numbered spots) and the spots' names on the
-   right; it takes all the height left between the text and the button (phoneFit in useFilmTimeline) ===== */
+/* ===== phones: an ordinary page. Nothing is pinned or tied to the scroll position, so the finger scrolls freely;
+   each section plays a short CSS animation once, when it comes into view (.anim / .in / data-live: usePhoneFilm) ===== */
 @media (max-width: 800px) {
-  .film .s4 .copy { top: var(--top); bottom: calc(var(--bot) + 8px); display: flex; flex-direction: column; max-width: none; }
-  .film .s4 .copy > * { flex: none; }
-  .film .s4 .eyebrow { margin-bottom: 8px; }
-  .film .s4 h2 { font-size: clamp(32px, min(12.4vw, 6.6vh), 60px); }
-  .film .s4 .lead { margin-top: 8px; font-size: 13.5px; line-height: 1.5; }
-  .film .s4 .c-places { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 0; margin-top: 12px;
-    padding: 6px 14px 6px 54%; border: 1.5px solid rgba(11, 11, 11, .16); border-radius: 20px; }
-  .film .c-places li { flex: 0 1 46px; min-height: 0; gap: 9px; font-size: 11.5px; line-height: 1.15; letter-spacing: .03em; white-space: normal; overflow: visible; }
-  .film .c-places li + li { border-top: 1px solid rgba(11, 11, 11, .1); }
-  .film .c-places b { width: 22px; min-width: 22px; height: 22px; border-radius: 50%; font-size: 10px; letter-spacing: 0; }
-  .film .s4 div.c-block:first-of-type { margin-top: 10px; }
-  .film .s4 .c-title { margin-bottom: 6px; font-size: 10px; }
-  .film .s4 .c-methods { gap: 6px; }
-  .film .s4 .c-methods li { padding: 5px 10px; font-size: 11.5px; }
-  .film .s4 .c-cta { margin-top: 10px; padding: 12px 18px; }
-  /* the spots lie exactly on the photo (.ph is .72 wide to high, the tops are shares of 72%) */
-  .film .places { inset: 0 0 auto; aspect-ratio: .5184; }
-  .film .place i { display: none; }
-  .film .place.l em, .film .place.r em { left: 0; right: auto; top: 0; transform: translate(-50%, -50%); border-radius: 50%; box-shadow: none; }
-  .film .place em small { width: calc(22px * var(--pk, .4)); height: calc(22px * var(--pk, .4)); padding: 0; border-radius: 50%; font-size: calc(10px * var(--pk, .4)); letter-spacing: 0;
-    box-shadow: 0 0 0 calc(2px * var(--pk, .4)) #fff, 0 0 0 calc(5px * var(--pk, .4)) rgba(222, 0, 0, .3); }
+  .film, .film-stage { height: auto; }
+  .film-stage { position: relative; overflow: clip; }
+  .film .actor, .film .weave-slot, .film .places, .film .u-note, .film .s6 .rk, .film .bhead, .film .fi-hint { display: none; }
+  .film .scene, .film .beltwrap, .film .dgrid { opacity: 1; visibility: visible; }
+  .film .scene { position: relative; inset: auto; padding: 36px var(--pad); pointer-events: auto; }
+  .film .scene .in { position: relative; inset: auto; width: auto; max-width: none; transform: none; }
+
+  .film .weave-pos { height: auto; margin-top: 14px; }
+  .film .fi { height: auto; }
+  .film .fi-view { flex: none; aspect-ratio: 1; }
+
+  .film .s3 .lineup, .film .s3 .u-foot { margin-top: 22px; }
+  .film .s3 .lineup .item { width: 26.5vw; }
+
+  /* your brand: the gi with numbered spots on the left, their names on the right */
+  .film .s4 h2 { font-size: clamp(38px, 12.4vw, 60px); }
+  .film .s4 .lead { display: block; margin-top: 10px; }
+  .film .c-panel { display: grid; grid-template-columns: 54fr 46fr; align-items: center; margin-top: 16px; padding: 10px 12px 10px 0; border: 1.5px solid rgba(11, 11, 11, .16); border-radius: 20px; overflow: hidden; }
+  .film .c-panel + .c-block { display: block; margin-top: 16px; }
+  .film .c-gi { position: relative; width: 124%; margin-left: -12%; aspect-ratio: .72; }
+  .film .c-gi img { object-fit: contain; padding: 5%; }
+  .film .c-panel b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--red); color: #fff; font-size: 10px; font-weight: 800; }
+  .film .c-gi b { position: absolute; margin: -11px 0 0 -11px; box-shadow: 0 0 0 2px #fff, 0 0 0 5px rgba(222, 0, 0, .3); }
+  .film .c-panel ol { position: relative; list-style: none; margin: 0; padding: 0; }
+  .film .c-panel li { display: grid; grid-template-columns: 22px 1fr; align-items: center; gap: 8px; min-height: 46px; font-size: 11px; font-weight: 700; line-height: 1.15; letter-spacing: .02em; text-transform: uppercase; }
+  .film .c-panel li + li { border-top: 1px solid rgba(11, 11, 11, .1); }
+  .film .s4 .c-cta { margin-top: 18px; padding: 14px 18px; }
+
+  /* collection: the ring becomes a row to swipe through */
+  .film .ringwrap { display: block; place-items: normal; flex: none; perspective: none; margin: 20px calc(var(--pad) * -1) 0; }
+  .film .ringpos { transform: none; }
+  .film .ring { display: flex; gap: 12px; width: auto; height: auto; padding: 0 var(--pad) 18px; transform-style: flat;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; }
+  .film .ring::-webkit-scrollbar { display: none; }
+  .film .ring .card { position: relative; inset: auto; flex: 0 0 64vw; max-width: 300px; aspect-ratio: 1 / 1.38; transform: none !important; backface-visibility: visible; scroll-snap-align: start; box-shadow: none; }
+  .film .ring .card .im { background: #fff; }
+  .film .ring .card .im img { mix-blend-mode: normal; }
+
+  /* belts: the rank colours as bands, then the products (when there are any) */
+  .film .s6 { padding: 0; }
+  .film .stripes { position: relative; inset: auto; }
+  .film .stripe, .film .stripe.w, .film .stripe.k { flex: none; height: 62px; align-items: center; padding-block: 0; }
+  .film .scene .belt-head { position: absolute; left: 0; right: 0; top: 155px; transform: translateY(-50%); pointer-events: none; }
+  .film .beltwrap { position: relative; inset: auto; padding: 16px var(--pad) 24px; background: #111; }
+  .film .beltwrap.empty { display: none; }
+  .film .beltrow { grid-template-rows: none; }
+  .film .beltrow .ph { flex: none; aspect-ratio: 1.2; }
+
+  .film .s7 { clip-path: none; padding-block: 52px; }
+  .film .s7 .rushband { margin-block: 32px; }
 }
-/* the text gives way to the gi when the screen is really short */
-@media (max-width: 800px) and (max-height: 600px) { .film .s4 .lead { display: none; } }
-@media (max-width: 370px) { .film .s4 .c-places { padding-right: 10px; } .film .c-places li { gap: 7px; font-size: 10.5px; letter-spacing: 0; } }
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  .film .r1 { animation: rush-l 16s ease-in-out infinite alternate paused; }
+  .film .r2 { animation: rush-r 16s ease-in-out infinite alternate paused; }
+  .film .rush { width: max-content; }
+  .film .s7[data-live='1'] .rush { animation-play-state: running; }
+  @keyframes rush-l { from { transform: translateX(0); } to { transform: translateX(-52%); } }
+  @keyframes rush-r { from { transform: translateX(-52%); } to { transform: translateX(0); } }
+
+  /* sections rise into place once; only transform and opacity, so the browser can do it without the main thread */
+  .film.anim .copy > *, .film.anim .head > *, .film.anim .dgrid, .film.anim .lineup .item, .film.anim .u-foot, .film.anim .ringwrap, .film.anim .also, .film.anim .belt-head, .film.anim .stats > div {
+    transition: opacity .55s ease-out, transform .55s cubic-bezier(.2, .7, .2, 1); }
+  .film.anim .scene:not(.in) :is(.copy > *, .head > *, .dgrid, .lineup .item, .u-foot, .ringwrap, .also, .stats > div) { opacity: 0; transform: translateY(22px); }
+  .film.anim .scene:not(.in) .belt-head { opacity: 0; }
+  .film.anim .stripe { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .film.anim .scene:not(.in) .stripe { transform: scaleX(0); }
+  .film.anim .c-gi b { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1) .45s; }
+  .film.anim .scene:not(.in) .c-gi b { transform: scale(0); }
+  .film.anim :is(.copy, .head, .lineup, .stats, .stripes) > :nth-child(2) { transition-delay: .07s; }
+  .film.anim :is(.copy, .head, .lineup, .stats, .stripes) > :nth-child(3) { transition-delay: .14s; }
+  .film.anim :is(.copy, .lineup, .stats, .stripes) > :nth-child(n + 4) { transition-delay: .21s; }
+  .film.anim .dgrid, .film.anim .ringwrap { transition-delay: .14s; }
+}

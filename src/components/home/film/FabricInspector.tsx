@@ -40,7 +40,9 @@ export function FabricInspector({
   const [lens, setLens] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const d = FABRIC_DETAILS[active];
 
+  // mouse only: a finger on the photo scrolls the page
   const move = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
     const r = view.current!.getBoundingClientRect();
     setLens({ x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height });
   };

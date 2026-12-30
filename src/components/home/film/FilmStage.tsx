@@ -10,7 +10,9 @@ import type { CategorySlug } from '@/lib/catalog/types';
 import { MAP_H, MAP_W, type ExportMapData } from './export-map';
 import { FabricInspector } from './FabricInspector';
 import { FABRIC_DETAILS } from './fabric-details';
-import { CHAPTERS, phoneFilmHeight, useFilmTimeline, type ChapterKey } from './useFilmTimeline';
+import { usePhoneLayout } from '@/lib/use-phone-layout';
+import { usePhoneFilm } from './usePhoneFilm';
+import { CHAPTERS, useFilmTimeline, type ChapterKey } from './useFilmTimeline';
 import './film.css';
 
 export interface FilmProduct {
@@ -77,7 +79,9 @@ export function FilmStage({ data }: { data: FilmData }) {
   }, [chapter]);
 
   const hasBelts = data.belts.length > 0;
-  useFilmTimeline(root, { ringCount: data.ring.length, detailCount: FABRIC_DETAILS.length, hasBelts, onDetail: detail.set, onSpot: spot.set, onProgress });
+  const phone = usePhoneLayout();
+  usePhoneFilm(root, phone, detail, FABRIC_DETAILS.length);
+  useFilmTimeline(root, { ringCount: data.ring.length, detailCount: FABRIC_DETAILS.length, enabled: phone === false, onDetail: detail.set, onSpot: spot.set, onProgress });
 
   const steps = t.raw('custom.steps') as string[];
   const methods = t.raw('custom.methods') as string[];
@@ -93,7 +97,7 @@ export function FilmStage({ data }: { data: FilmData }) {
     ));
 
   return (
-    <section ref={root} className="film" style={{ ['--phone-h' as string]: phoneFilmHeight(hasBelts) }} aria-label={t('fabric.titleA')}>
+    <section ref={root} className="film" aria-label={t('fabric.titleA')}>
       <div className="film-stage">
         {/* caption while the dress arrives */}
         {/* 01 fabric */}
@@ -243,15 +247,25 @@ export function FilmStage({ data }: { data: FilmData }) {
               <em>{t('custom.titleB')}</em>
             </h2>
             <p className="lead mt-3.5">{t('custom.text')}</p>
-            {/* phones only: the logo spots' names; the gi itself shows just their numbers */}
-            <ol className="c-places" aria-hidden>
-              {LOGO_PLACES.map((p, n) => (
-                <li key={p.key}>
-                  <b>{String(n + 1).padStart(2, '0')}</b>
-                  {t(`custom.places.${p.key}`)}
-                </li>
-              ))}
-            </ol>
+            {/* phones only: the gi with numbered logo spots, and their names beside it */}
+            <div className="c-panel" aria-hidden>
+              <div className="c-gi">
+                <Image src={data.actorImage} alt="" fill sizes="(max-width: 800px) 70vw, 1px" />
+                {LOGO_PLACES.map((p, n) => (
+                  <b key={p.key} style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }}>
+                    {String(n + 1).padStart(2, '0')}
+                  </b>
+                ))}
+              </div>
+              <ol>
+                {LOGO_PLACES.map((p, n) => (
+                  <li key={p.key}>
+                    <b>{String(n + 1).padStart(2, '0')}</b>
+                    {t(`custom.places.${p.key}`)}
+                  </li>
+                ))}
+              </ol>
+            </div>
             <div className="c-block">
               <p className="c-title">{t('custom.methodsTitle')}</p>
               <ul className="c-methods">

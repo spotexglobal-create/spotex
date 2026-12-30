@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import { type CSSProperties, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
+import { usePhoneLayout } from '@/lib/use-phone-layout';
 import type { CategorySlug } from '@/lib/catalog/types';
 import type { CalloutSide } from './hero-items';
 import './spotlight.css';
@@ -68,7 +69,8 @@ const WORD = [
   { src: '/brand/word/intl.png', l: 0.0, t: 81.392, w: 96.489, h: 18.608 },
 ];
 
-const isNarrow = () => window.innerWidth < 800;
+/** Phones: seconds each product stays before the next one drops in. */
+const HOLD = 2.6;
 
 /** Rect of `el` relative to `stage`, so it is right even while the pinned stage is off-screen. */
 function relRect(el: Element, stage: Element) {
@@ -85,8 +87,11 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
   const activeRef = useRef(0);
   const total = slides.length;
 
+  const phone = usePhoneLayout();
+
   useGSAP(
     () => {
+      if (phone === null) return;
       const el = root.current!;
       const q = gsap.utils.selector(el);
       const stage = el.querySelector('.sl-stage')!;
@@ -104,7 +109,7 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
         const shadow = el.querySelector<HTMLElement>('.sl-shadow')!;
         shadow.style.top = `${feet}px`;
         shadow.style.width = `${prod.width * 0.42}px`;
-        if (isNarrow()) return;
+        if (phone) return;
 
         const pad = (node: Element) => {
           const r = relRect(node, stage);
@@ -160,12 +165,13 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
       // Centring of the word and the product is done in CSS only; GSAP animates their children,
       // so the two never stack up and push things off-centre. The turntable is GSAP-only.
       gsap.set(q('.sl-plat'), { xPercent: -50, yPercent: -50, rotateX: 74, transformPerspective: 1200 });
+      gsap.set(q('.sl-shadow'), { xPercent: -50, yPercent: -50, x: 0, y: 0 }); // it has no width yet, so GSAP cannot read this from the CSS
       gsap.set(q('.sl-co .ln'), { scaleX: 0 });
       gsap.set(q('.sl-copy, .sl-meta, .sl-plat, .sl-mdet, .sl-shadow'), { autoAlpha: 0 });
       // the logo builds itself on load in CSS (spotlight.css → sl-letter), so it shows before this script runs
 
       // a blur that changes while scrolling is redrawn every frame: too heavy for phones
-      const blur = (px: number) => (isNarrow() ? {} : { filter: `blur(${px}px)` });
+      const blur = (px: number) => (phone ? {} : { filter: `blur(${px}px)` });
 
       // scroll film: letters fly apart, the set appears, then one product per step
       const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
@@ -175,7 +181,7 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
           q('.sl-word span'),
           { x: 0, y: 0, rotate: 0, scale: 1, autoAlpha: 1 },
           {
-            x: (i) => (i - 2.5) * (isNarrow() ? 70 : 190),
+            x: (i) => (i - 2.5) * (phone ? 70 : 190),
             y: (i) => (i % 2 ? -1 : 1) * window.innerHeight * 0.12,
             rotate: (i) => (i - 2.5) * 12,
             scale: 1.15,
@@ -245,15 +251,44 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
         }
       };
 
-      triggerRef.current = ScrollTrigger.create({
-        trigger: el,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: isNarrow() ? 0.6 : 0.8,
-        animation: tl,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => sync(self.progress),
-      });
+      // phones: the hero is one ordinary screen. The same timeline plays by itself, product after product
+      // (paused while it is off screen); it never holds the page back.
+      let watcher: IntersectionObserver | undefined;
+      if (phone) {
+        tl.pause();
+        tl.eventCallback('onUpdate', () => sync(tl.progress()));
+        /** The moment product i stands on the turntable. */
+        const standing = (i: number) => START + i * STEP + 0.5;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          tl.time(standing(0));
+        } else {
+          const show = gsap.timeline({ repeat: -1, paused: true, delay: 1.3 });
+          slides.forEach((_, i) => {
+            // the first drop starts from "just before it": right after the logo, and again after the last product
+            const from = i ? standing(i - 1) : START - 0.15;
+            show.fromTo(tl, { time: from }, { time: standing(i), duration: i ? 1.1 : 0.7, ease: 'none', immediateRender: false }, i ? `+=${HOLD}` : 0);
+          });
+          show.to(q('.sl-turn'), { opacity: 0, duration: 0.35 }, `+=${HOLD}`).set(q('.sl-turn'), { opacity: 1 }, '+=0.01');
+          // the logo flies apart first, once
+          const intro = gsap.fromTo(tl, { time: 0 }, { time: START - 0.15, duration: 1, delay: 1.4, ease: 'none', paused: true, onComplete: () => void show.delay(0).play() });
+          watcher = new IntersectionObserver(([entry]) => {
+            const running = intro.progress() < 1 ? intro : show;
+            if (entry.isIntersecting) running.play();
+            else running.pause();
+          });
+          watcher.observe(stage);
+        }
+      } else {
+        triggerRef.current = ScrollTrigger.create({
+          trigger: el,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.8,
+          animation: tl,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => sync(self.progress),
+        });
+      }
 
       // after a refresh, sweep end → start → current so every "from" state is re-applied
       const onRefresh = () => {
@@ -271,9 +306,10 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
       return () => {
         ScrollTrigger.removeEventListener('refresh', onRefresh);
         window.removeEventListener('pointermove', onPointer);
+        watcher?.disconnect();
       };
     },
-    { scope: root, dependencies: [slides] },
+    { scope: root, dependencies: [slides, phone], revertOnUpdate: true },
   );
 
   const current = slides[active];
