@@ -21,7 +21,7 @@ export function ProductCard({ product, text }: { product: Product; text: Catalog
       </div>
       <div className="flex flex-1 flex-col gap-0.5 px-3.5 py-3">
         <span className="text-[10.5px] font-extrabold tracking-[0.16em] text-brand">{product.code}</span>
-        <span className="display text-xl leading-tight text-ink">{name}</span>
+        <span className="display text-xl leading-tight text-ink max-md:line-clamp-3 max-md:text-[17px]">{name}</span>
         <span className="line-clamp-2 text-[11.5px] leading-snug text-ink/85">{text.summary(product)}</span>
       </div>
     </Link>

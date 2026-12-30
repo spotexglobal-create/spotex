@@ -45,6 +45,24 @@ export default async function ContactPage({ params, searchParams }: Props) {
       <CatalogHero crumbs={[{ label: nav('home'), href: '/' }, { label: nav('contact') }]} title={`${t('titleA')} ${t('titleB')}`} intro={t('intro')} actions={false} />
 
       <section className="container-page grid grid-cols-1 gap-6 pb-14 lg:grid-cols-[1.5fr_1fr] lg:items-start lg:gap-8">
+        {/* phones: the three direct ways first, as one row of buttons */}
+        <div className="grid grid-cols-3 gap-2.5 lg:hidden">
+          {cards.map((c) => (
+            <a
+              key={c.label}
+              href={c.href}
+              {...(c.external && { target: '_blank', rel: 'noopener noreferrer' })}
+              className="flex min-w-0 flex-col items-center gap-2 rounded-[18px] border-[1.5px] border-ink/20 bg-white px-1 py-3 active:bg-soft"
+            >
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-brand text-white">
+                <svg viewBox="0 0 24 24" aria-hidden className="h-5 w-5 fill-none stroke-current stroke-2" strokeLinejoin="round">
+                  <path d={c.icon} />
+                </svg>
+              </span>
+              <span className="max-w-full truncate text-[12px] font-bold text-ink">{c.label}</span>
+            </a>
+          ))}
+        </div>
         <ContactForms categories={categories.map((c) => text.categoryName(c.slug))} product={product?.slice(0, 60)} sample={sample === '1'} whatsapp={site.whatsapp} />
 
         <aside className="space-y-3 lg:sticky lg:top-24">
@@ -53,7 +71,7 @@ export default async function ContactPage({ params, searchParams }: Props) {
               key={c.label}
               href={c.href}
               {...(c.external && { target: '_blank', rel: 'noopener noreferrer' })}
-              className="group flex items-center gap-3 rounded-[18px] border-[1.5px] border-ink bg-white p-3.5 transition-colors hover:bg-soft"
+              className="group flex items-center gap-3 max-lg:hidden rounded-[18px] border-[1.5px] border-ink bg-white p-3.5 transition-colors hover:bg-soft"
             >
               <span className="grid h-10 w-10 flex-none place-items-center rounded-full bg-brand text-white">
                 <svg viewBox="0 0 24 24" aria-hidden className="h-5 w-5 fill-none stroke-current stroke-2" strokeLinejoin="round">

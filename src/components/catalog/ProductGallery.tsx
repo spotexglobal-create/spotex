@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, type MouseEvent } from 'react';
+import { useRef, useState, type MouseEvent, type TouchEvent } from 'react';
 import type { ProductColour } from '@/lib/catalog/types';
 
 /**
@@ -37,6 +37,21 @@ export function ProductGallery({
     setOrigin(`${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`);
   };
 
+  // phones: swipe left or right over the photo for the next or previous one
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (e: TouchEvent) => {
+    touch.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    if (!touch.current) return;
+    const dx = e.changedTouches[0].clientX - touch.current.x;
+    const dy = e.changedTouches[0].clientY - touch.current.y;
+    touch.current = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    setOrigin(null);
+    setActive(Math.max(0, Math.min(photos.length - 1, Math.min(active, photos.length - 1) + (dx < 0 ? 1 : -1))));
+  };
+
   const pick = (i: number) => {
     setColour(i);
     setActive(0);
@@ -46,7 +61,7 @@ export function ProductGallery({
     <div>
       <div className="flex flex-col-reverse gap-3 md:flex-row">
         {photos.length > 1 && (
-          <div className="flex gap-2.5 md:flex-col">
+          <div className="flex gap-2.5 max-md:flex-wrap md:flex-col">
             {photos.map((src, i) => (
               <button
                 key={src}
@@ -64,7 +79,10 @@ export function ProductGallery({
           </div>
         )}
         <div
-          className="group relative mx-auto aspect-square w-full max-w-[460px] flex-1 cursor-zoom-in overflow-hidden rounded-[20px] border-[1.5px] border-ink/15 bg-soft lg:max-w-none"
+          className="group relative mx-auto aspect-square w-full max-w-[460px] flex-1 touch-pan-y cursor-zoom-in overflow-hidden rounded-[20px] border-[1.5px] border-ink/15 bg-soft lg:max-w-none"
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+          data-lenis-prevent-horizontal
           onMouseMove={follow}
           onMouseLeave={() => setOrigin(null)}
         >
@@ -78,9 +96,14 @@ export function ProductGallery({
             className="photo-multiply object-contain p-5 transition-transform duration-200 ease-out"
             style={{ transform: origin ? 'scale(1.9)' : 'none', transformOrigin: origin ?? '50% 50%' }}
           />
-          <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-ink/80 px-2.5 py-1 text-[9.5px] font-bold tracking-[0.12em] text-white uppercase transition-opacity group-hover:opacity-0">
+          <span className="pointer-events-none absolute top-3 right-3 max-lg:hidden rounded-full bg-ink/80 px-2.5 py-1 text-[9.5px] font-bold tracking-[0.12em] text-white uppercase transition-opacity group-hover:opacity-0">
             {zoomHint}
           </span>
+          {photos.length > 1 && (
+            <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-ink/80 px-2.5 py-1 text-[11px] font-bold text-white lg:hidden">
+              {Math.min(active, photos.length - 1) + 1} / {photos.length}
+            </span>
+          )}
         </div>
       </div>
 

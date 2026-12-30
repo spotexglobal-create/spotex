@@ -26,11 +26,14 @@ export function FabricInspector({
   active,
   onPick,
   names,
+  notes,
   hint,
 }: {
   active: number;
   onPick: (index: number) => void;
   names: string[];
+  /** One line per close-up; shown under the photo on phones (wide screens have it beside the photo). */
+  notes: string[];
   hint: string;
 }) {
   const view = useRef<HTMLDivElement>(null);
@@ -74,6 +77,13 @@ export function FabricInspector({
             {hint}
           </span>
         )}
+      </div>
+      <div className="fi-text" aria-live="polite">
+        <p>
+          <b>{String(active + 1).padStart(2, '0')}</b>
+          {names[active]}
+        </p>
+        <span key={active}>{notes[active]}</span>
       </div>
       <div className="fi-thumbs">
         {FABRIC_DETAILS.map((t, i) => (

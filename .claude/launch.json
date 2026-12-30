@@ -4,7 +4,7 @@
     {
       "name": "spotex-web",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "C:\\Users\\Sohaib\\OneDrive\\Desktop\\Spotex", "run", "dev"],
+      "runtimeArgs": ["run", "dev"],
       "port": 3000
     }
   ]

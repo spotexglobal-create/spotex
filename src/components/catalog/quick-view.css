@@ -9,7 +9,7 @@
   box-shadow: 0 40px 80px rgba(0, 0, 0, .22); will-change: transform;
 }
 .qv-im { position: relative; height: 74%; background: var(--color-soft); border-bottom: 2px solid var(--color-ink); }
-.qv-im img { object-fit: cover; mix-blend-mode: multiply; }
+.qv-im img { object-fit: contain; padding: 4%; mix-blend-mode: multiply; }
 .qv-cap { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 10px 18px; }
 .qv-code { font-size: 11px; font-weight: 800; letter-spacing: .18em; color: var(--color-brand); }
 .qv-cap h3 { font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 34px); line-height: 1; text-transform: uppercase; color: var(--color-ink); margin-top: 4px; }
@@ -27,7 +27,7 @@
 .qv-thumbs { display: flex; gap: 8px; margin-top: 12px; }
 .qv-thumbs button { position: relative; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; background: var(--color-soft); border: 2px solid transparent; cursor: pointer; }
 .qv-thumbs button[aria-current='true'] { border-color: var(--color-brand); }
-.qv-thumbs img { object-fit: cover; mix-blend-mode: multiply; }
+.qv-thumbs img { object-fit: contain; padding: 2px; mix-blend-mode: multiply; }
 .qv-specs { margin-top: 12px; border-top: 1.5px solid var(--color-line); }
 .qv-specs div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1.5px solid var(--color-line); font-size: 13px; }
 .qv-specs dt { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; color: rgba(11, 11, 11, .55); }
@@ -41,6 +41,13 @@
   .qv { padding: 12px; }
   .qv-stage { flex-direction: column; gap: 12px; overflow: auto; scrollbar-width: none; }
   .qv-stage::-webkit-scrollbar { display: none; }
-  .qv-card { height: min(40dvh, 330px); } /* phones: card and details both fit without scrolling on most screens */
-  .qv-info { width: min(92vw, 420px); max-height: none; padding: 20px; }
+  /* phones: as big as fits above the details without scrolling on most screens; small shadows, the stage clips bigger ones */
+  .qv-card { height: clamp(40dvh, 100dvh - 410px, 440px); box-shadow: 0 10px 24px rgba(0, 0, 0, .14); }
+  .qv-info { width: min(92vw, 420px); max-height: none; padding: 20px; box-shadow: none; }
+}
+/* short phones: a long name must not take the photo's room */
+@media (max-width: 760px) and (max-height: 720px) {
+  .qv-cap { padding: 6px 14px; }
+  .qv-code { font-size: 10px; }
+  .qv-cap h3 { font-size: 16px; margin-top: 2px; }
 }

@@ -44,7 +44,7 @@ export default async function AboutPage({ params }: LocaleParams) {
   return (
     <>
       {/* opening: statement, actions and trust points on the left, a photo collage on the right */}
-      <section className="container-page pt-24 md:pt-[104px]">
+      <section className="container-page pt-[78px] md:pt-[104px]">
         <nav aria-label="Breadcrumb" className="text-[11px] font-bold tracking-[0.16em] uppercase">
           <ol className="flex items-center gap-2 text-ink/50">
             <li>
@@ -65,7 +65,7 @@ export default async function AboutPage({ params }: LocaleParams) {
               <span className="text-brand">{t('titleB')}</span>
             </h1>
             <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-text">{t('intro')}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="m-actions mt-6 flex flex-wrap gap-3">
               <Link href="/contact" className="btn">
                 {common('requestQuote')}
               </Link>
@@ -87,7 +87,7 @@ export default async function AboutPage({ params }: LocaleParams) {
           <div className="mx-auto grid aspect-[1/1] w-full max-w-md grid-cols-2 grid-rows-2 gap-3 sm:aspect-[6/5] lg:max-w-none">
             <div className="relative row-span-2 overflow-hidden rounded-[24px] border-[1.5px] border-ink bg-soft">
               <Image src={HERO_IMAGES[0]} alt="" fill priority sizes="(min-width: 1024px) 22vw, 46vw" className="photo-multiply object-contain p-5" />
-              <span className="absolute bottom-3 left-3 rounded-xl bg-ink px-3 py-2 text-white">
+              <span className="absolute bottom-3 left-3 rounded-xl max-md:right-3 bg-ink px-3 py-2 text-white">
                 <span className="block text-[9.5px] font-bold tracking-[0.2em] text-brand uppercase">{t('est')}</span>
                 <span className="block text-xs font-bold">{t('place')}</span>
               </span>
@@ -101,7 +101,7 @@ export default async function AboutPage({ params }: LocaleParams) {
               </div>
               <div className="flex flex-col justify-end rounded-[20px] bg-brand p-3 text-white">
                 <span className="display text-[clamp(28px,2.8vw,40px)] leading-none">{years}+</span>
-                <span className="mt-1 text-[10px] leading-tight font-bold tracking-[0.12em] uppercase">{t('yearsLabel')}</span>
+                <span className="mt-1 text-[10px] leading-tight font-bold tracking-[0.12em] uppercase max-md:text-[8px] max-md:tracking-normal">{t('yearsLabel')}</span>
               </div>
             </div>
           </div>
@@ -125,13 +125,13 @@ export default async function AboutPage({ params }: LocaleParams) {
       <section className="container-page py-8">
         <p className="eyebrow">{t('storyEyebrow')}</p>
         <h2 className="display mt-3 text-[clamp(28px,3.4vw,46px)] text-ink">{t('storyTitle')}</h2>
-        <ol className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <ol className="m-steps mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
           {story.map((s, i) => (
             <li key={s.title} className="relative">
               {i < story.length - 1 && (
                 <span aria-hidden className="absolute top-[17px] right-[-24px] left-[48px] hidden h-[2px] bg-brand/70 md:block" />
               )}
-              <span className="relative grid h-9 w-9 place-items-center rounded-full border-2 border-brand bg-white font-[family-name:var(--font-display)] text-lg text-brand">
+              <span className="m-num relative grid h-9 w-9 place-items-center rounded-full border-2 border-brand bg-white font-[family-name:var(--font-display)] text-lg text-brand">
                 {i + 1}
               </span>
               <h3 className="display mt-3 text-2xl leading-none text-ink">{s.title}</h3>
@@ -146,7 +146,7 @@ export default async function AboutPage({ params }: LocaleParams) {
         <div className="container-page">
           <p className="eyebrow">{t('valuesEyebrow')}</p>
           <h2 className="display mt-3 text-[clamp(28px,3.4vw,46px)]">{t('valuesTitle')}</h2>
-          <div className="mt-7 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+          <div className="m-list m-list-dark mt-7 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
             {values.map((v) => (
               <div key={v.title} className="rounded-[20px] border-[1.5px] border-white/25 p-5">
                 <h3 className="display text-2xl">{v.title}</h3>
@@ -162,7 +162,7 @@ export default async function AboutPage({ params }: LocaleParams) {
         <div>
           <p className="eyebrow">{t('partnersEyebrow')}</p>
           <h2 className="display mt-3 text-[clamp(28px,3.2vw,44px)] text-ink">{t('partnersTitle')}</h2>
-          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <ul className="m-list mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {partners.map((p) => (
               <li key={p.title} className="rounded-[18px] border-[1.5px] border-ink bg-white p-4">
                 <p className="text-sm font-bold text-ink">{p.title}</p>

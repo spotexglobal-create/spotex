@@ -40,7 +40,7 @@ export async function HomeCta() {
     <section className="container-page py-14 md:py-20">
       <div className="grid grid-cols-1 overflow-hidden rounded-[32px] border-[1.5px] border-line bg-soft lg:grid-cols-[1.15fr_1fr]">
         {/* pitch */}
-        <div className="flex flex-col justify-center p-8 md:px-12 md:py-14">
+        <div className="flex flex-col justify-center p-8 max-md:p-6 md:px-12 md:py-14">
           <p className="eyebrow">{t('HomeCta.eyebrow')}</p>
           <h2 className="display mt-4 text-[clamp(48px,5.6vw,92px)] text-ink">
             {t('HomeCta.titleA')}
@@ -48,7 +48,7 @@ export async function HomeCta() {
             <span className="text-brand">{t('HomeCta.titleB')}</span>
           </h2>
           <p className="mt-4 max-w-md text-base leading-relaxed">{t('HomeCta.text')}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="m-actions mt-6 flex flex-wrap gap-3">
             <Link href="/contact" className="btn">
               {t('Common.requestQuote')}
             </Link>
@@ -59,7 +59,7 @@ export async function HomeCta() {
         </div>
 
         {/* steps + direct contact */}
-        <div className="flex flex-col gap-7 bg-ink p-8 text-white md:px-12 md:py-14">
+        <div className="flex flex-col gap-7 bg-ink p-8 max-md:p-6 text-white md:px-12 md:py-14">
           <div>
             <p className="text-xs font-bold tracking-[0.24em] text-brand uppercase">{t('Film.custom.stepsTitle')}</p>
             <ol className="mt-3">

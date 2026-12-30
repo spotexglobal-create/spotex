@@ -164,6 +164,9 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
       gsap.set(q('.sl-copy, .sl-meta, .sl-plat, .sl-mdet, .sl-shadow'), { autoAlpha: 0 });
       // the logo builds itself on load in CSS (spotlight.css → sl-letter), so it shows before this script runs
 
+      // a blur that changes while scrolling is redrawn every frame: too heavy for phones
+      const blur = (px: number) => (isNarrow() ? {} : { filter: `blur(${px}px)` });
+
       // scroll film: letters fly apart, the set appears, then one product per step
       const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
       // fromTo (not to): the load intro may still be running when this is recorded
@@ -194,8 +197,8 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
         // the product drops in from above and lands on the turntable
         tl.fromTo(
           imgs[i],
-          { opacity: 1, y: () => -window.innerHeight * 1.15, rotate: -9, scale: 0.92, filter: 'blur(6px)' },
-          { opacity: 1, y: 0, rotate: 0, scale: 1, filter: 'blur(0px)', duration: 0.5, ease: 'power3.out' },
+          { opacity: 1, y: () => -window.innerHeight * 1.15, rotate: -9, scale: 0.92, ...blur(6) },
+          { opacity: 1, y: 0, rotate: 0, scale: 1, ...blur(0), duration: 0.5, ease: 'power3.out' },
           t - 0.1,
         )
           // landing: the contact shadow squashes as the product touches down
@@ -215,13 +218,13 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
           // forced a fresh layout for every tween while the page was starting up
           tl.fromTo(q(`[data-co^="${i}-"]`), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.12, immediateRender: false }, out).fromTo(
             imgs[i],
-            { opacity: 1, y: 0, rotate: 0, scale: 1, filter: 'blur(0px)' },
+            { opacity: 1, y: 0, rotate: 0, scale: 1, ...blur(0) },
             {
               opacity: 0,
               y: () => window.innerHeight * 0.35,
               rotate: 7,
               scale: 0.9,
-              filter: 'blur(8px)',
+              ...blur(8),
               duration: 0.35,
               ease: 'power3.in',
               immediateRender: false,
@@ -246,7 +249,7 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
         trigger: el,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: isNarrow() ? 0.35 : 0.8,
+        scrub: isNarrow() ? 0.6 : 0.8,
         animation: tl,
         invalidateOnRefresh: true,
         onUpdate: (self) => sync(self.progress),

@@ -99,8 +99,24 @@ export function CatalogueExplorer({
 
   return (
     <section className="container-page pb-12">
+      {/* phones: every category one tap away, in a row to swipe */}
+      <nav aria-label={t('categoryLabel')} className="m-rail mb-3 [--rail:auto] md:hidden" data-lenis-prevent-horizontal>
+        {categories.map((c) => (
+          <Link
+            key={c.slug}
+            href={{ pathname: '/products/[category]', params: { category: c.slug } }}
+            aria-current={c.slug === current ? 'page' : undefined}
+            className={`rounded-full border-[1.5px] px-4 py-2.5 text-[13px] font-bold whitespace-nowrap ${
+              c.slug === current ? 'border-ink bg-ink text-white' : 'border-ink/25 bg-white text-ink'
+            }`}
+          >
+            {c.name}
+          </Link>
+        ))}
+      </nav>
+
       {/* toolbar: search · category · sort · count */}
-      <div className="flex flex-col gap-3 rounded-[22px] border-[1.5px] border-ink/30 bg-white p-3 md:flex-row md:items-center">
+      <div className="flex flex-col gap-3 rounded-[22px] border-[1.5px] border-ink/30 bg-white p-3 max-md:rounded-none max-md:border-0 max-md:p-0 md:flex-row md:items-center">
         <label className="relative flex-1">
           <span className="sr-only">{t('searchLabel')}</span>
           <svg viewBox="0 0 24 24" aria-hidden className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 fill-none stroke-ink/50 stroke-2">
@@ -128,14 +144,14 @@ export function CatalogueExplorer({
             </button>
           )}
           <Dropdown
-            className="min-w-56"
+            className="min-w-56 max-md:hidden"
             label={t('categoryLabel')}
             value={current}
             options={categories.map((c) => ({ value: c.slug, label: c.name, hint: c.count }))}
             onChange={(v) => router.push({ pathname: '/products/[category]', params: { category: v as CategorySlug } })}
           />
           <Dropdown
-            className="min-w-48"
+            className="min-w-48 max-md:min-w-0 max-md:flex-1"
             label={t('sortLabel')}
             prefix={`${t('sortLabel')}:`}
             value={sort}
@@ -145,13 +161,13 @@ export function CatalogueExplorer({
             ]}
             onChange={(v) => setSort(v as 'default' | 'code')}
           />
-          <span className="rounded-full bg-ink px-4 py-2.5 text-xs font-bold tracking-[0.12em] text-white uppercase" aria-live="polite">
+          <span className="rounded-full bg-ink px-4 py-2.5 text-xs font-bold max-md:bg-soft max-md:text-ink tracking-[0.12em] text-white uppercase" aria-live="polite">
             {common('products', { count: results.length })}
           </span>
         </div>
       </div>
 
-      <div className={`mt-8 grid grid-cols-1 gap-8 ${facets.length ? 'lg:grid-cols-[250px_1fr]' : ''}`}>
+      <div className={`mt-8 grid grid-cols-1 gap-8 max-md:mt-5 max-md:gap-5 ${facets.length ? 'lg:grid-cols-[250px_1fr]' : ''}`}>
         {/* sidebar filters */}
         {facets.length > 0 && (
           <aside className={`${panelOpen ? 'block' : 'hidden'} lg:block`} aria-label={t('filters')}>
@@ -232,7 +248,7 @@ export function CatalogueExplorer({
                   </div>
                   <div className="flex flex-1 flex-col gap-0.5 px-3.5 py-3">
                     <span className="text-[10.5px] font-extrabold tracking-[0.16em] text-brand">{p.code}</span>
-                    <span className="display text-xl leading-tight text-ink">{p.name}</span>
+                    <span className="display text-xl leading-tight text-ink max-md:line-clamp-3 max-md:text-[17px]">{p.name}</span>
                     <span className="line-clamp-2 text-[11.5px] leading-snug text-ink/85">{p.summary}</span>
                   </div>
                 </Link>

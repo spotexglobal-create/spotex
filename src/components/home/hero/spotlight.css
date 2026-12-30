@@ -142,7 +142,7 @@
 
 /* scroll length: one screen per step; phones scroll through the same scene in about half the finger travel */
 .spotlight { height: calc(100vh * var(--steps, 7)); }
-@media (max-width: 800px) { .spotlight { height: calc(100vh * var(--steps, 7) * .55); } }
+@media (max-width: 800px) { .spotlight { height: calc(100vh * var(--steps, 7) * .38); } }
 
 /* phones: the opening screen fills more of the phone (bigger logo, clearer lines, facts as pills) */
 @media (max-width: 800px) {
@@ -165,3 +165,25 @@
 @media (max-width: 380px) {
   .sl-copy .btn { padding: 10px 12px; letter-spacing: .06em; }
 }
+
+/* ===== phones: big headline, equal buttons, larger product, everything above the 64px bottom bar ===== */
+@media (max-width: 1023px) { .sl-copy, .sl-meta { bottom: max(7vh, 84px); } .sl-cue { bottom: 80px; } }
+@media (max-width: 800px) {
+  .sl-copy { top: 68px; bottom: auto; }
+  .sl-copy h1 { font-size: clamp(36px, 11.6vw, 52px); }
+  .sl-copy .row { display: grid; grid-template-columns: 1fr 1fr; margin-top: 12px; }
+  .sl-copy .btn { min-width: 0; padding: 11px 8px; letter-spacing: .05em; }
+  .sl-mdet { top: 222px; }
+  .sl-mdet span:nth-child(n + 3) { display: none; }
+  .sl-meta { bottom: 74px; }
+  .sl-meta .count, .sl-meta .code { display: inline-block; margin: 0 5px; }
+  .sl-meta .name { margin: 2px 0 8px; }
+  .sl-track { margin-top: 8px; }
+  .sl-prod { height: clamp(130px, calc(100vh - 500px), 44vh); bottom: 234px; }
+}
+@media (max-width: 800px) and (max-height: 700px) {
+  .sl-copy h1 { font-size: 34px; }
+  .sl-mdet { display: none; }
+  .sl-prod { height: clamp(130px, calc(100vh - 430px), 44vh); }
+}
+@media (max-width: 800px) and (max-height: 700px) { .sl-cue { display: none; } }

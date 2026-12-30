@@ -57,20 +57,20 @@ export default async function BlogPage({ params }: LocaleParams) {
             <Link
               key={p.slug}
               href={{ pathname: '/blog/[slug]', params: { slug: p.slug } }}
-              className="group flex flex-col overflow-hidden rounded-[18px] border-[1.5px] border-ink bg-white transition-transform hover:-translate-y-1"
+              className="group flex flex-col max-sm:flex-row overflow-hidden rounded-[18px] border-[1.5px] border-ink bg-white transition-transform hover:-translate-y-1"
             >
-              <span className="relative block aspect-[4/3] bg-soft">
-                <Image src={p.cover} alt="" fill sizes="(min-width: 1024px) 23vw, (min-width: 640px) 45vw, 100vw" className="photo-multiply object-contain p-4 transition-transform duration-700 group-hover:scale-[1.05]" />
+              <span className="relative block aspect-[4/3] bg-soft max-sm:aspect-auto max-sm:w-[34%] max-sm:flex-none">
+                <Image src={p.cover} alt="" fill sizes="(min-width: 1024px) 23vw, (min-width: 640px) 45vw, 100vw" className="photo-multiply object-contain p-4 max-sm:p-2 transition-transform duration-700 group-hover:scale-[1.05]" />
               </span>
-              <span className="flex flex-1 flex-col p-4">
+              <span className="flex min-w-0 flex-1 flex-col p-4">
                 <span className="text-[10.5px] font-bold tracking-[0.16em] text-brand uppercase">
                   {t(`topics.${p.topic}`)} · {t('minRead', { n: p.minutes })}
                 </span>
                 <span className="display mt-2 block text-lg leading-tight text-ink">{p.title}</span>
-                <span className="mt-2 line-clamp-3 block text-[13px] leading-relaxed text-ink/85">{p.excerpt}</span>
+                <span className="mt-2 line-clamp-3 block text-[13px] max-sm:hidden leading-relaxed text-ink/85">{p.excerpt}</span>
                 <span className="mt-auto flex items-center justify-between pt-4 text-xs">
                   <span className="text-ink/50">{date(p.date)}</span>
-                  <span className="font-bold text-brand">{t('readMore')} →</span>
+                  <span className="font-bold text-brand max-sm:whitespace-nowrap">{t('readMore')} →</span>
                 </span>
               </span>
             </Link>

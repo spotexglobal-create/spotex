@@ -56,9 +56,9 @@ export function CategoryBrowser({
     sort === 'most' ? [...filtered].sort((a, b) => b.count - a.count) : sort === 'name' ? [...filtered].sort((a, b) => a.name.localeCompare(b.name)) : filtered;
 
   return (
-    <section className="container-page pt-4 pb-12">
+    <section className="container-page pt-4 pb-12 max-md:pt-0">
       {/* toolbar */}
-      <div className="flex flex-col gap-3 rounded-[22px] border-[1.5px] border-ink/30 bg-white p-3 md:flex-row md:items-center">
+      <div className="flex flex-col gap-3 rounded-[22px] border-[1.5px] border-ink/30 bg-white p-3 max-md:rounded-none max-md:border-0 max-md:p-0 md:flex-row md:items-center">
         <label className="relative w-full md:flex-1">
           <span className="sr-only">{t('searchLabel')}</span>
           <svg viewBox="0 0 24 24" aria-hidden className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 fill-none stroke-ink/50 stroke-2">
@@ -74,7 +74,7 @@ export function CategoryBrowser({
           />
         </label>
         <Dropdown
-          className="md:w-64 md:flex-none"
+          className="max-md:hidden md:w-64 md:flex-none"
           label={t('categoryLabel')}
           value=""
           options={[
@@ -129,20 +129,25 @@ export function CategoryBrowser({
       )}
 
       {/* categories */}
-      <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
-        {shown.map((c) => (
+      <div className="mt-6 grid grid-cols-2 gap-3 max-md:mt-4 md:gap-4">
+        {shown.map((c, i) => {
+          // phones: the first category is a wide card, the others are tiles two by two (a last one on its own is wide too)
+          const tile = i > 0 && !(i === shown.length - 1 && shown.length % 2 === 0);
+          return (
           <Link
             key={c.slug}
             href={{ pathname: '/products/[category]', params: { category: c.slug } }}
-            className="group grid min-h-[150px] grid-cols-[minmax(0,1fr)_36%] overflow-hidden sm:min-h-[170px] sm:grid-cols-[minmax(0,1fr)_40%] rounded-[20px] border-[1.5px] border-ink bg-white transition-[border-color,box-shadow] duration-300 hover:border-brand hover:shadow-[0_18px_40px_rgba(0,0,0,.08)]"
+            className={`group grid min-h-[150px] grid-cols-[minmax(0,1fr)_36%] overflow-hidden sm:min-h-[170px] sm:grid-cols-[minmax(0,1fr)_40%] rounded-[20px] border-[1.5px] border-ink bg-white transition-[border-color,box-shadow] duration-300 hover:border-brand hover:shadow-[0_18px_40px_rgba(0,0,0,.08)] ${
+              tile ? 'max-md:flex max-md:min-h-0 max-md:flex-col-reverse max-md:justify-end' : 'max-md:col-span-2'
+            }`}
           >
-            <span className="flex min-w-0 flex-col justify-between gap-3 p-4 sm:p-5">
+            <span className="flex min-w-0 flex-col justify-between gap-3 p-4 max-md:flex-1 max-md:p-3.5 sm:p-5">
               <span>
                 <span className="display block text-[clamp(22px,6.5vw,28px)] leading-[0.95] break-words text-ink lg:text-[clamp(24px,2.2vw,32px)]">{c.name}</span>
-                <span className="mt-2 line-clamp-2 block text-[13px] leading-relaxed text-ink/85">{c.intro}</span>
+                <span className={`${tile ? 'max-md:!hidden' : ''} mt-2 line-clamp-2 block text-[13px] leading-relaxed text-ink/85 max-md:[display:-webkit-box] max-md:line-clamp-3`}>{c.intro}</span>
               </span>
               <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                <span className="rounded-full border-[1.5px] border-ink/30 px-3 py-1 text-[10.5px] font-bold tracking-[0.12em] text-ink uppercase">
+                <span className={`${c.count ? '' : 'max-md:hidden'} rounded-full border-[1.5px] border-ink/30 px-3 py-1 text-[10.5px] font-bold tracking-[0.12em] text-ink uppercase`}>
                   {common('products', { count: c.count })}
                 </span>
                 <span className="text-xs font-bold tracking-[0.12em] text-brand uppercase">
@@ -150,7 +155,7 @@ export function CategoryBrowser({
                 </span>
               </span>
             </span>
-            <span className="relative bg-soft">
+            <span className={`relative bg-soft ${tile ? 'max-md:h-[130px]' : ''}`}>
               {c.cover && (
                 <Image
                   src={c.cover}
@@ -162,7 +167,8 @@ export function CategoryBrowser({
               )}
             </span>
           </Link>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

@@ -95,7 +95,7 @@ export default async function CategoryPage({ params }: Props) {
           }))}
         />
       )}
-      <section className="container-page pb-14">
+      <section className="container-page pb-14 max-lg:hidden">
         <ContactActions />
       </section>
     </>

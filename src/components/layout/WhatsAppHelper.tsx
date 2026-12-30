@@ -9,7 +9,7 @@ const SEEN = 'spx-wa-note';
 /**
  * Floating WhatsApp helper in the bottom-right corner: a cartoon WhatsApp bubble that waves its hand.
  * A short label sits next to it ("Need help? Chat with us"); closing it keeps it closed for the rest
- * of the visit.
+ * of the visit. Wide screens only: phones have WhatsApp in the bottom bar (MobileTabBar).
  */
 export function WhatsAppHelper({ number }: { number: string }) {
   const t = useTranslations('WhatsApp');
@@ -27,7 +27,7 @@ export function WhatsAppHelper({ number }: { number: string }) {
   const href = whatsappLink(t('prefill'), number);
 
   return (
-    <div className="wa-helper fixed right-4 bottom-4 z-[60] flex items-end gap-2 sm:right-6 sm:bottom-6">
+    <div className="wa-helper max-lg:hidden fixed right-4 bottom-4 z-[60] flex items-end gap-2 sm:right-6 sm:bottom-6">
       {note && (
         <div className="wa-note relative mb-3 w-[200px] rounded-2xl sm:w-[220px] border-[1.5px] border-ink bg-white p-3.5 pr-8 shadow-[0_14px_34px_rgba(0,0,0,.16)]">
           <button

@@ -59,7 +59,7 @@ export default async function FactoryPage({ params }: LocaleParams) {
   return (
     <>
       {/* opening with the key numbers */}
-      <section className="pt-24 pb-6 md:pt-[104px]">
+      <section className="pt-[78px] pb-6 md:pt-[104px]">
         <div className="container-page">
           <nav aria-label="Breadcrumb" className="text-[11px] font-bold tracking-[0.16em] uppercase">
             <ol className="flex items-center gap-2 text-ink/50">
@@ -106,12 +106,12 @@ export default async function FactoryPage({ params }: LocaleParams) {
       </section>
 
       {/* production in four phases */}
-      <section className="container-page py-12 md:py-14">
+      <section className="container-page py-12 max-md:py-9 md:py-14">
         <div className="max-w-2xl">
           <p className="eyebrow">{t('phasesEyebrow')}</p>
           <h2 className="display mt-3 text-[clamp(28px,3.4vw,46px)] text-ink">{t('phasesTitle')}</h2>
         </div>
-        <ol className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:gap-4">
+        <ol className="m-rail mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:gap-4" data-lenis-prevent-horizontal>
           {PHASES.map((keys, p) => (
             <li key={p} className="flex flex-col overflow-hidden rounded-[20px] border-[1.5px] border-ink bg-white">
               {/* phase heading, set apart from the departments by a red rule */}
@@ -147,7 +147,7 @@ export default async function FactoryPage({ params }: LocaleParams) {
       </section>
 
       {/* certificates */}
-      <section id="certificates" className="scroll-mt-24 border-t border-ink/10 py-12 md:py-14">
+      <section id="certificates" className="scroll-mt-24 border-t border-ink/10 py-12 max-md:py-9 md:py-14">
         <div className="container-page">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
             <div>
@@ -178,7 +178,7 @@ export default async function FactoryPage({ params }: LocaleParams) {
       </section>
 
       {/* what comes off the line */}
-      <section className="bg-soft py-12 md:py-14">
+      <section className="bg-soft py-12 max-md:py-9 md:py-14">
         <div className="container-page">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="display text-[clamp(28px,3.2vw,44px)] text-ink">{t('makeTitle')}</h2>
@@ -186,7 +186,7 @@ export default async function FactoryPage({ params }: LocaleParams) {
               {nav('products')} →
             </Link>
           </div>
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="m-rail mt-6 grid grid-cols-2 gap-3 [--rail:40%] sm:grid-cols-3 lg:grid-cols-5" data-lenis-prevent-horizontal>
             {categories.slice(0, 5).map((c) => (
               <Link
                 key={c.slug}
@@ -206,7 +206,7 @@ export default async function FactoryPage({ params }: LocaleParams) {
       </section>
 
       {/* quality */}
-      <section className="container-page grid grid-cols-1 gap-8 py-12 md:py-14 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+      <section className="container-page grid grid-cols-1 gap-8 py-12 max-md:py-9 md:py-14 lg:grid-cols-[1.3fr_1fr] lg:items-center">
         <div>
           <p className="eyebrow">{t('qualityEyebrow')}</p>
           <h2 className="display mt-3 text-[clamp(28px,3.4vw,46px)] text-ink">{t('qualityTitle')}</h2>
@@ -238,11 +238,11 @@ export default async function FactoryPage({ params }: LocaleParams) {
       </section>
 
       {/* responsibility */}
-      <section className="bg-ink py-12 text-white md:py-14">
+      <section className="bg-ink py-12 text-white max-md:py-9 md:py-14">
         <div className="container-page">
           <p className="eyebrow">{t('csrEyebrow')}</p>
           <h2 className="display mt-3 text-[clamp(28px,3.4vw,46px)]">{t('csrTitle')}</h2>
-          <ul className="mt-7 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+          <ul className="m-list m-list-dark mt-7 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
             {csr.map((item) => (
               <li key={item} className="flex gap-3 rounded-[18px] border border-white/15 p-5">
                 <span aria-hidden className="mt-2 h-2 w-2 flex-none rotate-45 bg-brand" />

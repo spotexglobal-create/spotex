@@ -18,7 +18,7 @@ export function PageIntro({
   compact?: boolean;
 }) {
   return (
-    <section className={`container-page ${compact ? 'pt-24 pb-6 md:pt-[104px] md:pb-8' : 'pt-28 pb-8 md:pt-32 md:pb-10'}`}>
+    <section className={`container-page ${compact ? 'pt-[78px] pb-6 md:pt-[104px] md:pb-8' : 'pt-28 pb-8 md:pt-32 md:pb-10'}`}>
       <p className="eyebrow">{eyebrow}</p>
       <h1 className={`display text-ink text-balance ${compact ? 'mt-3 text-[clamp(34px,4.6vw,64px)] leading-[0.95]' : 'mt-4 text-[clamp(48px,8vw,120px)]'}`}>
         {titleA}

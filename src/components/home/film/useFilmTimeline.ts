@@ -10,36 +10,80 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 /** Chapter start times on the film timeline, in order. */
 export const CHAPTERS = [
   ['fabric', 0],
-  ['uniforms', 6.95],
-  ['custom', 11.8],
-  ['collection', 15.35],
-  ['belts', 21.2],
-  ['factory', 24.6],
-  ['export', 27.4],
+  ['uniforms', 4.7],
+  ['custom', 9.55],
+  ['collection', 13.1],
+  ['belts', 18.95],
+  ['factory', 22.35],
+  ['export', 25.15],
 ] as const;
 export type ChapterKey = (typeof CHAPTERS)[number][0];
 
-/** Extra timeline time given to the fabric close-ups; everything after the fabric scene moves by this much. */
-const DETAILS_EXTRA = 3.15;
+/** Extra timeline time given to the fabric close-ups; everything after the fabric scene moves by this much.
+ *  Made for three close-ups: one more needs DETAILS_SLOT more here and in every later start time in this file. */
+const DETAILS_EXTRA = 0.9;
 /** Where the close-ups start and how long each one stays. */
 const DETAILS_START = 1.5;
 const DETAILS_SLOT = 0.75;
 /** Extra time for the discipline line-up, and when / how long each discipline is highlighted. */
 const LINEUP_EXTRA = 3.05;
-const LINEUP_START = 8.2;
+const LINEUP_START = 5.95;
 const LINEUP_SLOT = 0.6;
 /** Extra time for the "your brand" scene (inserted at BRAND_SHIFT_AT), and when / how often a logo spot appears. */
 const BRAND_EXTRA = 1.2;
-const BRAND_SHIFT_AT = 13.55;
-const BRAND_START = 12.5;
+const BRAND_SHIFT_AT = 11.3;
+const BRAND_START = 10.25;
 const BRAND_SLOT = 0.32;
 /** Extra time for the product ring (inserted at RING_SHIFT_AT), and the stretch in which it turns. */
 const RING_EXTRA = 2.2;
-const RING_SHIFT_AT = 18.35;
-const RING_START = 15.6;
-const RING_END = 20.5;
+const RING_SHIFT_AT = 16.1;
+const RING_START = 13.35;
+const RING_END = 18.25;
 /** Share of a line-up card's height taken by its photo (the rest is the label). */
 const LINEUP_PHOTO = 0.72;
+
+/**
+ * Phones: how much scrolling (in % of the screen height) each stretch of the film takes, as [film time it ends at, scroll].
+ * No section needs more than about one screen of scrolling, and the moments with something to read get a short hold.
+ * Without belt products the black belts scene is empty, so phones pass straight through it.
+ */
+const phoneRide = (hasBelts: boolean): [end: number, scroll: number][] => [
+  [1.5, 70], // fabric comes in (while the film itself scrolls into view)
+  [3.75, 45], // its three close-ups
+  [5.9, 40], // → uniforms
+  [9, 60], // the disciplines light up
+  [10.6, 35], // → your brand
+  [11.35, 30], // hold
+  [12.6, 30], // → collection
+  [17.1, 70], // the ring turns through the products
+  [18, 25], // → belts: the bands
+  [18.95, 20], // hold
+  ...(hasBelts
+    ? ([
+        [20.2, 35], // → the belts on black
+        [20.45, 25], // hold
+      ] as [number, number][])
+    : ([[20.5, 15]] as [number, number][])),
+  [21.6, 35], // → factory
+  [23.45, 35], // numbers count up, departments pass
+  [Infinity, 35], // → export
+];
+const rideTotal = (hasBelts: boolean) => phoneRide(hasBelts).reduce((sum, [, scroll]) => sum + scroll, 0);
+/** Height of the film on phones in vh: it starts at "top 75%" and its last screen stays pinned. */
+export const phoneFilmHeight = (hasBelts: boolean) => rideTotal(hasBelts) + 25;
+
+/** Film time after `scroll` on phones. */
+function phoneFilmTime(stretches: ReturnType<typeof phoneRide>, scroll: number, duration: number) {
+  let from = 0;
+  let left = scroll;
+  for (const [end, length] of stretches) {
+    const to = Math.min(end, duration);
+    if (left <= length) return from + (to - from) * (left / length);
+    left -= length;
+    from = to;
+  }
+  return duration;
+}
 
 const isNarrow = () => window.innerWidth < 800;
 const cssPx = (name: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0;
@@ -66,12 +110,15 @@ export function useFilmTimeline(
   {
     ringCount,
     detailCount,
+    hasBelts,
     onDetail,
     onSpot,
     onProgress,
   }: {
     ringCount: number;
     detailCount: number;
+    /** There are belt products to show in the belts scene. */
+    hasBelts: boolean;
     /** Called with the fabric close-up to show while scrolling through the fabric scene. */
     onDetail: (index: number) => void;
     /** Called with the discipline card in the spotlight in the uniforms scene (-1 when none is). */
@@ -131,7 +178,7 @@ export function useFilmTimeline(
         if (!isNarrow()) return s2.style.removeProperty('--fab');
         const copy = one<HTMLElement>('.s2 .copy');
         const room = window.innerHeight - cssPx('--bot') - (copy.offsetTop + copy.offsetHeight) - 16;
-        s2.style.setProperty('--fab', `${Math.round(Math.max(140, Math.min(room, window.innerWidth * 0.74)))}px`);
+        s2.style.setProperty('--fab', `${Math.round(Math.max(140, Math.min(room, window.innerWidth * 1.45)))}px`);
       };
       sizeFabric();
 
@@ -169,21 +216,33 @@ export function useFilmTimeline(
       };
       // in the "your brand" scene the gi's photo (top 72% of its card) is moved down to the bottom of the
       // safe area and grown from its bottom edge until it reaches the header, so it fills the right side
-      // phones: the gi fills the space between the copy block and the scene counter, centred in it
-      const phoneFit = () => {
-        const b = giBox();
-        const top = once('copyBottom', () => {
+      // phones: the gi stands in the left part of the panel that lists the logo spots (.c-places, whose
+      // left padding keeps that part free), as big as the panel allows
+      const phoneFit = () =>
+        once('phoneFit', () => {
+          const b = giBox();
+          const gi = one('.gi-m');
+          const photo = one('.gi-m .ph').offsetHeight;
           const copy = one('.s4 .copy');
-          return copy.offsetTop + copy.offsetHeight + 16;
+          const panel = one('.s4 .c-places');
+          const free = parseFloat(getComputedStyle(panel).paddingLeft);
+          // the gi itself is about two thirds as wide as its photo
+          const scale = Math.min((panel.offsetHeight - 12) / photo, free / (b.w * 0.68));
+          // keeps the numbers on the gi the same size on every phone (film.css)
+          gi.style.setProperty('--pk', String(1 / scale));
+          const origin = b.h * LINEUP_PHOTO;
+          const middle = copy.offsetTop + panel.offsetTop + panel.offsetHeight / 2;
+          return {
+            scale,
+            x: copy.offsetLeft + panel.offsetLeft + free / 2 - (b.left + b.w / 2),
+            // the gi sits a little above the middle of its photo
+            y: middle - b.top - origin - (photo * 0.465 - origin) * scale,
+          };
         });
-        const bottom = window.innerHeight - px('--bot') - 10;
-        const scale = Math.min(2.1, (bottom - top) / (b.h * LINEUP_PHOTO));
-        const spare = bottom - top - b.h * LINEUP_PHOTO * scale;
-        return { scale, bottom: bottom - Math.max(0, spare) / 2 };
-      };
       const camShift = () => {
         const b = giBox();
-        const bottom = isNarrow() ? phoneFit().bottom : window.innerHeight - px('--bot') - 6;
+        if (isNarrow()) return phoneFit().y;
+        const bottom = window.innerHeight - px('--bot') - 6;
         return bottom - (b.top + b.h * LINEUP_PHOTO);
       };
       // desktop: grow to the header
@@ -192,9 +251,7 @@ export function useFilmTimeline(
         return isNarrow() ? phoneFit().scale : Math.min(2.2, (window.innerHeight - px('--bot') - px('--top') - 12) / (b.h * LINEUP_PHOTO));
       };
       const camX = () => {
-        const b = giBox();
-        // phones: centred (the spots show only small numbers there, their names are listed in the copy)
-        return isNarrow() ? window.innerWidth * 0.5 - (b.left + b.w / 2) : window.innerWidth * 0.2;
+        return isNarrow() ? phoneFit().x : window.innerWidth * 0.2;
       };
 
       /* ---- initial state ---- */
@@ -295,6 +352,16 @@ export function useFilmTimeline(
         .from(q('.s8 .head > *'), { y: 60, autoAlpha: 0, duration: 0.6, stagger: 0.1 }, 17.5)
         .from(q('.map'), { scale: 1.2, autoAlpha: 0, duration: 0.8 }, 17.5)
         .from(q('.city.origin'), { scale: 0, duration: 0.4, ease: 'back.out(3)' }, 18.0);
+      // the header is see-through on desktop: tell it when black is behind it, so the logo turns white (globals.css)
+      const page = document.documentElement;
+      // (read from the film's position on every update, so it is right in both scroll directions)
+      tl.addLabel('headerDark', 13.46).addLabel('headerLight', 17.74);
+      const markHeader = () => {
+        const at = tl.time();
+        const value = at >= tl.labels.headerDark && at < tl.labels.headerLight ? 'dark' : 'light';
+        if (page.dataset.header !== value) page.dataset.header = value;
+      };
+      tl.eventCallback('onUpdate', markHeader);
       if (isNarrow()) {
         // phones show the route board instead of the map (its cards come in by CSS), so the film ends
         // right after the heading instead of keeping the visitor scrolling while the hidden map draws
@@ -337,7 +404,7 @@ export function useFilmTimeline(
       );
 
       /* ---- discipline line-up: make room, then light up each discipline from left to right ---- */
-      tl.shiftChildren(LINEUP_EXTRA, true, 8.3);
+      tl.shiftChildren(LINEUP_EXTRA, true, 6.05);
       const cards = q('.lineup .uni-in');
       cards.forEach((_, k) => {
         tl.to(cards, {
@@ -393,17 +460,26 @@ export function useFilmTimeline(
       // chapter start times (for the scene counter) after the brand scene move with it
       const chapterAt = (at: number) => (at > BRAND_SHIFT_AT ? at - brandSaved : at);
 
+      // phones: scrolling drives the film through its own stretches (phoneRide) instead of at one even speed
+      const ride = { scroll: 0 };
+      const stretches = phoneRide(hasBelts);
+      const total = rideTotal(hasBelts);
+      const phoneFilm =
+        narrow &&
+        gsap.fromTo(ride, { scroll: 0 }, { scroll: total, ease: 'none', paused: true, onUpdate: () => void tl.time(phoneFilmTime(stretches, ride.scroll, tl.duration())) });
+      if (narrow) tl.pause();
+
       ScrollTrigger.create({
         trigger: el,
         // start while the film is still scrolling in, so there is never a blank white screen after the hero
         start: 'top 75%',
         end: 'bottom bottom',
-        // phones: Lenis already smooths the finger scroll, so a short catch-up avoids a floaty double lag
-        scrub: narrow ? 0.4 : 1,
-        animation: tl,
-        invalidateOnRefresh: true,
+        // phones: the page follows the finger directly, the scenes glide after it
+        scrub: narrow ? 0.6 : 1,
+        animation: phoneFilm || tl,
+        invalidateOnRefresh: !narrow,
         onUpdate: (self) => {
-          const t = self.progress * tl.duration();
+          const t = narrow ? phoneFilmTime(stretches, self.progress * total, tl.duration()) : self.progress * tl.duration();
           let chapter: ChapterKey = 'fabric';
           for (const [key, at] of CHAPTERS) if (t >= chapterAt(at) - 0.3) chapter = key;
           onProgress(self.progress, chapter);
@@ -414,12 +490,20 @@ export function useFilmTimeline(
       // every "from" state is re-applied and nothing shows up before its scene
       const onRefreshInit = () => {
         cache.clear();
+        // desktop: ScrollTrigger does this itself (invalidateOnRefresh)
+        if (narrow) {
+          const at = tl.time();
+          tl.render(-0.01, true, true);
+          tl.invalidate();
+          tl.time(at, true);
+        }
         sizeRing();
         sizeFabric();
       };
       const onRefresh = () => {
         const p = tl.progress();
         tl.progress(1, true).progress(0, true).progress(p, true);
+        markHeader();
       };
       ScrollTrigger.addEventListener('refreshInit', onRefreshInit);
       ScrollTrigger.addEventListener('refresh', onRefresh);
@@ -428,8 +512,9 @@ export function useFilmTimeline(
       return () => {
         ScrollTrigger.removeEventListener('refreshInit', onRefreshInit);
         ScrollTrigger.removeEventListener('refresh', onRefresh);
+        page.removeAttribute('data-header');
       };
     },
-    { scope: root, dependencies: [near, ringCount, detailCount, onDetail, onSpot] },
+    { scope: root, dependencies: [near, ringCount, detailCount, hasBelts, onDetail, onSpot] },
   );
 }

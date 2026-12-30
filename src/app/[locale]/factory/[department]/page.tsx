@@ -43,7 +43,7 @@ export default async function DepartmentPage({ params }: Props) {
 
   return (
     <>
-      <section className="container-page pt-24 md:pt-[104px]">
+      <section className="container-page pt-[78px] md:pt-[104px]">
         <nav aria-label="Breadcrumb" className="text-[11px] font-bold tracking-[0.16em] uppercase">
           <ol className="flex flex-wrap items-center gap-2 text-ink/50">
             <li>
@@ -67,7 +67,7 @@ export default async function DepartmentPage({ params }: Props) {
             <h1 className="display text-[clamp(32px,4vw,56px)] leading-[0.95] text-ink">{t(`${department}.name`)}</h1>
             <p className="mt-4 max-w-xl text-[15px] leading-relaxed">{t(`${department}.lead`)}</p>
 
-            <ul className="mt-5 space-y-2">
+            <ul className="m-list mt-5 space-y-2 max-md:space-y-0">
               {points.map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5 rounded-xl border-[1.5px] border-ink/25 bg-white px-3.5 py-2.5 text-[14px] font-semibold text-ink">
                   <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full bg-brand text-white">
@@ -95,7 +95,7 @@ export default async function DepartmentPage({ params }: Props) {
       {/* where this step sits in production */}
       <section className="container-page py-10 md:py-12">
         <h2 className="text-[11px] font-bold tracking-[0.2em] text-ink uppercase">{factory('allDepartments')}</h2>
-        <ol className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+        <ol className="mt-4 grid grid-cols-2 gap-2 max-md:flex max-md:flex-wrap sm:grid-cols-3 lg:grid-cols-5">
           {DEPARTMENTS.map((d, i) => {
             const current = d.key === department;
             return (
@@ -116,7 +116,7 @@ export default async function DepartmentPage({ params }: Props) {
         </ol>
 
         {/* previous / next step */}
-        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="mt-6 grid grid-cols-2 gap-3">
           {prev ? (
             <Link
               href={{ pathname: '/factory/[department]', params: { department: prev.key } }}

@@ -34,8 +34,8 @@ export async function Footer() {
       >
         Spotex
       </p>
-      <div className="container-page pt-12 pb-6">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[1.35fr_0.9fr_1.4fr_1.45fr] md:gap-x-10">
+      <div className="container-page pt-12 pb-6 max-lg:pt-9 max-lg:pb-[84px]">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 max-md:gap-y-7 md:grid-cols-[1.35fr_0.9fr_1.4fr_1.45fr] md:gap-x-10">
           <div className="col-span-2 md:col-span-1">
             <Image src={SITE.logoLight} alt={SITE.name} width={180} height={50} className="h-12 w-auto" />
             <p className="mt-4 max-w-xs leading-6 text-white/70">{t('Footer.tagline')}</p>
@@ -106,7 +106,7 @@ export async function Footer() {
           </address>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs text-white/50">
+        <div className="mt-10 flex flex-wrap items-center justify-between max-md:mt-7 gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs text-white/50">
           <p>
             © {year} {SITE.name}. {t('Footer.rights')}
           </p>

@@ -3,12 +3,13 @@ import type { CSSProperties } from 'react';
 /**
  * Close-ups shown one by one in the Fabric scene's detail card. Each one is either its own
  * HD photo (`src`) or a tile cut from the composite detail photo (`tile`, pixels of that photo).
+ * Adding or removing one changes the film: each takes DETAILS_SLOT, see useFilmTimeline.
  * Names live in messages → Film.fabric.details.<key>.
  */
 const COMPOSITE = { src: '/products/details/si-jju-1001-details.webp', w: 1672, h: 941 };
 
 type Tile = { x: number; y: number; w: number; h: number };
-export type FabricDetail = { key: 'label' | 'embroidery' | 'fabric' | 'belt' | 'drawstring' | 'pants' } & (
+export type FabricDetail = { key: 'label' | 'embroidery' | 'fabric' } & (
   | { src: string; tile?: never }
   | { tile: Tile; src?: never }
 );
@@ -17,9 +18,6 @@ export const FABRIC_DETAILS: FabricDetail[] = [
   { key: 'label', src: '/products/details/collar-label.webp' },
   { key: 'embroidery', src: '/products/details/chest-embroidery.webp' },
   { key: 'fabric', tile: { x: 1160, y: 15, w: 498, h: 293 } },
-  { key: 'belt', tile: { x: 1160, y: 322, w: 498, h: 308 } },
-  { key: 'drawstring', tile: { x: 668, y: 643, w: 477, h: 281 } },
-  { key: 'pants', tile: { x: 1160, y: 643, w: 498, h: 281 } },
 ];
 
 /**

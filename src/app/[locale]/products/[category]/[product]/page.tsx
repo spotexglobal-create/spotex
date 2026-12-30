@@ -83,7 +83,7 @@ export default async function ProductPage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="container-page pt-24 pb-12 md:pt-[104px]">
+      <section className="container-page pt-[78px] pb-12 md:pt-[104px]">
         {/* breadcrumbs */}
         <nav aria-label="Breadcrumb" className="text-[11px] font-bold tracking-[0.16em] uppercase">
           <ol className="flex flex-wrap items-center gap-2 text-ink/50">
@@ -111,7 +111,7 @@ export default async function ProductPage({ params }: Props) {
           </ol>
         </nav>
 
-        <div className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
+        <div className="mt-5 grid grid-cols-1 gap-8 max-md:mt-3 max-md:gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
           {/* photos stay in view while the details scroll */}
           <div className="mx-auto w-full max-w-md lg:sticky lg:top-24 lg:max-w-none lg:self-start">
             <ProductGallery
@@ -155,7 +155,7 @@ export default async function ProductPage({ params }: Props) {
             ) : null}
 
             {/* actions: quote first, sample second, WhatsApp as a round icon button */}
-            <div className="mt-5 flex flex-wrap items-center gap-2.5 [&_.btn]:px-5 [&_.btn]:py-2.5 [&_.btn]:text-[11px]">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 max-lg:hidden [&_.btn]:px-5 [&_.btn]:py-2.5 [&_.btn]:text-[11px]">
               <Link href={{ pathname: '/contact', query: { product: product.code } }} className="btn">
                 {common('requestQuote')}
               </Link>
@@ -247,19 +247,42 @@ export default async function ProductPage({ params }: Props) {
 
       {related.length > 0 && (
         <section className="container-page pb-14">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3 max-md:mb-3">
             <h2 className="display text-2xl text-ink md:text-3xl">{t('related')}</h2>
             <Link href={{ pathname: '/products/[category]', params: { category: product.category } }} className="text-xs font-bold tracking-[0.14em] text-brand uppercase hover:underline">
               {t('viewRange', { name: categoryName })} →
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="m-rail grid grid-cols-2 gap-3 [--rail:44%] sm:grid-cols-3 lg:grid-cols-5" data-lenis-prevent-horizontal>
             {related.map((p) => (
               <ProductCard key={p.slug} product={p} text={text} />
             ))}
           </div>
         </section>
       )}
+
+      {/* phones and tablets: the order buttons stay at hand at the bottom, in place of the tab bar */}
+      <div className="m-bar">
+        <div className="container-page mx-auto flex h-full max-w-[640px] items-center gap-2 [&_.btn]:min-w-0 [&_.btn]:flex-1 [&_.btn]:px-2 [&_.btn]:h-11 [&_.btn]:py-1 [&_.btn]:text-[11px] [&_.btn]:leading-tight [&_.btn]:tracking-[0.03em]">
+          <Link href={{ pathname: '/contact', query: { product: product.code, sample: '1' } }} className="btn btn-ghost">
+            {common('requestSample')}
+          </Link>
+          <Link href={{ pathname: '/contact', query: { product: product.code } }} className="btn">
+            {common('requestQuote')}
+          </Link>
+          <a
+            href={whatsappLink(t('whatsappText', { code: product.code, name }), site.whatsapp)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={common('whatsapp')}
+            className="grid h-11 w-11 flex-none place-items-center rounded-full bg-[#25d366] text-white"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden className="h-6 w-6 fill-current">
+              <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm4.6 12.6c-.2.6-1.1 1.1-1.6 1.2-.4 0-.9.1-2.9-.7-2.4-1-4-3.4-4.1-3.6-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.6-.1 1.2Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
     </>
   );
 }

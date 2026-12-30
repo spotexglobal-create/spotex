@@ -7,6 +7,7 @@ import { bebas, montserrat } from '@/app/fonts';
 import { MetaPixel } from '@/components/analytics/MetaPixel';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { MobileTabBar } from '@/components/layout/MobileTabBar';
 import { WhatsAppHelper } from '@/components/layout/WhatsAppHelper';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { routing } from '@/i18n/routing';
@@ -63,6 +64,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
             <Footer />
           </SmoothScroll>
           <WhatsAppHelper number={site.whatsapp} />
+          <MobileTabBar whatsapp={site.whatsapp} />
         </NextIntlClientProvider>
         <Analytics />
         <MetaPixel />

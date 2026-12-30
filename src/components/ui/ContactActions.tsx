@@ -8,7 +8,7 @@ export async function ContactActions({ whatsappText, className = '' }: { whatsap
   const t = await getTranslations('Common');
   const site = await getSite();
   return (
-    <div className={`flex flex-wrap gap-3 ${className}`}>
+    <div className={`m-actions flex flex-wrap gap-3 ${className}`}>
       <Link href="/contact" className="btn">
         {t('requestQuote')}
       </Link>

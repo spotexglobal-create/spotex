@@ -58,7 +58,7 @@ export function ContactForms({
             role="tab"
             aria-selected={tab === k}
             onClick={() => setTab(k)}
-            className={`rounded-xl px-4 py-3 text-xs font-bold tracking-[0.1em] uppercase transition-colors ${
+            className={`rounded-xl px-4 py-3 text-xs font-bold tracking-[0.1em] uppercase max-md:px-1 max-md:text-[11px] max-md:tracking-[0.02em] transition-colors ${
               tab === k ? 'bg-ink text-white' : 'text-ink/70 hover:bg-soft hover:text-ink'
             }`}
           >
@@ -199,7 +199,7 @@ export function ContactForms({
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
           <p className="text-xs text-ink/70">{t('privacy')}</p>
-          <button type="submit" disabled={pending} className="btn disabled:opacity-60">
+          <button type="submit" disabled={pending} className="btn disabled:opacity-60 max-md:w-full">
             {pending ? t('sending') : t(tab === 'quote' ? 'sendQuote' : 'sendMessage')}
           </button>
         </div>

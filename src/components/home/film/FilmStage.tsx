@@ -3,13 +3,14 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useCallback, useRef, useState } from 'react';
+import { Live, useLiveValue } from '@/lib/live-value';
 import { ProductQuickView, type QuickViewProduct } from '@/components/catalog/ProductQuickView';
 import { Link } from '@/i18n/navigation';
 import type { CategorySlug } from '@/lib/catalog/types';
 import { MAP_H, MAP_W, type ExportMapData } from './export-map';
 import { FabricInspector } from './FabricInspector';
 import { FABRIC_DETAILS } from './fabric-details';
-import { CHAPTERS, useFilmTimeline, type ChapterKey } from './useFilmTimeline';
+import { CHAPTERS, phoneFilmHeight, useFilmTimeline, type ChapterKey } from './useFilmTimeline';
 import './film.css';
 
 export interface FilmProduct {
@@ -54,11 +55,12 @@ export function FilmStage({ data }: { data: FilmData }) {
   const root = useRef<HTMLElement>(null);
   const hudBar = useRef<HTMLElement>(null);
   const hud = useRef<HTMLDivElement>(null);
-  const [chapter, setChapter] = useState<ChapterKey>('fabric');
+  // these three change while scrolling: live values, so a change never re-renders the whole film (it made phones stutter)
+  const chapter = useLiveValue<ChapterKey>('fabric');
   // which fabric close-up the inspector shows (moved by scrolling, or picked by the visitor)
-  const [detail, setDetail] = useState(0);
+  const detail = useLiveValue(0);
   // which discipline card is in the spotlight in the uniforms scene (-1 = none)
-  const [spot, setSpot] = useState(-1);
+  const spot = useLiveValue(-1);
   // the ring card that is "picked up": hidden in the ring while its enlarged copy is shown
   const [quick, setQuick] = useState<{ product: QuickViewProduct; card: HTMLElement } | null>(null);
   const closeQuick = useCallback(() => {
@@ -71,15 +73,15 @@ export function FilmStage({ data }: { data: FilmData }) {
   const onProgress = useCallback((progress: number, current: ChapterKey) => {
     if (hudBar.current) hudBar.current.style.transform = `scaleX(${progress})`;
     hud.current?.classList.toggle('on', progress > 0 && progress < 1);
-    setChapter(current);
-  }, []);
+    chapter.set(current);
+  }, [chapter]);
 
-  useFilmTimeline(root, { ringCount: data.ring.length, detailCount: FABRIC_DETAILS.length, onDetail: setDetail, onSpot: setSpot, onProgress });
+  const hasBelts = data.belts.length > 0;
+  useFilmTimeline(root, { ringCount: data.ring.length, detailCount: FABRIC_DETAILS.length, hasBelts, onDetail: detail.set, onSpot: spot.set, onProgress });
 
   const steps = t.raw('custom.steps') as string[];
   const methods = t.raw('custom.methods') as string[];
   const ranks = t.raw('belts.ranks') as string[];
-  const chapterIndex = CHAPTERS.findIndex(([key]) => key === chapter);
   const ringSeg = 360 / data.ring.length;
   // each row repeats its first two names so the band never runs out while it slides
   const rush = (keys: readonly (typeof DEPARTMENTS_ROW_1)[number][] | readonly (typeof DEPARTMENTS_ROW_2)[number][]) =>
@@ -91,7 +93,7 @@ export function FilmStage({ data }: { data: FilmData }) {
     ));
 
   return (
-    <section ref={root} className="film" aria-label={t('fabric.titleA')}>
+    <section ref={root} className="film" style={{ ['--phone-h' as string]: phoneFilmHeight(hasBelts) }} aria-label={t('fabric.titleA')}>
       <div className="film-stage">
         {/* caption while the dress arrives */}
         {/* 01 fabric */}
@@ -105,11 +107,17 @@ export function FilmStage({ data }: { data: FilmData }) {
             </h2>
             <p className="lead mt-3.5">{t('fabric.text')}</p>
             <div className="fi-note" aria-live="polite">
-              <p>
-                <b>{String(detail + 1).padStart(2, '0')}</b>
-                {t(`fabric.details.${FABRIC_DETAILS[detail].key}`)}
-              </p>
-              <span key={detail}>{t(`fabric.notes.${FABRIC_DETAILS[detail].key}`)}</span>
+              <Live of={detail}>
+                {(i) => (
+                  <>
+                    <p>
+                      <b>{String(i + 1).padStart(2, '0')}</b>
+                      {t(`fabric.details.${FABRIC_DETAILS[i].key}`)}
+                    </p>
+                    <span key={i}>{t(`fabric.notes.${FABRIC_DETAILS[i].key}`)}</span>
+                  </>
+                )}
+              </Live>
             </div>
             <div className="gsm">
               {(
@@ -133,12 +141,17 @@ export function FilmStage({ data }: { data: FilmData }) {
           </div>
           {/* fabric inspector: one big close-up with a magnifying lens, plus thumbnails */}
           <div className="in weave-pos vmid dgrid">
-            <FabricInspector
-              active={detail}
-              onPick={setDetail}
-              names={FABRIC_DETAILS.map((d) => t(`fabric.details.${d.key}`))}
-              hint={t('fabric.zoomHint')}
-            />
+            <Live of={detail}>
+              {(i) => (
+                <FabricInspector
+                  active={i}
+                  onPick={detail.set}
+                  names={FABRIC_DETAILS.map((d) => t(`fabric.details.${d.key}`))}
+                  notes={FABRIC_DETAILS.map((d) => t(`fabric.notes.${d.key}`))}
+                  hint={t('fabric.zoomHint')}
+                />
+              )}
+            </Live>
           </div>
           <div className="in weave-pos vmid weave-slot" style={{ visibility: 'hidden' }} />
         </div>
@@ -167,7 +180,7 @@ export function FilmStage({ data }: { data: FilmData }) {
                 <span className="uni-in">
                   <span className="ph">
                     {item.image ? (
-                      <Image src={item.image} alt={item.name} fill loading="eager" quality={90} sizes="(max-width: 800px) 40vw, 480px" />
+                      <Image src={item.image} alt={item.name} fill loading="eager" quality={90} sizes={item.main ? '(max-width: 800px) 70vw, 480px' : '(max-width: 800px) 40vw, 480px'} />
                     ) : (
                       // new category without a photo yet: its name on a plain card
                       <span className="ph-empty" aria-hidden>
@@ -205,12 +218,16 @@ export function FilmStage({ data }: { data: FilmData }) {
           <div className="u-foot">
             {/* note for the discipline that is in the spotlight while scrolling */}
             <p className="u-note" aria-live="polite">
-              {spot >= 0 && (
-                <span key={spot}>
-                  <b>{data.lineup[spot].name}</b>
-                  {data.lineup[spot].note}
-                </span>
-              )}
+              <Live of={spot}>
+                {(i) =>
+                  i >= 0 && (
+                    <span key={i}>
+                      <b>{data.lineup[i].name}</b>
+                      {data.lineup[i].note}
+                    </span>
+                  )
+                }
+              </Live>
             </p>
             <Link href="/products" className="btn pick">
               {t('uniforms.allCategories')} →
@@ -325,7 +342,7 @@ export function FilmStage({ data }: { data: FilmData }) {
             <p className="eyebrow">{t('belts.eyebrow')}</p>
             <h2>{t('belts.title')}</h2>
           </div>
-          <div className="beltwrap">
+          <div className={hasBelts ? 'beltwrap' : 'beltwrap empty'}>
             <div className="bhead">
               <p className="eyebrow">{t('belts.eyebrow')}</p>
               <h3>
@@ -480,12 +497,16 @@ export function FilmStage({ data }: { data: FilmData }) {
 
       {/* scene counter */}
       <div ref={hud} className="film-hud" aria-hidden>
-        <b>{String(chapterIndex + 1).padStart(2, '0')}</b>
+        <b>
+          <Live of={chapter}>{(c) => String(CHAPTERS.findIndex(([key]) => key === c) + 1).padStart(2, '0')}</Live>
+        </b>
         <span>/ {String(CHAPTERS.length).padStart(2, '0')}</span>
         <span className="track">
           <i ref={hudBar} />
         </span>
-        <span>{t(`chapters.${chapter}`)}</span>
+        <span>
+          <Live of={chapter}>{(c) => t(`chapters.${c}`)}</Live>
+        </span>
       </div>
 
       <ProductQuickView product={quick?.product ?? null} origin={quick?.card ?? null} onClose={closeQuick} />

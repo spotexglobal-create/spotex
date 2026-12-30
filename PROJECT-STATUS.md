@@ -1,7 +1,7 @@
 # Spotex Website — Project Status
 
 > Yeh file har kaam ke baad update hogi. Naya session shuru ho to sab se pehle yahi parhein.
-> Last updated: 2026-11-25 (certificates section + company info sheet website pe)
+> Last updated: 2026-12-30 (Fabric scene: 3 photos)
 
 **Full plan:** [docs/website-plan.html](docs/website-plan.html) · Online: https://claude.ai/artifact/2rXDHU6CmeQ9LgbaR4LMDx
 
@@ -156,3 +156,9 @@
 - Har kaam ke baad is file mein `[ ]` ko `[x]` karein aur "Last updated" badlein.
 - [x] Script wale 27 products database se wapas hata diye (2026-12-15). Ab sirf admin ke 8 BJJ products (JJ-1xx). Hero: product na mile to usi category ka pehla product, khaali category ki slide nahi.
 - [x] Hero ke 5 slides aur 5 categories hamesha dikhti hain, products delete hon tab bhi (photos public/hero mein; khaali category par "Coming soon"). Belts aur key chains ki nayi client photos hero mein (2026-12-15).
+- [x] Mobile interface redesign (2026-12-29), sirf 1024px se neeche, desktop waisa hi: neeche tab bar (`MobileTabBar.tsx`; WhatsApp cartoon ab sirf desktop par), naya menu (category photos), category tiles aur chips, product page par sticky order bar + photo swipe, lambi lists swipe rows mein. Mobile classes `m-…` `globals.css` ke aakhir mein. Home ka Fabric scene bhi mobile par naya: ek line heading, GSM strip, bari photo + text + thumbnails. "Your brand" scene: bari gi + logo ki jagahon ki list ek panel mein.
+- [x] Home ka Fabric scene: 6 ki jagah pehli 3 photos (label, embroidery, pearl weave), mobile + desktop; film ki timing aur scroll lambai bhi usi hisaab se kam (2026-12-30).
+- [x] Collection popup mein poori product photo (kati hui nahi), mobile + desktop (2026-12-30).
+- [x] Mobile home smooth: ungli ka scroll browser khud chalata hai (Lenis sirf mouse wheel), phone par hero blur band, scene badalne par poora film re-render nahi hota (src/lib/live-value.tsx) (2026-12-30).
+- [x] Desktop header: Home ke kaale scenes par logo safed ho jata hai (2026-12-30).
+- [x] Mobile home: har scene ka apna scroll (phoneRide in useFilmTimeline.ts), film 860vh se ~570vh, hero 343vh se 272vh. Belts category khaali ho to phone par khaali kaala scene nahi rukta (2026-12-30).

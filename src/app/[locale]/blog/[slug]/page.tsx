@@ -57,7 +57,7 @@ export default async function PostPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <article className="container-page pt-24 pb-14 md:pt-[104px]">
+      <article className="container-page pt-[78px] pb-14 md:pt-[104px]">
         <nav aria-label="Breadcrumb" className="text-[11px] font-bold tracking-[0.16em] uppercase">
           <ol className="flex flex-wrap items-center gap-2 text-ink/50">
             <li>

@@ -60,7 +60,7 @@ export function CertificateGallery({ items, labels }: Props) {
               <span className="h-[2px] w-8 bg-brand" aria-hidden />
               {labels[group]}
             </h3>
-            <ul className={`mt-4 grid grid-cols-2 gap-3 lg:gap-4 ${cols}`}>
+            <ul className={`m-rail mt-4 grid grid-cols-2 gap-3 [--rail:58%] lg:gap-4 ${cols}`} data-lenis-prevent-horizontal>
               {items.map((c, i) =>
                 c.group !== group ? null : (
                   <li key={c.src}>

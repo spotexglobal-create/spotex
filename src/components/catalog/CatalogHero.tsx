@@ -8,7 +8,7 @@ type Href = ComponentProps<typeof Link>['href'];
 
 /**
  * Header for the catalogue pages: breadcrumbs, title, a short red rule and the intro on the left;
- * the two ways to get in touch on the right, so buyers can ask without scrolling.
+ * (wide screens; phones have both in the bottom bar) the two ways to get in touch on the right, so buyers can ask without scrolling.
  */
 export async function CatalogHero({
   crumbs,
@@ -24,7 +24,7 @@ export async function CatalogHero({
 }) {
   const [t, site] = await Promise.all([getTranslations('Common'), getSite()]);
   return (
-    <section className="container-page pt-24 pb-6 md:pt-[104px]">
+    <section className="container-page pt-[78px] pb-6 md:pt-[104px]">
       <nav aria-label="Breadcrumb" className="text-[11px] font-bold tracking-[0.18em] uppercase">
         <ol className="flex flex-wrap items-center gap-2 text-ink/50">
           {crumbs.map((c, i) => (
@@ -50,7 +50,7 @@ export async function CatalogHero({
           <p className="mt-3 max-w-xl text-[14.5px] leading-relaxed">{intro}</p>
         </div>
         {actions && (
-        <div className="flex flex-none flex-wrap gap-3">
+        <div className="flex flex-none flex-wrap gap-3 max-lg:hidden">
           <Link href="/contact" className="btn">
             {t('requestQuote')}
           </Link>
