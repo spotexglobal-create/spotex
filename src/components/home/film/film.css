@@ -468,8 +468,7 @@
   .film .s5 .also p { display: none; } /* list of other products */
   .film .routes li small { display: none; } /* EU / US tag beside the country */
   .film .s7 .head .eyebrow { margin-bottom: 10px; }
-  .film .s7 .rush { width: max-content; }
-  .film .s7 .r2 { margin-left: -30vw; }
+  .film .s7 .rush { width: max-content; position: relative; will-change: transform; } /* moved by usePhoneFilm */
   .film .routes { margin-top: 24px; }
   /* belts: heading on the left, rank names in their own column on the right */
   .film .scene .belt-head { left: var(--pad); right: 34vw; text-align: left; }

@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, type RefObject } from 'react';
-import { watchProgress } from '@/lib/phone-scroll';
+import { watchPass, watchProgress } from '@/lib/phone-scroll';
 
 /**
  * The home film on phones: an ordinary page. Sections scroll with the finger; nothing snaps and nothing moves by
- * itself. Scrolling through the collection moves its products sideways. Besides that this hook only fills in the numbers and lets each section fade in once (film.css:
- * `.anim` on the film = fading is on, `.in` on a scene = it has been seen).
+ * itself. Scrolling moves the collection and the factory's department names sideways. Besides that this hook only fills in
+ * the numbers and lets each section fade in once (film.css: `.anim` on the film = fading is on, `.in` on a scene = it has been seen).
  */
 export function usePhoneFilm(root: RefObject<HTMLElement | null>, phone: boolean | null) {
   useEffect(() => {
@@ -40,7 +40,21 @@ export function usePhoneFilm(root: RefObject<HTMLElement | null>, phone: boolean
       row.scrollLeft = at;
     });
 
+    // factory: the department names pass by, the first row to the left and the second to the right
+    const band = el.querySelector<HTMLElement>('.s7 .rushband')!;
+    const rows = [...band.querySelectorAll<HTMLElement>('.rush')];
+    const unwatchBand = watchPass(band, (progress) => {
+      rows.forEach((names, i) => {
+        // the last two names only repeat the first two: stop when the one before them is fully in view
+        const repeat = names.children[names.children.length - 2] as HTMLElement;
+        const way = Math.max(0, repeat.offsetLeft - band.clientWidth);
+        names.style.transform = `translate3d(${-way * (i ? 1 - progress : progress)}px, 0, 0)`;
+      });
+    });
+
     return () => {
+      unwatchBand();
+      rows.forEach((names) => (names.style.transform = ''));
       unwatch();
       io.disconnect();
       el.classList.remove('anim');
