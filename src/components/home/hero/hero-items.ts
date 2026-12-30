@@ -6,7 +6,6 @@
  * Callout texts live in messages → Hero.callouts.<slug>.<key>.
  */
 import type { CategorySlug } from '@/lib/catalog/types';
-import type { TurnModel } from './turntable';
 
 export type CalloutSide = 'L' | 'R';
 
@@ -22,8 +21,6 @@ export interface HeroItem {
    * database: all five slides stay on the homepage even when their products are deleted in admin.
    */
   image: string;
-  /** Phones: cut-out photos (1024 px, transparent) for the turning product. */
-  model: TurnModel;
 }
 
 export const HERO_ITEMS: HeroItem[] = [
@@ -31,7 +28,6 @@ export const HERO_ITEMS: HeroItem[] = [
     slug: 'si-jju-1001',
     category: 'bjj-gis',
     image: '/hero/hero-bjj.webp',
-    model: { front: '/hero/turn/bjj.webp' },
     callouts: [
       { key: 'label', side: 'R', x: 0.51, y: 0.05 }, // woven label at the back of the collar
       { key: 'weave', side: 'L', x: 0.31, y: 0.34 }, // sleeve fabric
@@ -44,7 +40,6 @@ export const HERO_ITEMS: HeroItem[] = [
     slug: 'si-ju-1005',
     category: 'judo-uniforms',
     image: '/hero/hero-judo.webp',
-    model: { front: '/hero/turn/judo.webp' },
     callouts: [
       { key: 'dye', side: 'R', x: 0.55, y: 0.2 }, // lapel / jacket colour
       { key: 'weight', side: 'L', x: 0.3, y: 0.31 }, // wide judo sleeve
@@ -57,7 +52,6 @@ export const HERO_ITEMS: HeroItem[] = [
     slug: 'si-ms-1001',
     category: 'nogi-products',
     image: '/hero/hero-nogi.webp',
-    model: { front: '/hero/turn/nogi.webp' },
     inner: 0.06, // the shorts fill almost the whole photo width
     callouts: [
       { key: 'waist', side: 'R', x: 0.49, y: 0.15 }, // logo on the waistband
@@ -70,7 +64,6 @@ export const HERO_ITEMS: HeroItem[] = [
     slug: 'jjb-101-sti-01',
     category: 'belts',
     image: '/hero/hero-belts-v5.webp', // ten belt colours side by side (client studio photo)
-    model: { front: '/hero/turn/belts.webp' },
     inner: 0, // the belts fill the whole photo width
     callouts: [
       { key: 'colours', side: 'L', x: 0.06, y: 0.28 }, // top of the black belt
@@ -83,7 +76,6 @@ export const HERO_ITEMS: HeroItem[] = [
     slug: 'si-kc-1001',
     category: 'key-chains',
     image: '/hero/hero-key-chains-v3.webp', // ten key chains (client studio photo)
-    model: { front: '/hero/turn/key-chains.webp' },
     inner: 0, // the key chains fill the whole photo width
     callouts: [
       { key: 'ring', side: 'L', x: 0.159, y: 0.214 }, // split ring, first key chain

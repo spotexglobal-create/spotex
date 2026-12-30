@@ -4,10 +4,8 @@ import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
-import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
-import dynamic from 'next/dynamic';
-import type { TurnModel } from './turntable';
 import { watchProgress } from '@/lib/phone-scroll';
 import { usePhoneLayout } from '@/lib/use-phone-layout';
 import type { CategorySlug } from '@/lib/catalog/types';
@@ -17,8 +15,6 @@ import './spotlight.css';
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export interface HeroSlide {
-  /** Phones: photos for the turning product. */
-  model: TurnModel;
   slug: string;
   code: string;
   name: string;
@@ -82,8 +78,8 @@ function relRect(el: Element, stage: Element) {
   return { left: r.left - s.left, right: r.right - s.left, top: r.top - s.top, bottom: r.bottom - s.top, width: r.width, height: r.height };
 }
 
-// only phones load it
-const ProductTurn = dynamic(() => import('./ProductTurn').then((m) => m.ProductTurn), { ssr: false });
+/** Phones: distance between two products in the row, in vw (the same in spotlight.css). */
+const ROW_GAP = 110;
 
 export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: HeroText }) {
   const root = useRef<HTMLElement>(null);
@@ -94,7 +90,6 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
   const total = slides.length;
 
   const phone = usePhoneLayout();
-  const models = useMemo(() => slides.map((s) => s.model), [slides]);
 
   useGSAP(
     () => {
@@ -288,15 +283,49 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
     { scope: root, dependencies: [slides, phone], revertOnUpdate: true },
   );
 
-  // phones: the product screen stays in view for a short stretch, scrolling through it goes from product to product
+  // phones: the product screen stays in view for a short stretch; scrolling through it moves the row of products along
+  // with the finger. When the finger rests between two products, the nearer one glides to the middle (the page stays).
   useEffect(() => {
     const el = root.current;
     const stage = el?.querySelector<HTMLElement>('.sl-stage');
     if (!phone || !el || !stage) return;
-    return watchProgress(el, stage, (progress) => {
-      setActive(Math.min(total - 1, Math.floor(progress * total)));
+    const row = stage.querySelector<HTMLElement>('.sl-turn')!;
+    let at = 0; // place in the row, also between two products
+    let target = 0;
+    let frame = 0;
+    let before = 0;
+    let rest = 0;
+    // on a busy phone a frame's time can lie before `before`: never count backwards
+    const step = (now: number) => {
+      const gap = target - at;
+      const done = Math.abs(gap) < 0.002;
+      at = done ? target : at + gap * (1 - Math.exp(-Math.max(0, Math.min(50, now - before)) / 60));
+      before = now;
+      row.style.transform = `translate3d(${(-ROW_GAP * at).toFixed(2)}vw, 0, 0)`; // one layer moves, nothing is redrawn
+      setActive(Math.max(0, Math.min(total - 1, Math.round(at))));
+      frame = done ? 0 : requestAnimationFrame(step);
+    };
+    const go = (to: number) => {
+      target = to;
+      if (frame) return;
+      before = performance.now() - 16;
+      frame = requestAnimationFrame(step);
+    };
+    const unwatch = watchProgress(el, stage, (progress) => {
+      const place = progress * (total - 1);
+      const near = Math.round(place);
+      const off = place - near; // slower round the middle, so every product has its moment
+      go(near + Math.sign(off) * 2 * off * off);
       if (trackRef.current) trackRef.current.style.transform = `scaleX(${progress})`;
+      window.clearTimeout(rest);
+      rest = window.setTimeout(() => go(near), 160);
     });
+    return () => {
+      unwatch();
+      window.clearTimeout(rest);
+      cancelAnimationFrame(frame);
+      row.style.transform = '';
+    };
   }, [phone, total]);
 
   /** Phones: scrolls to the place where product i shows. */
@@ -304,7 +333,7 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
     const el = root.current!;
     const room = el.offsetHeight - el.querySelector<HTMLElement>('.sl-stage')!.offsetHeight;
     const start = el.offsetTop + el.querySelector<HTMLElement>('.sl-stage')!.offsetHeight / 2;
-    window.scrollTo({ top: start + (room * (i + 0.5)) / total, behavior: 'smooth' });
+    window.scrollTo({ top: start + (room * i) / (total - 1), behavior: 'smooth' });
   };
 
   const current = slides[active];
@@ -350,10 +379,9 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
           {/* turns slowly to and fro on the turntable (CSS only; GSAP moves the images inside) */}
           <div className="sl-turn">
             {slides.map((s, i) => (
-              <Image key={s.slug} src={s.image} alt={`${s.name} ${s.code}`} fill sizes="(max-width: 800px) 60vw, 440px" priority={i === 0} data-on={i === active || undefined} />
+              <Image key={s.slug} src={s.image} alt={`${s.name} ${s.code}`} fill sizes="(max-width: 800px) 60vw, 440px" priority={i === 0} loading={i > 0 && phone ? 'eager' : undefined} style={{ '--i': i } as CSSProperties} />
             ))}
           </div>
-          {phone && <ProductTurn models={models} active={active} />}
           {/* clicking the product on the stage opens all products of its category */}
           <Link
             href={{ pathname: '/products/[category]', params: { category: current.category } }}
