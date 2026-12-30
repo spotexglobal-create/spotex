@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import { type CSSProperties, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
+import { onWidthChange, reducedMotion, watchStops } from '@/lib/phone-stops';
 import { usePhoneLayout } from '@/lib/use-phone-layout';
 import type { CategorySlug } from '@/lib/catalog/types';
 import type { CalloutSide } from './hero-items';
@@ -251,33 +252,40 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
         }
       };
 
-      // phones: the hero is one ordinary screen. The same timeline plays by itself, product after product
-      // (paused while it is off screen); it never holds the page back.
-      let watcher: IntersectionObserver | undefined;
+      // phones: two stops, the logo and the products (one swipe each). The products take turns by themselves.
+      const undo: (() => void)[] = [];
       if (phone) {
         tl.pause();
         tl.eventCallback('onUpdate', () => sync(tl.progress()));
         /** The moment product i stands on the turntable. */
         const standing = (i: number) => START + i * STEP + 0.5;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          tl.time(standing(0));
-        } else {
-          const show = gsap.timeline({ repeat: -1, paused: true, delay: 1.3 });
-          slides.forEach((_, i) => {
-            // the first drop starts from "just before it": right after the logo, and again after the last product
-            const from = i ? standing(i - 1) : START - 0.15;
-            show.fromTo(tl, { time: from }, { time: standing(i), duration: i ? 1.1 : 0.7, ease: 'none', immediateRender: false }, i ? `+=${HOLD}` : 0);
-          });
-          show.to(q('.sl-turn'), { opacity: 0, duration: 0.35 }, `+=${HOLD}`).set(q('.sl-turn'), { opacity: 1 }, '+=0.01');
-          // the logo flies apart first, once
-          const intro = gsap.fromTo(tl, { time: 0 }, { time: START - 0.15, duration: 1, delay: 1.4, ease: 'none', paused: true, onComplete: () => void show.delay(0).play() });
-          watcher = new IntersectionObserver(([entry]) => {
-            const running = intro.progress() < 1 ? intro : show;
-            if (entry.isIntersecting) running.play();
-            else running.pause();
-          });
-          watcher.observe(stage);
-        }
+        const calm = reducedMotion();
+        let move: gsap.core.Tween | undefined;
+        const show = gsap.timeline({ repeat: -1, paused: true });
+        slides.forEach((_, i) => {
+          const next = (i + 1) % slides.length;
+          if (next) show.fromTo(tl, { time: standing(i) }, { time: standing(next), duration: 1.1, ease: 'none', immediateRender: false }, `+=${HOLD}`);
+          else {
+            // after the last one the first drops in again
+            show.to(q('.sl-turn'), { opacity: 0, duration: 0.35 }, `+=${HOLD}`)
+              .set(q('.sl-turn'), { opacity: 1 })
+              .fromTo(tl, { time: START - 0.15 }, { time: standing(0), duration: 0.7, ease: 'none', immediateRender: false });
+          }
+        });
+        const goTo = (stop: number) => {
+          move?.kill();
+          show.pause();
+          gsap.set(q('.sl-turn'), { opacity: 1 });
+          if (stop > 1) return;
+          const at = stop === 1 ? standing(0) : 0;
+          if (calm) tl.time(at);
+          else if (stop === 1 && tl.time() > at) show.play();
+          else move = gsap.to(tl, { time: at, duration: 1.3, ease: 'sine.inOut', onComplete: () => void (stop === 1 && show.restart()) });
+        };
+        undo.push(watchStops(el, stage as HTMLElement, 2, goTo), onWidthChange(layoutCallouts), () => {
+          move?.kill();
+          show.kill();
+        });
       } else {
         triggerRef.current = ScrollTrigger.create({
           trigger: el,
@@ -306,7 +314,7 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
       return () => {
         ScrollTrigger.removeEventListener('refresh', onRefresh);
         window.removeEventListener('pointermove', onPointer);
-        watcher?.disconnect();
+        undo.forEach((fn) => fn());
       };
     },
     { scope: root, dependencies: [slides, phone], revertOnUpdate: true },
@@ -316,6 +324,8 @@ export function SpotlightStage({ slides, text }: { slides: HeroSlide[]; text: He
 
   return (
     <section ref={root} className="spotlight" style={{ '--steps': 1.4 + total * STEP } as CSSProperties} aria-label={text.eyebrow}>
+      <i className="snap-stop" style={{ '--i': 0 } as CSSProperties} aria-hidden />
+      <i className="snap-stop" style={{ '--i': 1 } as CSSProperties} aria-hidden />
       <div className="sl-stage">
         <div className="sl-intro-in">
           <p className="sl-intro sl-intro-top">{text.introTop}</p>

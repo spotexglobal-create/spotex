@@ -140,12 +140,12 @@
   color: transparent; -webkit-text-stroke: 1.5px rgba(11,11,11,.06); opacity: 0; pointer-events: none; user-select: none;
 }
 
-/* scroll length: one screen per step. Phones: one ordinary screen, the products take turns by themselves */
+/* scroll length: one screen per step; phones: two stops, the products take turns by themselves */
 .spotlight { height: calc(100vh * var(--steps, 7)); }
 @media (max-width: 800px) {
-  .spotlight { height: auto; }
-  .sl-stage { position: relative; height: 100vh; height: 100svh; min-height: 540px; }
+  .spotlight { height: calc(100vh + var(--stop)); } /* two stops: logo, products */
   .sl-turn { animation: none; }
+  .sl-mdet { display: none !important; } /* small detail lines: too much on a phone, and they crossed the product */
 }
 
 /* phones: the opening screen fills more of the phone (bigger logo, clearer lines, facts as pills) */
@@ -164,7 +164,7 @@
   .sl-copy .row { flex-wrap: wrap; }
   .sl-mdet { top: 214px; }
   /* 500px = header + copy + details above the product, info and turntable below it */
-  .sl-prod { height: clamp(140px, calc(100svh - 500px), 40vh); bottom: calc(2vh + 172px); }
+  .sl-prod { height: clamp(140px, calc(100vh - 500px), 40vh); bottom: calc(2vh + 172px); }
 }
 @media (max-width: 380px) {
   .sl-copy .btn { padding: 10px 12px; letter-spacing: .06em; }
@@ -179,15 +179,21 @@
   .sl-copy .btn { min-width: 0; padding: 11px 8px; letter-spacing: .05em; }
   .sl-mdet { top: 222px; }
   .sl-mdet span:nth-child(n + 3) { display: none; }
-  .sl-meta { bottom: 74px; }
+  .sl-meta { bottom: calc(74px + var(--bar)); }
   .sl-meta .count, .sl-meta .code { display: inline-block; margin: 0 5px; }
   .sl-meta .name { margin: 2px 0 8px; }
   .sl-track { margin-top: 8px; }
-  .sl-prod { height: clamp(130px, calc(100svh - 500px), 44vh); bottom: 234px; }
+  .sl-prod { height: clamp(130px, calc(100vh - var(--bar) - 484px), 44vh); bottom: calc(262px + var(--bar)); }
 }
 @media (max-width: 800px) and (max-height: 700px) {
   .sl-copy h1 { font-size: 34px; }
   .sl-mdet { display: none; }
-  .sl-prod { height: clamp(130px, calc(100svh - 430px), 44vh); }
+  .sl-prod { height: clamp(130px, calc(100vh - var(--bar) - 458px), 42vh); }
 }
 @media (max-width: 800px) and (max-height: 700px) { .sl-cue { display: none; } }
+/* short phones: the product stays clear of the buttons, also when their words take two lines */
+@media (max-width: 800px) and (max-height: 700px) { .sl-prod { height: clamp(110px, calc(100vh - var(--bar) - 480px), 42vh); } }
+@media (max-width: 800px) and (max-height: 620px) {
+  .sl-thumbs { display: none; }
+  .sl-prod { height: clamp(110px, calc(100vh - var(--bar) - 432px), 42vh); bottom: calc(208px + var(--bar)); }
+}
