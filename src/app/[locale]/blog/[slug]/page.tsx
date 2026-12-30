@@ -180,7 +180,7 @@ export default async function PostPage({ params }: Props) {
                   className="group flex gap-4 rounded-[20px] border-[1.5px] border-ink bg-white p-3"
                 >
                   <span className="relative aspect-square w-24 flex-none overflow-hidden rounded-2xl bg-soft">
-                    <Image src={p.cover} alt="" fill sizes="96px" className="photo-multiply object-cover" />
+                    <Image src={p.cover} alt="" fill sizes="96px" className="photo-multiply object-contain p-1" />
                   </span>
                   <span className="min-w-0 py-1 pr-2">
                     <span className="text-[10.5px] font-bold tracking-[0.16em] text-brand uppercase">{t(`topics.${p.topic}`)}</span>

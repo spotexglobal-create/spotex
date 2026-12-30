@@ -73,7 +73,7 @@ export function ProductGallery({
                   i === active ? 'border-brand' : 'border-ink/20 hover:border-ink'
                 }`}
               >
-                <Image src={src} alt="" fill sizes="56px" className="photo-multiply object-cover" />
+                <Image src={src} alt="" fill sizes="56px" className="photo-multiply object-contain p-0.5" />
               </button>
             ))}
           </div>

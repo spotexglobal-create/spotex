@@ -150,7 +150,7 @@
 .film .beltrow { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .film .beltrow a { background: #1a1a1a; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
 .film .beltrow .ph { position: relative; flex: 1; min-height: 0; }
-.film .beltrow .ph img { object-fit: cover; }
+.film .beltrow .ph img { object-fit: contain; padding: 4%; background: #fff; }
 .film .beltrow .cap { flex: none; padding: 10px 14px; font-size: 12px; font-weight: 700; }
 .film .beltrow .cap span { color: var(--red2); font-size: 10px; letter-spacing: .14em; margin-right: 6px; }
 

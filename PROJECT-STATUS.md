@@ -162,3 +162,4 @@
 - [x] Mobile home smooth: ungli ka scroll browser khud chalata hai (Lenis sirf mouse wheel), phone par hero blur band, scene badalne par poora film re-render nahi hota (src/lib/live-value.tsx) (2026-12-30).
 - [x] Desktop header: Home ke kaale scenes par logo safed ho jata hai (2026-12-30).
 - [x] Phone (800px tak) par home ab aam page hai: kuch pin nahi, animation scroll se nahi juri. Hero khud chalta hai, sections aate hi CSS animation (usePhoneFilm.ts, film.css ka aakhri hissa), Collection swipe row. Desktop film waisi hi (useFilmTimeline.ts) (2026-12-30).
+- [x] Product photos har jagah poori (object-contain): Products menu, cards, category tiles, thumbnails, Factory, blog (2026-12-30).

@@ -125,13 +125,13 @@ export function ProductsMenu({ label, active, categories }: { label: string; act
                       href={{ pathname: '/products/[category]/[product]', params: { category: cat.slug, product: p.slug } }}
                       className="group overflow-hidden rounded-2xl border-[1.5px] border-ink transition-colors hover:border-brand"
                     >
-                      <span className="relative block aspect-square bg-soft">
+                      <span className="relative block aspect-[5/6] bg-soft">
                         <Image
                           src={p.image}
                           alt={`${p.name} ${p.code}`}
                           fill
                           sizes="180px"
-                          className="photo-multiply object-cover transition-transform duration-300 group-hover:scale-[1.05]"
+                          className="photo-multiply object-contain p-2 transition-transform duration-300 group-hover:scale-[1.05]"
                         />
                       </span>
                       <span className="block px-3 py-2.5">

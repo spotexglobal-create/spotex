@@ -237,13 +237,13 @@ export function CatalogueExplorer({
                   href={{ pathname: '/products/[category]/[product]', params: { category: p.category, product: p.slug } }}
                   className="group flex flex-col overflow-hidden rounded-[18px] border-[1.5px] border-ink bg-white transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-brand"
                 >
-                  <div className="relative aspect-square bg-soft">
+                  <div className="relative aspect-[5/6] bg-soft">
                     <Image
                       src={p.image}
                       alt={`${p.name} ${p.code}`}
                       fill
                       sizes="(min-width: 1280px) 17vw, (min-width: 768px) 24vw, 46vw"
-                      className="photo-multiply object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      className="photo-multiply object-contain p-[4%] transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                   </div>
                   <div className="flex flex-1 flex-col gap-0.5 px-3.5 py-3">

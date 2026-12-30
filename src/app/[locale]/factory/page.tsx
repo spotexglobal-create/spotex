@@ -195,7 +195,7 @@ export default async function FactoryPage({ params }: LocaleParams) {
               >
                 <span className="relative block aspect-square bg-soft">
                   {c.cover && (
-                    <Image src={c.cover} alt="" fill sizes="(min-width: 1024px) 18vw, 45vw" className="photo-multiply object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
+                    <Image src={c.cover} alt="" fill sizes="(min-width: 1024px) 18vw, 45vw" className="photo-multiply object-contain p-3 transition-transform duration-500 group-hover:scale-[1.05]" />
                   )}
                 </span>
                 <span className="block px-3 py-2.5 text-[13px] font-bold text-ink">{text.categoryName(c.slug)}</span>

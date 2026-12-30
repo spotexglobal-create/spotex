@@ -112,7 +112,7 @@ export function CategoryBrowser({
                   className="flex items-center gap-3 rounded-2xl border-[1.5px] border-ink/35 bg-white p-2 pr-4 transition-colors hover:border-ink"
                 >
                   <span className="relative h-14 w-14 flex-none overflow-hidden rounded-xl bg-soft">
-                    <Image src={p.image} alt="" fill sizes="56px" className="photo-multiply object-cover" />
+                    <Image src={p.image} alt="" fill sizes="56px" className="photo-multiply object-contain p-0.5" />
                   </span>
                   <span className="min-w-0">
                     <span className="block text-[10px] font-extrabold tracking-[0.14em] text-brand">{p.code}</span>
@@ -162,7 +162,7 @@ export function CategoryBrowser({
                   alt={c.name}
                   fill
                   sizes="(min-width: 1024px) 20vw, 40vw"
-                  className="photo-multiply object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                  className="photo-multiply object-contain p-3 transition-transform duration-500 group-hover:scale-[1.05]"
                 />
               )}
             </span>
